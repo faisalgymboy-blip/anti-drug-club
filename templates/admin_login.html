@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Administrator Login - Anti Drug Club">
+
+<title>Admin Login | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/login.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+<span>{{ message }}</span>
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="container">
+
+<div class="login-box">
+
+<div class="logo">
+
+<i class="fa-solid fa-user-shield"></i>
+
+<h2>Admin Panel</h2>
+
+</div>
+
+<h1>Administrator Login</h1>
+
+<p>
+
+Only authorized administrators can access this panel.
+
+</p>
+
+<form action="{{ url_for('admin.admin_login') }}"
+method="POST">
+
+<div class="input-box">
+
+<i class="fa-solid fa-envelope"></i>
+
+<input
+type="email"
+name="email"
+placeholder="Admin Email"
+required>
+
+</div>
+
+<div class="input-box password-box">
+
+<i class="fa-solid fa-lock"></i>
+
+<input
+type="password"
+id="password"
+name="password"
+placeholder="Password"
+required>
+
+<span id="togglePassword">
+
+<i class="fa-solid fa-eye"></i>
+
+</span>
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-right-to-bracket"></i>
+
+Login as Admin
+
+</button>
+
+</form>
+
+<div class="home-link">
+
+<a href="{{ url_for('main.home') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Back to Website
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Anti Drug Club | Admin Panel
+
+</footer>
+
+<script>
+
+const password=document.getElementById("password");
+
+const toggle=document.getElementById("togglePassword");
+
+toggle.addEventListener("click",function(){
+
+if(password.type==="password"){
+
+password.type="text";
+
+this.innerHTML='<i class="fa-solid fa-eye-slash"></i>';
+
+}else{
+
+password.type="password";
+
+this.innerHTML='<i class="fa-solid fa-eye"></i>';
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

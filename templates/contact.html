@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Anti Drug Club</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>Anti Drug Club</h2>
+    </div>
+
+    <ul class="menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/activities">Activities</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/contact" class="active">Contact</a></li>
+        <li><a href="/login" class="register-btn">Login</a></li>
+    </ul>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            We'd love to hear from you. Join us in building a drug-free society.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Get In Touch</h2>
+
+        <p>Feel free to contact the Anti Drug Club anytime.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <!-- Contact Information -->
+
+        <div class="card">
+
+            <h3><i class="fa-solid fa-location-dot"></i> Address</h3>
+
+            <p>
+                Dhanalakshmi Srinivasan University<br>
+                School of Engineering & Technology<br>
+                Perambalur, Tamil Nadu
+            </p>
+
+            <br>
+
+            <h3><i class="fa-solid fa-phone"></i> Phone</h3>
+
+            <p>+91 98765 43210</p>
+
+            <br>
+
+            <h3><i class="fa-solid fa-envelope"></i> Email</h3>
+
+            <p>antidrugclub@dsuniversity.edu.in</p>
+
+            <br>
+
+            <h3><i class="fa-solid fa-clock"></i> Office Hours</h3>
+
+            <p>Monday - Friday</p>
+
+            <p>09:00 AM - 05:00 PM</p>
+
+        </div>
+
+        <!-- Contact Form -->
+
+        <div class="card">
+
+            <form action="#" method="POST">
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        placeholder="Full Name"
+                        required>
+                </div>
+
+                <br>
+
+                <div class="input-box">
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        required>
+                </div>
+
+                <br>
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        placeholder="Subject"
+                        required>
+                </div>
+
+                <br>
+
+                <div class="input-box">
+
+                    <textarea
+                        rows="6"
+                        placeholder="Your Message"
+                        style="width:100%;padding:15px;border:none;outline:none;background:#f3f5f8;border-radius:10px;"
+                        required></textarea>
+
+                </div>
+
+                <br>
+
+                <button class="btn" type="submit">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= GOOGLE MAP ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Find Us</h2>
+
+    </div>
+
+    <div class="card">
+
+        <iframe
+            src="https://www.google.com/maps?q=Dhanalakshmi%20Srinivasan%20University%20Perambalur&output=embed"
+            width="100%"
+            height="450"
+            style="border:0;border-radius:15px;"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- ================= SOCIAL ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Follow Us</h2>
+
+    </div>
+
+    <div style="text-align:center;font-size:45px;">
+
+        <a href="#" style="margin:15px;color:#0A2647;">
+            <i class="fab fa-facebook"></i>
+        </a>
+
+        <a href="#" style="margin:15px;color:#0A2647;">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="#" style="margin:15px;color:#0A2647;">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="#" style="margin:15px;color:#0A2647;">
+            <i class="fab fa-linkedin"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer style="background:#0A2647;color:white;text-align:center;padding:20px;">
+
+    <h3>Anti Drug Club</h3>
+
+    <p>
+        Together We Can Build A Drug-Free Society
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+
+</html>

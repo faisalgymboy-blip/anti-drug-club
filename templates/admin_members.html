@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Admin Member Management - Anti Drug Club">
+
+    <title>Members | Anti Drug Club</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+{% endwith %}
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Anti Drug Club Logo"
+             class="club-logo">
+
+        <h2>ADC Admin</h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_dashboard') }}">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="{{ url_for('admin.admin_members') }}">
+
+                <i class="fa-solid fa-users"></i>
+
+                Members
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_events') }}">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Events
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_gallery') }}">
+
+                <i class="fa-solid fa-image"></i>
+
+                Gallery
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_announcements') }}">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_logout') }}">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+    <!-- ==========================================
+                TOP BAR
+========================================== -->
+
+<div class="topbar">
+
+    <div>
+
+        <h1>
+
+            Registered Members
+
+        </h1>
+
+        <p>
+
+            Manage all Anti Drug Club student members.
+
+        </p>
+
+    </div>
+
+    <div class="user">
+
+        <i class="fa-solid fa-user-shield fa-2x"></i>
+
+        <span>Admin</span>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+            MEMBER CONTENT
+========================================== -->
+
+<div class="content">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:20px;">
+
+        <div>
+
+            <h2>
+
+                <i class="fa-solid fa-users"></i>
+
+                Total Members :
+                {{ members|length }}
+
+            </h2>
+
+            <p>
+
+                View and manage all registered members.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search member..."
+                style="padding:10px;width:280px;max-width:100%;">
+
+        </div>
+
+    </div>
+
+    <br>
+
+{% if members %}
+
+<div class="table-responsive">
+
+<table class="member-table">
+
+<thead>
+
+<tr>
+
+    <th>ID</th>
+
+    <th>Name</th>
+
+    <th>Register No</th>
+
+    <th>Department</th>
+
+    <th>Year</th>
+
+    <th>Email</th>
+
+    <th>Phone</th>
+
+    <th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for member in members %}
+
+<tr>
+
+    <td>{{ member.id }}</td>
+
+    <td>{{ member.fullname }}</td>
+
+    <td>{{ member.register_no }}</td>
+
+    <td>{{ member.department }}</td>
+
+    <td>{{ member.year }}</td>
+
+    <td>{{ member.email }}</td>
+
+    <td>{{ member.phone }}</td>
+
+    <td>
+    <a
+    href="{{ url_for('admin.delete_member', id=member.id) }}"
+    class="delete-btn"
+    onclick="return confirm('Are you sure you want to delete this member?');">
+
+    <i class="fa-solid fa-trash"></i>
+
+    Delete
+
+</a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+<div class="content empty-state">
+
+    <i class="fa-solid fa-users-slash fa-5x"></i>
+
+    <h2>
+
+        No Members Found
+
+    </h2>
+
+    <p>
+
+        There are currently no registered members in the Anti Drug Club.
+
+    </p>
+
+    <p>
+
+        Registered members will appear here automatically.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ==========================================
+            MEMBER INFORMATION
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        Member Management
+
+    </h2>
+
+    <p>
+
+        This page allows the administrator to view and manage all registered
+        Anti Drug Club members. Use the Delete option carefully because
+        removing a member permanently deletes their account from the system.
+
+    </p>
+
+</div>
+
+<!-- ==========================================
+                FOOTER
+========================================== -->
+
+<footer>
+
+    <p>
+
+        © 2026 Anti Drug Club Management System
+
+    </p>
+
+    <p>
+
+        Designed with ❤️ for a Drug-Free Campus
+
+    </p>
+
+</footer>
+
+</div>
+
+<!-- ==========================================
+            SEARCH SCRIPT
+========================================== -->
+
+<script>
+
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+
+    searchInput.addEventListener("keyup", function () {
+
+        let filter = this.value.toLowerCase();
+
+        let rows = document.querySelectorAll(".member-table tbody tr");
+
+        rows.forEach(function(row){
+
+            let text = row.innerText.toLowerCase();
+
+            if(text.includes(filter)){
+                row.style.display = "";
+            }
+            else{
+                row.style.display = "none";
+            }
+
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

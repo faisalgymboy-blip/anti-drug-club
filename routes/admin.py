@@ -1,0 +1,1014 @@
+from flask import (
+    Blueprint,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session,
+    flash,
+    current_app
+)
+
+from werkzeug.security import check_password_hash
+from werkzeug.utils import secure_filename
+
+from functools import wraps
+
+from models.database import get_connection
+
+import os
+
+# =====================================================
+# Blueprint
+# =====================================================
+
+admin = Blueprint("admin", __name__)
+
+# =====================================================
+# Admin Login Required Decorator
+# =====================================================
+
+def admin_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        if "admin_id" not in session:
+
+            flash(
+                "Please login through the Admin Portal.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.admin_login")
+            )
+
+        return func(*args, **kwargs)
+
+    return wrapper
+
+
+# =====================================================
+# ADMIN LOGIN
+# =====================================================
+
+@admin.route("/admin/login", methods=["GET", "POST"])
+def admin_login():
+
+    if "admin_id" in session:
+        return redirect(
+            url_for("admin.admin_dashboard")
+        )
+
+    if request.method == "POST":
+
+        email = request.form.get(
+            "email",
+            ""
+        ).strip().lower()
+
+        password = request.form.get(
+            "password",
+            ""
+        )
+
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT *
+            FROM members
+            WHERE email=?
+            AND role='admin'
+        """, (email,))
+
+        admin_user = cursor.fetchone()
+
+        conn.close()
+
+        if admin_user is None:
+
+            flash(
+                "Invalid Admin Email or Password.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.admin_login")
+            )
+
+        if admin_user["status"] != "active":
+
+            flash(
+                "Admin account is inactive.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.admin_login")
+            )
+
+        if not check_password_hash(
+            admin_user["password"],
+            password
+        ):
+
+            flash(
+                "Invalid Admin Email or Password.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.admin_login")
+            )
+
+        # Clear previous student session
+        session.clear()
+
+        # Create admin session
+        session["admin_id"] = admin_user["id"]
+        session["admin_name"] = admin_user["fullname"]
+        session["admin_email"] = admin_user["email"]
+        session["admin_role"] = admin_user["role"]
+
+        flash(
+            f"Welcome {admin_user['fullname']}!",
+            "success"
+        )
+
+        return redirect(
+            url_for("admin.admin_dashboard")
+        )
+
+    return render_template(
+        "admin_login.html"
+    )
+
+
+# =====================================================
+# ADMIN DASHBOARD
+# =====================================================
+
+@admin.route("/admin/dashboard")
+@admin_required
+def admin_dashboard():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM members
+        WHERE role='student'
+    """)
+    total_members = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM events
+    """)
+    total_events = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM gallery
+    """)
+    total_gallery = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM announcements
+    """)
+    total_announcements = cursor.fetchone()[0]
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE role='student'
+        ORDER BY created_at DESC
+        LIMIT 5
+    """)
+    recent_members = cursor.fetchall()
+
+    cursor.execute("""
+        SELECT *
+        FROM announcements
+        ORDER BY created_at DESC
+        LIMIT 5
+    """)
+    recent_announcements = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_dashboard.html",
+        admin=session["admin_name"],
+        members=total_members,
+        events=total_events,
+        gallery=total_gallery,
+        announcements=total_announcements,
+        recent_members=recent_members,
+        recent_announcements=recent_announcements
+    )
+
+# =====================================================
+# VIEW MEMBERS
+# =====================================================
+
+@admin.route("/admin/members")
+@admin_required
+def admin_members():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE role='student'
+        ORDER BY fullname ASC
+    """)
+
+    members = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_members.html",
+        members=members,
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# CHANGE MEMBER STATUS
+# =====================================================
+
+@admin.route("/admin/member/status/<int:id>")
+@admin_required
+def member_status(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE id=?
+    """, (id,))
+
+    member = cursor.fetchone()
+
+    if not member:
+
+        conn.close()
+
+        flash(
+            "Member not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    if member["role"] == "admin":
+
+        conn.close()
+
+        flash(
+            "Admin account status cannot be changed.",
+            "warning"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    new_status = (
+        "inactive"
+        if member["status"] == "active"
+        else "active"
+    )
+
+    cursor.execute("""
+        UPDATE members
+        SET status=?
+        WHERE id=?
+    """, (
+        new_status,
+        id
+    ))
+
+    conn.commit()
+    conn.close()
+
+    flash(
+        f"Member status changed to {new_status.title()}.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_members")
+    )
+
+
+# =====================================================
+# DELETE MEMBER
+# =====================================================
+
+@admin.route("/admin/member/delete/<int:id>")
+@admin_required
+def delete_member(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE id=?
+    """, (id,))
+
+    member = cursor.fetchone()
+
+    if not member:
+
+        conn.close()
+
+        flash(
+            "Member not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    if member["role"] == "admin":
+
+        conn.close()
+
+        flash(
+            "Admin account cannot be deleted.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    cursor.execute("""
+        DELETE FROM members
+        WHERE id=?
+    """, (id,))
+
+    conn.commit()
+    conn.close()
+
+    flash(
+        "Member deleted successfully.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_members")
+    )
+
+# =====================================================
+# VIEW EVENTS
+# =====================================================
+
+@admin.route("/admin/events")
+@admin_required
+def admin_events():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM events
+        ORDER BY event_date DESC
+    """)
+
+    events = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_events.html",
+        events=events,
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# ADD EVENT
+# =====================================================
+
+@admin.route("/admin/events/add", methods=["GET", "POST"])
+@admin_required
+def add_event():
+
+    if request.method == "POST":
+
+        title = request.form.get("title", "").strip()
+        description = request.form.get("description", "").strip()
+        event_date = request.form.get("event_date")
+        location = request.form.get("location", "").strip()
+
+        image = request.files.get("image")
+
+        filename = "default_event.jpg"
+
+        if image and image.filename != "":
+
+            if not allowed_file(image.filename):
+
+                flash(
+                    "Only PNG, JPG, JPEG, GIF and WEBP images are allowed.",
+                    "danger"
+                )
+
+                return redirect(
+                    url_for("admin.add_event")
+                )
+
+            filename = save_image(
+                image,
+                current_app.config["EVENT_UPLOAD_FOLDER"],
+                str(session["admin_id"])
+            )
+
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO events
+            (
+                title,
+                description,
+                event_date,
+                location,
+                image
+            )
+            VALUES
+            (?, ?, ?, ?, ?)
+        """, (
+            title,
+            description,
+            event_date,
+            location,
+            filename
+        ))
+
+        conn.commit()
+        conn.close()
+
+        flash(
+            "Event added successfully.",
+            "success"
+        )
+
+        return redirect(
+            url_for("admin.admin_events")
+        )
+
+    return render_template(
+        "add_event.html",
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# DELETE EVENT
+# =====================================================
+
+@admin.route("/admin/events/delete/<int:id>")
+@admin_required
+def delete_event(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT image
+        FROM events
+        WHERE id=?
+    """, (id,))
+
+    event = cursor.fetchone()
+
+    if not event:
+
+        conn.close()
+
+        flash(
+            "Event not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_events")
+        )
+
+    delete_image(
+        current_app.config["EVENT_UPLOAD_FOLDER"],
+        event["image"]
+    )
+
+    cursor.execute("""
+        DELETE FROM events
+        WHERE id=?
+    """, (id,))
+
+    conn.commit()
+    conn.close()
+
+    flash(
+        "Event deleted successfully.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_events")
+    )
+
+# =====================================================
+# VIEW GALLERY
+# =====================================================
+
+@admin.route("/admin/gallery")
+@admin_required
+def admin_gallery():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM gallery
+        ORDER BY uploaded_at DESC
+    """)
+
+    images = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_gallery.html",
+        admin=session["admin_name"],
+        images=images
+    )
+
+
+# =====================================================
+# ADD GALLERY IMAGE
+# =====================================================
+
+@admin.route("/admin/gallery/add", methods=["GET", "POST"])
+@admin_required
+def add_gallery():
+
+    if request.method == "POST":
+
+        title = request.form.get(
+            "title",
+            ""
+        ).strip()
+
+        description = request.form.get(
+            "description",
+            ""
+        ).strip()
+
+        image = request.files.get("image")
+
+        if not image or image.filename == "":
+
+            flash(
+                "Please select an image.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.add_gallery")
+            )
+
+        if not allowed_file(image.filename):
+
+            flash(
+                "Only PNG, JPG, JPEG, GIF and WEBP images are allowed.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.add_gallery")
+            )
+
+        filename = save_image(
+            image,
+            current_app.config["GALLERY_UPLOAD_FOLDER"],
+            str(session["admin_id"])
+        )
+
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO gallery
+            (
+                title,
+                description,
+                image
+            )
+            VALUES
+            (?, ?, ?)
+        """, (
+            title,
+            description,
+            filename
+        ))
+
+        conn.commit()
+        conn.close()
+
+        flash(
+            "Gallery image uploaded successfully.",
+            "success"
+        )
+
+        return redirect(
+            url_for("admin.admin_gallery")
+        )
+
+    return render_template(
+        "add_gallery.html",
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# DELETE GALLERY IMAGE
+# =====================================================
+
+@admin.route("/admin/gallery/delete/<int:id>")
+@admin_required
+def delete_gallery(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT image
+        FROM gallery
+        WHERE id=?
+    """, (id,))
+
+    gallery = cursor.fetchone()
+
+    if not gallery:
+
+        conn.close()
+
+        flash(
+            "Gallery image not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_gallery")
+        )
+
+    delete_image(
+        current_app.config["GALLERY_UPLOAD_FOLDER"],
+        gallery["image"]
+    )
+
+    cursor.execute("""
+        DELETE FROM gallery
+        WHERE id=?
+    """, (id,))
+
+    conn.commit()
+    conn.close()
+
+    flash(
+        "Gallery image deleted successfully.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_gallery")
+    )
+
+# =====================================================
+# VIEW ANNOUNCEMENTS
+# =====================================================
+
+@admin.route("/admin/announcements")
+@admin_required
+def admin_announcements():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM announcements
+        ORDER BY created_at DESC
+    """)
+
+    announcements = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_announcements.html",
+        announcements=announcements,
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# ADD ANNOUNCEMENT
+# =====================================================
+
+@admin.route("/admin/announcements/add", methods=["GET", "POST"])
+@admin_required
+def add_announcement():
+
+    if request.method == "POST":
+
+        title = request.form.get(
+            "title",
+            ""
+        ).strip()
+
+        message = request.form.get(
+            "message",
+            ""
+        ).strip()
+
+        if title == "" or message == "":
+
+            flash(
+                "Please fill all fields.",
+                "danger"
+            )
+
+            return redirect(
+                url_for("admin.add_announcement")
+            )
+
+        conn = get_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO announcements
+            (
+                title,
+                message
+            )
+            VALUES
+            (?, ?)
+        """, (
+            title,
+            message
+        ))
+
+        conn.commit()
+        conn.close()
+
+        flash(
+            "Announcement added successfully.",
+            "success"
+        )
+
+        return redirect(
+            url_for("admin.admin_announcements")
+        )
+
+    return render_template(
+        "add_announcement.html",
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# EDIT ANNOUNCEMENT
+# =====================================================
+
+@admin.route("/admin/announcements/edit/<int:id>", methods=["GET", "POST"])
+@admin_required
+def edit_announcement(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+
+        title = request.form.get(
+            "title",
+            ""
+        ).strip()
+
+        message = request.form.get(
+            "message",
+            ""
+        ).strip()
+
+        cursor.execute("""
+            UPDATE announcements
+            SET
+                title=?,
+                message=?
+            WHERE id=?
+        """, (
+            title,
+            message,
+            id
+        ))
+
+        conn.commit()
+        conn.close()
+
+        flash(
+            "Announcement updated successfully.",
+            "success"
+        )
+
+        return redirect(
+            url_for("admin.admin_announcements")
+        )
+
+    cursor.execute("""
+        SELECT *
+        FROM announcements
+        WHERE id=?
+    """, (id,))
+
+    announcement = cursor.fetchone()
+
+    conn.close()
+
+    if announcement is None:
+
+        flash(
+            "Announcement not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_announcements")
+        )
+
+    return render_template(
+        "edit_announcement.html",
+        announcement=announcement,
+        admin=session["admin_name"]
+    )
+
+
+# =====================================================
+# DELETE ANNOUNCEMENT
+# =====================================================
+
+@admin.route("/admin/announcements/delete/<int:id>")
+@admin_required
+def delete_announcement(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM announcements
+        WHERE id=?
+    """, (id,))
+
+    announcement = cursor.fetchone()
+
+    if announcement is None:
+
+        conn.close()
+
+        flash(
+            "Announcement not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_announcements")
+        )
+
+    cursor.execute("""
+        DELETE FROM announcements
+        WHERE id=?
+    """, (id,))
+
+    conn.commit()
+    conn.close()
+
+    flash(
+        "Announcement deleted successfully.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_announcements")
+    )
+
+# =====================================================
+# ALLOWED IMAGE EXTENSIONS
+# =====================================================
+
+ALLOWED_EXTENSIONS = {
+    "png",
+    "jpg",
+    "jpeg",
+    "gif",
+    "webp"
+}
+
+
+def allowed_file(filename):
+
+    return (
+        "." in filename and
+        filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+    )
+
+
+# =====================================================
+# SAVE IMAGE
+# =====================================================
+
+def save_image(image, folder, prefix="file"):
+
+    extension = image.filename.rsplit(".", 1)[1].lower()
+
+    filename = secure_filename(
+        f"{prefix}_{os.urandom(8).hex()}.{extension}"
+    )
+
+    os.makedirs(folder, exist_ok=True)
+
+    image.save(
+        os.path.join(folder, filename)
+    )
+
+    return filename
+
+
+# =====================================================
+# DELETE IMAGE
+# =====================================================
+
+def delete_image(folder, filename):
+
+    if not filename:
+        return
+
+    # Don't delete default images
+    default_images = {
+        "default.png",
+        "default.jpg",
+        "default_event.jpg",
+        "default_gallery.jpg"
+    }
+
+    if filename in default_images:
+        return
+
+    filepath = os.path.join(folder, filename)
+
+    if os.path.exists(filepath):
+        try:
+            os.remove(filepath)
+        except Exception:
+            pass
+
+
+# =====================================================
+# ADMIN LOGOUT
+# =====================================================
+
+@admin.route("/admin/logout")
+@admin_required
+def admin_logout():
+
+    session.pop("admin_id", None)
+    session.pop("admin_name", None)
+    session.pop("admin_email", None)
+    session.pop("admin_role", None)
+
+    flash(
+        "Logged out successfully.",
+        "success"
+    )
+
+    return redirect(
+        url_for("admin.admin_login")
+    )

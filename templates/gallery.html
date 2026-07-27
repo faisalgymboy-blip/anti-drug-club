@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Anti Drug Club</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+      
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <h2>Anti Drug Club</h2>
+    </div>
+
+    <ul class="menu">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/activities">Activities</a></li>
+        <li><a href="/gallery" class="active">Gallery</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/login" class="register-btn">Login</a></li>
+    </ul>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Gallery</h1>
+
+        <p>
+            Memories from our awareness programs, rallies,
+            workshops and student activities.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Event Gallery</h2>
+
+        <p>
+            Every picture tells the story of our commitment
+            towards a drug-free society.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery1.jpg') }}" alt="">
+            <h3>Awareness Seminar</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery2.jpg') }}" alt="">
+            <h3>Guest Lecture</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery3.jpg') }}" alt="">
+            <h3>Poster Competition</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery4.jpg') }}" alt="">
+            <h3>Campus Rally</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery5.jpg') }}" alt="">
+            <h3>Student Volunteers</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery6.jpg') }}" alt="">
+            <h3>Interactive Session</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery7.jpg') }}" alt="">
+            <h3>Oath Taking</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery8.jpg') }}" alt="">
+            <h3>Awareness Walk</h3>
+        </div>
+
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/gallery9.jpg') }}" alt="">
+            <h3>Club Members</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATISTICS ================= -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Gallery Highlights</h2>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>500+</h2>
+            <p>Photos</p>
+        </div>
+
+        <div class="card">
+            <h2>25+</h2>
+            <p>Programs</p>
+        </div>
+
+        <div class="card">
+            <h2>1000+</h2>
+            <p>Participants</p>
+        </div>
+
+        <div class="card">
+            <h2>50+</h2>
+            <p>Volunteers</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer style="background:#0A2647;color:white;text-align:center;padding:20px;">
+
+    <h3>Anti Drug Club</h3>
+
+    <p>
+        © 2026 All Rights Reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>

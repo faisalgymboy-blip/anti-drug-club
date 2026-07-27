@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Login to the Anti Drug Club Management System">
+
+    <title>Login | Anti Drug Club</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        FLASH MESSAGE
+========================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+    {% for category, message in messages %}
+
+    <div class="alert {{ category }}">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span>{{ message }}</span>
+
+    </div>
+
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- ==========================
+        LOGIN SECTION
+========================== -->
+
+<section class="login-section">
+
+<div class="container">
+
+<div class="login-box">
+
+    <!-- Logo -->
+
+    <div class="logo-section">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ANTI DRUG CLUB</h2>
+
+    <p>Dhanalakshmi Srinivasan University</p>
+
+    </div>
+
+    <h1>Welcome Back 👋</h1>
+
+    <p>
+
+        Login to continue to your account.
+
+    </p>
+
+    <!-- Login Form -->
+
+    <form action="{{ url_for('auth.login') }}"
+          method="POST">
+
+        <!-- Email -->
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                autocomplete="email"
+                required>
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="input-box password-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required>
+
+            <span id="togglePassword">
+
+                <i class="fa-solid fa-eye"></i>
+
+            </span>
+
+        </div>
+
+        <!-- Remember -->
+
+        <div class="options">
+
+    <label>
+
+        <input type="checkbox">
+
+        Remember Me
+
+    </label>
+
+    <a href="{{ url_for('auth.forgot_password') }}">
+
+        <i class="fa-solid fa-key"></i>
+
+        Forgot Password?
+
+    </a>
+
+ </div>
+
+        <!-- Button -->
+
+        <button type="submit">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Login
+
+        </button>
+
+    </form>
+
+    <!-- Register -->
+
+    <div class="register">
+
+        Don't have an account?
+
+        <a href="{{ url_for('auth.register') }}">
+
+            Register Now
+
+        </a>
+
+    </div>
+
+    <!-- Home -->
+
+    <div class="home-link">
+
+        <a href="{{ url_for('main.home') }}">
+
+            <i class="fa-solid fa-house"></i>
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+        FOOTER
+========================== -->
+
+<footer>
+
+    © 2026 Anti Drug Club |
+    All Rights Reserved.
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

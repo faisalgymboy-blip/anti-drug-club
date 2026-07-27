@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Official Anti Drug Club Website - Dhanalakshmi Srinivasan University">
+
+    <meta name="keywords"
+          content="Anti Drug Club, DSU, Drug Free Campus, Awareness">
+
+    <meta name="author"
+          content="Anti Drug Club">
+
+    <title>Anti Drug Club | Dhanalakshmi Srinivasan University</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+      
+</head>
+
+<body>
+
+<!-- ==========================================
+                NAVBAR
+========================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ANTI DRUG CLUB</h2>
+
+   </div>
+
+    <ul class="menu">
+
+        <li>
+            <a href="{{ url_for('main.home') }}" class="active">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('main.about') }}">
+                About
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('main.activities') }}">
+                Activities
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('main.public_gallery') }}">
+                Gallery
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('main.contact') }}">
+                Contact
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('auth.register') }}"
+               class="register-btn">
+                Register
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('auth.login') }}"
+               class="register-btn">
+                Student Login
+            </a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('admin.admin_login') }}"
+               class="admin-btn">
+                Admin Login
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="menu-btn">
+
+        <i class="fas fa-bars"></i>
+
+    </div>
+
+</nav>
+
+<!-- ==========================================
+                HERO SECTION
+========================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h4>
+            Welcome to
+        </h4>
+
+        <h1>
+
+            Anti Drug Club
+
+            <br>
+
+            <span class="highlight">
+                Dhanalakshmi Srinivasan University
+            </span>
+
+        </h1>
+
+        <p>
+
+            Together we stand against drug abuse by
+            promoting awareness, leadership,
+            responsibility, and a healthy lifestyle.
+
+            Join our mission to build a safer,
+            stronger, and drug-free campus.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('auth.register') }}"
+               class="btn">
+
+                Join Our Club
+
+            </a>
+
+            <a href="{{ url_for('auth.login') }}"
+               class="btn">
+
+                Student Login
+
+            </a>
+
+            <a href="{{ url_for('admin.admin_login') }}"
+               class="btn btn-outline">
+
+                Admin Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                FEATURES SECTION
+========================================== -->
+
+<section class="features">
+
+    <div class="section-title">
+
+        <h2>Why Join the Anti Drug Club?</h2>
+
+        <p>
+
+            Become a part of a student movement dedicated to
+            creating a healthy, responsible, and drug-free society.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-users fa-3x icon-green"></i>
+
+            <h3>Strong Community</h3>
+
+            <p>
+
+                Connect with motivated students who work together
+                to spread awareness and create a positive campus
+                environment.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-book-reader fa-3x icon-green"></i>
+
+            <h3>Learning Opportunities</h3>
+
+            <p>
+
+                Participate in awareness seminars, workshops,
+                leadership programs, and expert guest lectures.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-handshake fa-3x icon-green"></i>
+
+            <h3>Social Service</h3>
+
+            <p>
+
+                Join rallies, campaigns, volunteer programs,
+                and community outreach activities that create
+                real social impact.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+                ABOUT SECTION
+========================================== -->
+
+<section id="about">
+
+    <div class="section-title">
+
+        <h2>About Our Club</h2>
+
+        <p>
+
+            The Anti Drug Club of Dhanalakshmi Srinivasan
+            University is committed to preventing drug abuse
+            through awareness, education, leadership,
+            and community engagement.
+
+            Our members work together to encourage healthy
+            lifestyles and inspire students to become
+            responsible citizens.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-bullseye fa-3x icon-green"></i>
+
+            <h3>Our Mission</h3>
+
+            <p>
+
+                To educate students about the harmful effects
+                of drug abuse, encourage healthy lifestyles,
+                and develop socially responsible leaders.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-eye fa-3x icon-green"></i>
+
+            <h3>Our Vision</h3>
+
+            <p>
+
+                To create a safe, healthy, and drug-free campus
+                where every student contributes positively to society.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-heart fa-3x icon-green"></i>
+
+            <h3>Core Values</h3>
+
+            <p>
+
+                Awareness<br>
+
+                Leadership<br>
+
+                Integrity<br>
+
+                Respect<br>
+
+                Teamwork<br>
+
+                Community Service
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+            CLUB STATISTICS
+========================================== -->
+
+<section class="statistics">
+
+    <div class="section-title">
+
+        <h2>Our Impact</h2>
+
+        <p>
+
+            Every year our Anti Drug Club reaches hundreds of
+            students through awareness programs and social
+            responsibility initiatives.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-users fa-3x icon-green"></i>
+
+            <h2>500+</h2>
+
+            <p>Registered Members</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-calendar-check fa-3x icon-green"></i>
+
+            <h2>50+</h2>
+
+            <p>Awareness Events</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-school fa-3x icon-green"></i>
+
+            <h2>3000+</h2>
+
+            <p>Students Reached</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-award fa-3x icon-green"></i>
+
+            <h2>25+</h2>
+
+            <p>Community Programs</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+            OUR OBJECTIVES
+========================================== -->
+
+<section class="objectives">
+
+    <div class="section-title">
+
+        <h2>Our Objectives</h2>
+
+        <p>
+
+            We aim to educate, inspire and empower every student
+            to lead a healthy and drug-free lifestyle.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-book-open fa-3x icon-green"></i>
+
+            <h3>Education</h3>
+
+            <p>
+
+                Conduct awareness seminars, workshops and
+                educational programs on drug prevention.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-user-group fa-3x icon-green"></i>
+
+            <h3>Student Engagement</h3>
+
+            <p>
+
+                Encourage students to participate in club
+                activities and become responsible leaders.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-handshake-angle fa-3x icon-green"></i>
+
+            <h3>Community Outreach</h3>
+
+            <p>
+
+                Work together with schools, hospitals,
+                NGOs and government organizations to
+                spread awareness.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-seedling fa-3x icon-green"></i>
+
+            <h3>Healthy Lifestyle</h3>
+
+            <p>
+
+                Inspire students to adopt positive habits,
+                discipline and healthy living.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                ACTIVITIES
+========================================== -->
+
+<section id="activities" class="activities">
+
+    <div class="section-title">
+
+        <h2>Our Activities</h2>
+
+        <p>
+
+            Throughout the academic year, the Anti Drug Club
+            organizes educational and community programs that
+            encourage students to lead a healthy and drug-free life.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-bullhorn fa-3x icon-green"></i>
+
+            <h3>Awareness Campaigns</h3>
+
+            <p>
+
+                Conduct campus awareness campaigns,
+                rallies and public outreach activities
+                to educate students on drug prevention.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-chalkboard-teacher fa-3x icon-green"></i>
+
+            <h3>Guest Lectures</h3>
+
+            <p>
+
+                Invite doctors, police officers,
+                psychologists and social workers
+                to share valuable knowledge.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-trophy fa-3x icon-green"></i>
+
+            <h3>Competitions</h3>
+
+            <p>
+
+                Organize quizzes, poster making,
+                speech competitions and slogan
+                contests to promote awareness.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-tree fa-3x icon-green"></i>
+
+            <h3>Social Service</h3>
+
+            <p>
+
+                Participate in tree plantation,
+                village awareness drives and
+                community development activities.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="center-btn">
+
+        <a href="{{ url_for('main.activities') }}"
+           class="btn">
+
+            View All Activities
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+            GALLERY PREVIEW
+========================================== -->
+
+<section class="gallery-preview">
+
+    <div class="section-title">
+
+        <h2>Gallery</h2>
+
+        <p>
+
+            Explore moments from our awareness programs,
+            rallies, workshops and student activities.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <img src="{{ url_for('static', filename='images/gallery1.jpg') }}"
+                 alt="Gallery Image 1">
+
+            <h3>Awareness Seminar</h3>
+
+        </div>
+
+        <div class="card">
+
+            <img src="{{ url_for('static', filename='images/gallery2.jpg') }}"
+                 alt="Gallery Image 2">
+
+            <h3>Campus Rally</h3>
+
+        </div>
+
+        <div class="card">
+
+            <img src="{{ url_for('static', filename='images/gallery3.jpg') }}"
+                 alt="Gallery Image 3">
+
+            <h3>Student Participation</h3>
+
+        </div>
+
+    </div>
+
+    <div class="center-btn">
+
+        <a href="{{ url_for('main.public_gallery') }}"
+           class="btn">
+
+            View Full Gallery
+
+        </a>
+
+    </div>
+
+</section>
+<!-- ==========================================
+            LATEST ANNOUNCEMENTS
+========================================== -->
+
+<section class="announcements">
+
+    <div class="section-title">
+
+        <h2>Latest Announcements</h2>
+
+        <p>
+
+            Stay updated with the latest club activities,
+            seminars, awareness programs and important notices.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-calendar-days fa-3x icon-green"></i>
+
+            <h3>Drug Awareness Seminar</h3>
+
+            <p>
+
+                <strong>Date:</strong> 10 August 2026
+
+            </p>
+
+            <p>
+
+                <strong>Venue:</strong> University Seminar Hall
+
+            </p>
+
+            <p>
+
+                Join experts for an informative seminar on
+                preventing drug abuse among youth.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-person-walking fa-3x icon-green"></i>
+
+            <h3>Campus Awareness Rally</h3>
+
+            <p>
+
+                <strong>Date:</strong> 18 August 2026
+
+            </p>
+
+            <p>
+
+                <strong>Venue:</strong> Main Campus
+
+            </p>
+
+            <p>
+
+                Participate in our awareness rally and
+                support a drug-free society.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-palette fa-3x icon-green"></i>
+
+            <h3>Poster Competition</h3>
+
+            <p>
+
+                <strong>Date:</strong> 25 August 2026
+
+            </p>
+
+            <p>
+
+                <strong>Venue:</strong> Mechanical Block
+
+            </p>
+
+            <p>
+
+                Showcase your creativity and spread
+                awareness through art.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+                JOIN OUR CLUB
+========================================== -->
+
+<section class="join-section">
+
+    <div class="join-overlay">
+
+        <h2>
+
+            Become a Member Today!
+
+        </h2>
+
+        <p>
+
+            Join the Anti Drug Club and become part of
+            a student movement dedicated to building a
+            healthy, responsible and drug-free society.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('auth.register') }}"
+               class="btn">
+
+                Register Now
+
+            </a>
+
+            <a href="{{ url_for('auth.login') }}"
+               class="btn btn-outline">
+
+                Student Login
+
+            </a>
+
+            <a href="{{ url_for('admin.admin_login') }}"
+               class="btn btn-outline">
+
+                Admin Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+                CONTACT SECTION
+========================================== -->
+
+<section id="contact" class="contact-section">
+
+    <div class="section-title">
+
+        <h2>Contact Us</h2>
+
+        <p>
+
+            We'd love to hear from you. Reach out for
+            membership, events, or any club-related queries.
+
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-location-dot fa-3x icon-green"></i>
+
+            <h3>Address</h3>
+
+            <p>
+
+                Dhanalakshmi Srinivasan University<br>
+                School of Engineering & Technology<br>
+                Perambalur, Tamil Nadu
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-envelope fa-3x icon-green"></i>
+
+            <h3>Email</h3>
+
+            <p>
+
+                antidrugclub@dsuniversity.edu.in
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-phone fa-3x icon-green"></i>
+
+            <h3>Phone</h3>
+
+            <p>
+
+                +91 98765 43210
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="center-btn">
+
+        <a href="{{ url_for('main.contact') }}"
+           class="btn">
+
+            Contact Us
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+                GOOGLE MAP
+========================================== -->
+
+<section class="map-section">
+
+    <div class="section-title">
+
+        <h2>Our Location</h2>
+
+    </div>
+
+    <div class="map-container">
+
+        <iframe
+            src="https://www.google.com/maps?q=Dhanalakshmi%20Srinivasan%20University%20Perambalur&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+                SOCIAL MEDIA
+========================================== -->
+
+<section class="social-section">
+
+    <div class="section-title">
+
+        <h2>Follow Us</h2>
+
+        <p>
+
+            Stay connected with our latest awareness
+            campaigns, seminars and club activities.
+
+        </p>
+
+    </div>
+
+    <div class="social-icons">
+
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+        <a href="#"><i class="fab fa-instagram"></i></a>
+
+        <a href="#"><i class="fab fa-youtube"></i></a>
+
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h2>
+
+            Anti Drug Club
+
+        </h2>
+
+        <p>
+
+            Together We Can Build a Drug-Free Society.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            School of Engineering & Technology<br>
+
+            Dhanalakshmi Srinivasan University<br>
+
+            Perambalur, Tamil Nadu
+
+        </p>
+
+        <br>
+
+        <div class="footer-social">
+
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-youtube"></i></a>
+
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+        </div>
+
+        <hr>
+
+        <p>
+
+            © 2026 Anti Drug Club |
+            All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================
+                JAVASCRIPT
+========================================== -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

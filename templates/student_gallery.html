@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gallery | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ANTI DRUG CLUB</h2>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="/dashboard">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/events">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="/gallery">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/announcements">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/profile">
+
+<i class="fa-solid fa-user"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Gallery</h1>
+
+<div class="user">
+
+<strong>{{ fullname }}</strong>
+
+</div>
+
+</div>
+
+<div class="content">
+
+{% if images %}
+
+<div class="gallery-grid">
+
+{% for img in images %}
+
+<div class="gallery-card">
+
+<img src="{{ url_for('static', filename='uploads/gallery/' + img.image) }}">
+
+<h3>{{ img.title }}</h3>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<h2>No Images Available</h2>
+
+<p>The gallery is empty.</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

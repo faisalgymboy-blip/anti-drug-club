@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ANTI DRUG CLUB</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+
+<a href="{{ url_for('auth.dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.profile') }}">
+
+<i class="fa-solid fa-user"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<!-- Topbar -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Welcome, {{ fullname }} 👋
+
+</h1>
+
+<p>
+
+Welcome to the Anti Drug Club Student Portal
+
+</p>
+
+</div>
+
+<div class="user">
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
+class="top-profile">
+
+<span>{{ user.fullname }}</span>
+
+</div>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-users"></i>
+
+<h2>{{ members }}</h2>
+
+<p>Total Members</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<h2>{{ events }}</h2>
+
+<p>Total Events</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-image"></i>
+
+<h2>{{ gallery }}</h2>
+
+<p>Gallery Images</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+<h2>{{ announcements }}</h2>
+
+<p>Announcements</p>
+
+</div>
+
+</div>
+
+<!-- Welcome Section -->
+
+<div class="content">
+
+<h2>
+
+Welcome to Anti Drug Club
+
+</h2>
+
+<p>
+
+Welcome to the Anti Drug Club Student Portal. This platform allows students to stay informed about awareness programs, seminars, competitions, campaigns, club events, announcements, and gallery updates. Together, we can create a healthy, responsible, and drug-free campus.
+
+</p>
+
+</div>
+
+<!-- Mission -->
+
+<div class="content">
+
+<h2>
+
+Our Mission
+
+</h2>
+
+<p>
+
+Our mission is to educate students about the harmful effects of drug abuse, promote healthy lifestyles, organize awareness campaigns, encourage leadership among students, and build a safe and drug-free educational environment.
+
+</p>
+
+</div>
+
+<!-- Quick Access -->
+
+<div class="content">
+
+<h2>
+
+Quick Access
+
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<a href="{{ url_for('auth.events') }}">
+
+<i class="fa-solid fa-calendar-days fa-2x"></i>
+
+<h3>Events</h3>
+
+<p>View upcoming awareness events.</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('auth.gallery') }}">
+
+<i class="fa-solid fa-image fa-2x"></i>
+
+<h3>Gallery</h3>
+
+<p>Browse club activity photos.</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('auth.announcements') }}">
+
+<i class="fa-solid fa-bullhorn fa-2x"></i>
+
+<h3>Announcements</h3>
+
+<p>Read the latest notices.</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('auth.profile') }}">
+
+<i class="fa-solid fa-user fa-2x"></i>
+
+<h3>My Profile</h3>
+
+<p>View and update your profile.</p>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 Anti Drug Club Management System
+
+</p>
+
+<p>
+
+Designed with ❤️ for a Drug-Free Campus
+
+</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

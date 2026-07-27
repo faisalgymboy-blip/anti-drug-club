@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Upload Gallery Image | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ADC Admin</h2>
+
+</div>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Upload Gallery Image
+
+</h1>
+
+<p>
+
+Add new photos from Anti Drug Club activities.
+
+</p>
+
+</div>
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<label>
+
+<i class="fa-solid fa-heading"></i>
+
+Image Title
+
+</label>
+
+<input
+type="text"
+name="title"
+placeholder="Enter image title"
+required>
+
+<label>
+
+<i class="fa-solid fa-align-left"></i>
+
+Description (Optional)
+
+</label>
+
+<textarea
+name="description"
+rows="4"
+placeholder="Enter image description"></textarea>
+
+<label>
+
+<i class="fa-solid fa-image"></i>
+
+Select Image
+
+</label>
+
+<input
+type="file"
+name="image"
+accept="image/*"
+required>
+
+<br><br>
+
+<button type="submit">
+
+<i class="fa-solid fa-upload"></i>
+
+Upload Image
+
+</button>
+
+<a
+href="{{ url_for('admin.admin_gallery') }}"
+class="btn"
+style="margin-left:15px;">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</form>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 Anti Drug Club Management System
+
+</p>
+
+<p>
+
+Designed with ❤️ for a Drug-Free Campus
+
+</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

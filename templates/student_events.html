@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Events | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ANTI DRUG CLUB</h2>
+
+</div>
+<ul>
+
+<li>
+
+<a href="/dashboard">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="/events">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/gallery">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/announcements">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/profile">
+
+<i class="fa-solid fa-user"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<a href="/logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>Club Events</h1>
+
+<div class="user">
+
+<strong>{{ fullname }}</strong>
+
+</div>
+
+</div>
+
+{% if events %}
+
+{% for event in events %}
+
+<div class="content">
+
+<h2>{{ event.title }}</h2>
+
+<p><strong>📅 Date:</strong> {{ event.event_date }}</p>
+
+<p><strong>📍 Location:</strong> {{ event.location }}</p>
+
+<p>{{ event.description }}</p>
+
+{% if event.image %}
+
+<img
+src="{{ url_for('static', filename='uploads/events/' + event.image) }}"
+style="width:100%;max-width:500px;border-radius:10px;margin-top:15px;">
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="content">
+
+<h2>No Events Available</h2>
+
+<p>The admin has not added any events yet.</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

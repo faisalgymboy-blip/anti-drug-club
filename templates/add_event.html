@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Add Event | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+  <div class="logo">
+
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         alt="Anti Drug Club Logo"
+         class="club-logo">
+
+    <h2>ADC Admin</h2>
+  </div>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Add New Event
+
+</h1>
+
+<p>
+
+Create a new Anti Drug Club awareness event.
+
+</p>
+
+</div>
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+</div>
+
+</div>
+
+<div class="content">
+
+<form method="POST"
+enctype="multipart/form-data">
+
+<label>
+
+<i class="fa-solid fa-heading"></i>
+
+Event Title
+
+</label>
+
+<input
+type="text"
+name="title"
+placeholder="Enter event title"
+required>
+
+<label>
+
+<i class="fa-solid fa-align-left"></i>
+
+Description
+
+</label>
+
+<textarea
+name="description"
+rows="5"
+placeholder="Enter event description"
+required></textarea>
+
+<label>
+
+<i class="fa-solid fa-calendar"></i>
+
+Event Date
+
+</label>
+
+<input
+type="date"
+name="event_date"
+required>
+
+<label>
+
+<i class="fa-solid fa-location-dot"></i>
+
+Location
+
+</label>
+
+<input
+type="text"
+name="location"
+placeholder="Enter event location"
+required>
+
+<label>
+
+<i class="fa-solid fa-image"></i>
+
+Event Image
+
+</label>
+
+<input
+type="file"
+name="image"
+accept="image/*">
+
+<br><br>
+
+<button type="submit">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Event
+
+</button>
+
+<a href="{{ url_for('admin.admin_events') }}"
+class="btn"
+style="margin-left:15px;">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</form>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 Anti Drug Club Management System
+
+</p>
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

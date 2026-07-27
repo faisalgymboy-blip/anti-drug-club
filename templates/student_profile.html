@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+<!-- Flash Messages -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+alt="Logo"
+class="club-logo">
+
+<h2>ANTI DRUG CLUB</h2>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="{{ url_for('auth.dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="{{ url_for('auth.profile') }}">
+
+<i class="fa-solid fa-user"></i>
+
+My Profile
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('auth.logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<!-- Topbar -->
+
+<div class="topbar">
+
+<div>
+
+<h1>Student Profile</h1>
+
+<p>Manage your profile information.</p>
+
+</div>
+
+<div class="user">
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
+class="top-profile"
+alt="Profile">
+
+<span>
+
+{{ user.fullname }}
+
+</span>
+
+</div>
+
+</div>
+
+<!-- Content -->
+
+<div class="content">
+
+<!-- ==========================
+     PROFILE INFORMATION
+========================== -->
+
+<div class="profile-card">
+
+<div class="profile-header">
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
+class="profile-photo"
+id="previewImage"
+alt="Profile Photo">
+
+<h2>{{ user.fullname }}</h2>
+
+<p>
+
+Anti Drug Club Student Member
+
+</p>
+
+</div>
+
+<form
+method="POST"
+enctype="multipart/form-data">
+
+<label>
+
+<i class="fa-solid fa-camera"></i>
+
+Profile Photo
+
+</label>
+
+<input
+type="file"
+id="profile_image"
+name="profile_image"
+accept=".jpg,.jpeg,.png">
+
+<label>
+
+<i class="fa-solid fa-user"></i>
+
+Full Name
+
+</label>
+
+<input
+type="text"
+name="fullname"
+value="{{ user.fullname }}"
+required>
+
+<label>
+
+<i class="fa-solid fa-envelope"></i>
+
+Email Address
+
+</label>
+
+<input
+type="email"
+name="email"
+value="{{ user.email }}"
+required>
+
+<label>
+
+<i class="fa-solid fa-phone"></i>
+
+Phone Number
+
+</label>
+
+<input
+type="text"
+name="phone"
+value="{{ user.phone }}"
+required>
+
+<label>
+
+<i class="fa-solid fa-id-card"></i>
+
+Register Number
+
+</label>
+
+<input
+type="text"
+value="{{ user.register_no }}"
+readonly>
+
+<label>
+
+<i class="fa-solid fa-building"></i>
+
+Department
+
+</label>
+
+<input
+type="text"
+value="{{ user.department }}"
+readonly>
+
+<label>
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Year
+
+</label>
+
+<input
+type="text"
+value="{{ user.year }}"
+readonly>
+
+<br><br>
+
+<div class="button-group">
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+<a
+href="{{ url_for('auth.dashboard') }}"
+class="btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- =====================================
+     CHANGE PASSWORD
+===================================== -->
+
+<div class="profile-card">
+
+    <div class="profile-header">
+
+        <i class="fa-solid fa-lock profile-photo"
+           style="display:flex;
+                  justify-content:center;
+                  align-items:center;
+                  font-size:50px;
+                  background:#f4f4f4;">
+        </i>
+
+        <h2>
+
+            Change Password
+
+        </h2>
+
+        <p>
+
+            Keep your account secure by updating your password regularly.
+
+        </p>
+
+    </div>
+
+    <form
+        action="{{ url_for('auth.change_password') }}"
+        method="POST">
+
+        <label>
+
+            <i class="fa-solid fa-key"></i>
+
+            Current Password
+
+        </label>
+
+        <input
+            type="password"
+            id="current_password"
+            name="current_password"
+            placeholder="Enter Current Password"
+            required>
+
+        <label>
+
+            <i class="fa-solid fa-lock"></i>
+
+            New Password
+
+        </label>
+
+        <input
+            type="password"
+            id="new_password"
+            name="new_password"
+            placeholder="Enter New Password"
+            required>
+
+        <label>
+
+            <i class="fa-solid fa-lock"></i>
+
+            Confirm New Password
+
+        </label>
+
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Confirm New Password"
+            required>
+
+        <br><br>
+
+        <div class="button-group">
+
+            <button
+                type="submit">
+
+                <i class="fa-solid fa-key"></i>
+
+                Change Password
+
+            </button>
+
+            <button
+                type="reset"
+                class="btn">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+                Reset
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+<p>
+
+© 2026 Anti Drug Club Management System
+
+</p>
+
+<p>
+
+Designed with ❤️ for a Drug-Free Campus
+
+</p>
+
+</footer>
+
+</div>
+
+<!-- JavaScript -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

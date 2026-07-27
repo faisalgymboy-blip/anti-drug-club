@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Announcement</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="icon" type="image/png"
+      href="{{ url_for('static', filename='images/logo.png') }}">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+display:flex;
+}
+
+.sidebar{
+width:240px;
+min-height:100vh;
+background:#0d6efd;
+padding:20px;
+position:fixed;
+}
+
+.sidebar h2{
+color:#fff;
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin-bottom:8px;
+text-decoration:none;
+color:#fff;
+border-radius:8px;
+transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+background:#fff;
+color:#0d6efd;
+}
+
+.main{
+margin-left:240px;
+width:100%;
+}
+
+.topbar{
+background:#fff;
+padding:18px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.content{
+padding:35px;
+}
+
+.form-box{
+background:#fff;
+max-width:750px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+
+.form-box h2{
+margin-bottom:25px;
+color:#0d6efd;
+text-align:center;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-top:18px;
+margin-bottom:8px;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+resize:vertical;
+min-height:180px;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+margin-top:30px;
+}
+
+.save-btn{
+flex:1;
+background:#198754;
+color:#fff;
+padding:12px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+.save-btn:hover{
+background:#157347;
+}
+
+.cancel-btn{
+flex:1;
+background:#6c757d;
+color:#fff;
+text-decoration:none;
+text-align:center;
+padding:12px;
+border-radius:8px;
+}
+
+.cancel-btn:hover{
+background:#5a6268;
+}
+
+.flash{
+padding:14px;
+margin-bottom:20px;
+border-radius:8px;
+}
+
+.success{
+background:#d1e7dd;
+color:#0f5132;
+}
+
+.danger{
+background:#f8d7da;
+color:#842029;
+}
+
+@media(max-width:768px){
+
+.sidebar{
+width:70px;
+}
+
+.sidebar h2{
+display:none;
+}
+
+.sidebar span{
+display:none;
+}
+
+.main{
+margin-left:70px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Admin</h2>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+<i class="fa-solid fa-gauge"></i>
+<span> Dashboard</span>
+</a>
+
+<a href="{{ url_for('admin.admin_members') }}">
+<i class="fa-solid fa-users"></i>
+<span> Members</span>
+</a>
+
+<a href="{{ url_for('admin.admin_events') }}">
+<i class="fa-solid fa-calendar"></i>
+<span> Events</span>
+</a>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+<i class="fa-solid fa-images"></i>
+<span> Gallery</span>
+</a>
+
+<a class="active"
+href="{{ url_for('admin.admin_announcements') }}">
+<i class="fa-solid fa-bullhorn"></i>
+<span> Announcements</span>
+</a>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span> Logout</span>
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="topbar">
+
+<h2>Edit Announcement</h2>
+
+<div>
+
+Welcome,
+<strong>{{ admin }}</strong>
+
+</div>
+
+</div>
+
+<div class="content">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="flash {{ category }}">
+{{ message }}
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="form-box">
+
+<h2>
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+Edit Announcement
+
+</h2>
+
+<form method="POST">
+
+<label>
+
+Announcement Title
+
+</label>
+
+<input
+type="text"
+name="title"
+value="{{ announcement.title }}"
+required>
+
+<label>
+
+Announcement Message
+
+</label>
+
+<textarea
+name="message"
+required>{{ announcement.message }}</textarea>
+
+<div class="buttons">
+
+<button
+type="submit"
+class="save-btn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Update Announcement
+
+</button>
+
+<a
+href="{{ url_for('admin.admin_announcements') }}"
+class="cancel-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
