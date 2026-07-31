@@ -13,7 +13,10 @@ app = Flask(__name__)
 # Secret Key
 # =====================================
 
-app.config["SECRET_KEY"] = "antidrugclub_secret_key"
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "antidrugclub_secret_key"
+)
 
 # =====================================
 # Upload Folders

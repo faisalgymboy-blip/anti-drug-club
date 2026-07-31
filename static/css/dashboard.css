@@ -2411,6 +2411,1116 @@ body{
 
 }
 
-/* =========================================
-   END OF FILE
-========================================= */
+/* =====================================================
+   MODERN DASHBOARD UI
+   PART 1
+   HERO SECTION
+===================================================== */
+
+/* ===========================
+   DATE & TIME
+=========================== */
+
+.date-time{
+
+    text-align:right;
+
+    margin-right:15px;
+
+}
+
+.date-time h3{
+
+    color:var(--primary);
+
+    font-size:16px;
+
+    font-weight:600;
+
+    margin-bottom:5px;
+
+}
+
+.date-time small{
+
+    color:#777;
+
+    font-size:13px;
+
+}
+
+/* ===========================
+   HERO BANNER
+=========================== */
+
+.hero-banner{
+
+    width:100%;
+
+    background:linear-gradient(135deg,#0A2647,#2ECC71);
+
+    color:#fff;
+
+    border-radius:22px;
+
+    padding:45px;
+
+    margin-bottom:35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+    animation:fadeUp .8s ease;
+
+}
+
+.hero-banner::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:320px;
+
+    height:320px;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:50%;
+
+    top:-140px;
+
+    right:-80px;
+
+}
+
+.hero-banner::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    background:rgba(255,255,255,.06);
+
+    border-radius:50%;
+
+    bottom:-120px;
+
+    left:-80px;
+
+}
+
+/* ===========================
+   HERO CONTENT
+=========================== */
+
+.hero-content{
+
+    width:65%;
+
+    z-index:2;
+
+}
+
+.hero-content h2{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+    line-height:1.3;
+
+}
+
+.hero-content p{
+
+    font-size:16px;
+
+    line-height:1.9;
+
+    opacity:.95;
+
+    max-width:700px;
+
+}
+
+/* ===========================
+   HERO BUTTONS
+=========================== */
+
+.hero-buttons{
+
+    margin-top:30px;
+
+    display:flex;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.hero-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:14px 28px;
+
+    background:#fff;
+
+    color:#0A2647;
+
+    text-decoration:none;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.hero-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+.hero-btn.outline{
+
+    background:transparent;
+
+    color:#fff;
+
+    border:2px solid #fff;
+
+}
+
+.hero-btn.outline:hover{
+
+    background:#fff;
+
+    color:#0A2647;
+
+}
+
+/* ===========================
+   HERO ICON
+=========================== */
+
+.hero-icon{
+
+    width:35%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:2;
+
+}
+
+.hero-icon i{
+
+    font-size:180px;
+
+    color:rgba(255,255,255,.18);
+
+    animation:floatIcon 4s ease-in-out infinite;
+
+}
+
+/* ===========================
+   FLOAT ANIMATION
+=========================== */
+
+@keyframes floatIcon{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+/* =====================================================
+   MODERN DASHBOARD UI
+   PART 2
+   STATISTICS CARDS
+=====================================================*/
+
+/* ===========================
+   STAT CARD
+=========================== */
+
+.stat-card{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    text-align:left;
+
+    color:#fff;
+
+    border:none;
+
+    overflow:hidden;
+
+    position:relative;
+
+    min-height:170px;
+
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:180px;
+
+    background:rgba(255,255,255,.10);
+
+    border-radius:50%;
+
+    top:-80px;
+
+    right:-60px;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px) scale(1.02);
+
+}
+
+/* ===========================
+   CARD COLORS
+=========================== */
+
+.stat-card.blue{
+
+    background:linear-gradient(135deg,#0A2647,#154c87);
+
+}
+
+.stat-card.green{
+
+    background:linear-gradient(135deg,#2ECC71,#27ae60);
+
+}
+
+.stat-card.purple{
+
+    background:linear-gradient(135deg,#7B2CBF,#9D4EDD);
+
+}
+
+.stat-card.orange{
+
+    background:linear-gradient(135deg,#F39C12,#E67E22);
+
+}
+
+/* ===========================
+   ICON
+=========================== */
+
+.card-icon{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.20);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+.card-icon i{
+
+    font-size:34px;
+
+    color:#fff;
+
+    margin:0;
+
+}
+
+/* ===========================
+   CARD INFO
+=========================== */
+
+.card-info{
+
+    flex:1;
+
+    margin-left:22px;
+
+}
+
+.card-info h2{
+
+    font-size:38px;
+
+    color:#fff;
+
+    margin-bottom:8px;
+
+    font-weight:700;
+
+}
+
+.card-info p{
+
+    color:#fff;
+
+    font-size:18px;
+
+    margin-bottom:6px;
+
+    opacity:.95;
+
+}
+
+.card-info small{
+
+    color:rgba(255,255,255,.85);
+
+    font-size:13px;
+
+    letter-spacing:.5px;
+
+}
+
+/* ===========================
+   HOVER EFFECT
+=========================== */
+
+.stat-card:hover .card-icon{
+
+    transform:rotate(10deg) scale(1.08);
+
+    transition:.4s;
+
+}
+
+.stat-card:hover .card-info h2{
+
+    letter-spacing:1px;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.stat-card{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    gap:20px;
+
+    padding:30px;
+
+}
+
+.card-info{
+
+    margin-left:0;
+
+}
+
+.card-icon{
+
+    width:75px;
+
+    height:75px;
+
+}
+
+.card-info h2{
+
+    font-size:32px;
+
+}
+
+.card-info p{
+
+    font-size:17px;
+
+}
+
+}
+
+/* =====================================================
+   MODERN DASHBOARD UI
+   PART 3
+   MISSION • VISION • HIGHLIGHTS
+===================================================== */
+
+/* ===========================
+   INFO GRID
+=========================== */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+    gap:25px;
+
+    margin-bottom:35px;
+
+}
+
+/* ===========================
+   INFO CARD
+=========================== */
+
+.info-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.info-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:6px;
+
+    height:100%;
+
+    background:linear-gradient(#0A2647,#2ECC71);
+
+}
+
+.info-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.info-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+}
+
+.info-title i{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:#2ECC71;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+}
+
+.info-title h2{
+
+    color:#0A2647;
+
+    font-size:26px;
+
+    margin:0;
+
+}
+
+.info-card p{
+
+    color:#666;
+
+    line-height:1.9;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   HIGHLIGHT GRID
+=========================== */
+
+.highlight-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+    margin-top:25px;
+
+}
+
+/* ===========================
+   HIGHLIGHT ITEM
+=========================== */
+
+.highlight-item{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.highlight-item:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+.highlight-item i{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:50%;
+
+    background:#2ECC71;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    font-size:30px;
+
+    margin-bottom:18px;
+
+}
+
+.highlight-item h3{
+
+    color:#0A2647;
+
+    font-size:22px;
+
+    margin-bottom:12px;
+
+}
+
+.highlight-item p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+/* ===========================
+   ICON HOVER
+=========================== */
+
+.highlight-item:hover i{
+
+    transform:rotate(10deg) scale(1.08);
+
+    transition:.35s;
+
+}
+
+.info-card:hover .info-title i{
+
+    transform:scale(1.1);
+
+    transition:.35s;
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media(max-width:768px){
+
+.info-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.highlight-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.info-title{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.info-title h2{
+
+    font-size:24px;
+
+}
+
+}
+
+/* =====================================================
+   MODERN DASHBOARD UI
+   PART 4
+   QUICK ACCESS • FOOTER • FINAL POLISH
+===================================================== */
+
+/* ===========================
+   QUICK ACCESS CARD
+=========================== */
+
+.quick-card{
+
+    padding:35px 25px;
+
+    transition:.35s;
+
+    border:2px solid transparent;
+
+}
+
+.quick-card a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+    display:block;
+
+}
+
+.quick-card i{
+
+    width:80px;
+
+    height:80px;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#0A2647,#2ECC71);
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    font-size:34px;
+
+    margin-bottom:20px;
+
+    transition:.35s;
+
+}
+
+.quick-card h3{
+
+    color:#0A2647;
+
+    font-size:22px;
+
+    margin-bottom:12px;
+
+}
+
+.quick-card p{
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+}
+
+.quick-card:hover{
+
+    border-color:#2ECC71;
+
+    transform:translateY(-10px);
+
+}
+
+.quick-card:hover i{
+
+    transform:rotate(12deg) scale(1.08);
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.footer{
+
+    margin-top:45px;
+
+    background:linear-gradient(135deg,#0A2647,#154c87);
+
+    color:#fff;
+
+    border-radius:20px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.footer h3{
+
+    font-size:26px;
+
+    margin-bottom:12px;
+
+    font-weight:700;
+
+}
+
+.footer p{
+
+    font-size:16px;
+
+    opacity:.9;
+
+    margin-bottom:10px;
+
+}
+
+.footer small{
+
+    opacity:.75;
+
+    letter-spacing:.5px;
+
+}
+
+/* ===========================
+   CONTENT SPACING
+=========================== */
+
+.content{
+
+    margin-bottom:30px;
+
+}
+
+.info-grid{
+
+    margin-bottom:30px;
+
+}
+
+.highlight-grid{
+
+    margin-top:20px;
+
+}
+
+/* ===========================
+   CARD TRANSITIONS
+=========================== */
+
+.card,
+.info-card,
+.highlight-item,
+.quick-card,
+.hero-banner{
+
+    transition:.35s ease;
+
+}
+
+/* ===========================
+   SECTION TITLE ICON
+=========================== */
+
+.content h2 i{
+
+    color:#2ECC71;
+
+    margin-right:10px;
+
+}
+
+/* ===========================
+   LINK RESET
+=========================== */
+
+a{
+
+    transition:.3s;
+
+}
+
+/* ===========================
+   MOBILE HERO
+=========================== */
+
+@media(max-width:992px){
+
+.hero-banner{
+
+    flex-direction:column;
+
+    text-align:center;
+
+    gap:30px;
+
+}
+
+.hero-content{
+
+    width:100%;
+
+}
+
+.hero-icon{
+
+    width:100%;
+
+}
+
+.hero-icon i{
+
+    font-size:120px;
+
+}
+
+.hero-buttons{
+
+    justify-content:center;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-banner{
+
+    padding:30px 20px;
+
+}
+
+.hero-content h2{
+
+    font-size:28px;
+
+}
+
+.hero-content p{
+
+    font-size:15px;
+
+}
+
+.hero-btn{
+
+    width:100%;
+
+    justify-content:center;
+
+}
+
+.footer{
+
+    padding:25px 18px;
+
+}
+
+.footer h3{
+
+    font-size:22px;
+
+}
+
+.footer p{
+
+    font-size:15px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.hero-content h2{
+
+    font-size:24px;
+
+}
+
+.hero-icon i{
+
+    font-size:90px;
+
+}
+
+.quick-card{
+
+    padding:25px 18px;
+
+}
+
+.quick-card i{
+
+    width:70px;
+
+    height:70px;
+
+    font-size:28px;
+
+}
+
+.quick-card h3{
+
+    font-size:20px;
+
+}
+
+.footer h3{
+
+    font-size:20px;
+
+}
+
+.footer p{
+
+    font-size:14px;
+
+}
+
+}
+
+/* ===========================
+   END OF MODERN DASHBOARD UI
+=========================== */
