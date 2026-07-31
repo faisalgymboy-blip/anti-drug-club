@@ -1,7 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
 <body>
 
 <!-- ===========================
-     SIDEBAR
+        SIDEBAR
 =========================== -->
 
 <div class="sidebar">
@@ -9,58 +33,96 @@
     <div class="logo">
 
         <img
-            src="{{ url_for('static', filename='images/logo.png') }}"
-            class="club-logo"
-            alt="Logo">
+        src="{{ url_for('static', filename='images/logo.png') }}"
+        class="club-logo"
+        alt="Logo">
 
-        <h2>ANTI DRUG CLUB</h2>
+        <h2>
 
-        <p>Drug Free Campus</p>
+            ANTI DRUG CLUB
+
+        </h2>
+
+        <p>
+
+            Drug Free Campus
+
+        </p>
 
     </div>
 
     <ul>
 
         <li class="active">
+
             <a href="{{ url_for('auth.dashboard') }}">
+
                 <i class="fa-solid fa-house"></i>
+
                 Dashboard
+
             </a>
+
         </li>
 
         <li>
+
             <a href="{{ url_for('auth.events') }}">
+
                 <i class="fa-solid fa-calendar-days"></i>
+
                 Events
+
             </a>
+
         </li>
 
         <li>
+
             <a href="{{ url_for('auth.gallery') }}">
+
                 <i class="fa-solid fa-image"></i>
+
                 Gallery
+
             </a>
+
         </li>
 
         <li>
+
             <a href="{{ url_for('auth.announcements') }}">
+
                 <i class="fa-solid fa-bullhorn"></i>
+
                 Announcements
+
             </a>
+
         </li>
 
         <li>
+
             <a href="{{ url_for('auth.profile') }}">
+
                 <i class="fa-solid fa-user"></i>
+
                 My Profile
+
             </a>
+
         </li>
 
         <li>
+
             <a href="{{ url_for('auth.logout') }}">
+
                 <i class="fa-solid fa-right-from-bracket"></i>
+
                 Logout
+
             </a>
+
         </li>
 
     </ul>
@@ -68,13 +130,13 @@
 </div>
 
 <!-- ===========================
-     MAIN
+        MAIN
 =========================== -->
 
 <div class="main">
 
 <!-- ===========================
-     TOPBAR
+        TOPBAR
 =========================== -->
 
 <div class="topbar">
@@ -107,8 +169,9 @@
         </div>
 
         <img
-            src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
-            class="top-profile">
+        src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
+        class="top-profile"
+        alt="Profile">
 
         <span>
 
@@ -121,7 +184,7 @@
 </div>
 
 <!-- ===========================
-     HERO SECTION
+        HERO SECTION
 =========================== -->
 
 <div class="hero-banner">
@@ -137,9 +200,9 @@
 
         <p>
 
-            Stay connected with awareness programs,
-            events, campaigns, announcements and
-            club activities.
+            Stay connected with awareness
+            programs, seminars, campaigns,
+            announcements and club activities.
 
             Together we build a healthy,
             responsible and drug-free campus.
@@ -149,8 +212,8 @@
         <div class="hero-buttons">
 
             <a
-                href="{{ url_for('auth.events') }}"
-                class="hero-btn">
+            href="{{ url_for('auth.events') }}"
+            class="hero-btn">
 
                 <i class="fa-solid fa-calendar-days"></i>
 
@@ -159,8 +222,8 @@
             </a>
 
             <a
-                href="{{ url_for('auth.profile') }}"
-                class="hero-btn outline">
+            href="{{ url_for('auth.profile') }}"
+            class="hero-btn outline">
 
                 <i class="fa-solid fa-user"></i>
 
@@ -181,68 +244,94 @@
 </div>
 
 <!-- ===========================
-     DASHBOARD CARDS
+        DASHBOARD CARDS
 =========================== -->
 
 <div class="cards">
-    <!-- ===========================
-     STATISTICS
-=========================== -->
-
-<div class="cards">
+        <!-- Total Members -->
 
     <div class="card stat-card blue">
 
         <div class="card-icon">
+
             <i class="fa-solid fa-users"></i>
+
         </div>
 
         <div class="card-info">
+
             <h2>{{ members }}</h2>
+
             <p>Total Members</p>
+
             <small>Registered Students</small>
+
         </div>
 
     </div>
+
+    <!-- Total Events -->
 
     <div class="card stat-card green">
 
         <div class="card-icon">
+
             <i class="fa-solid fa-calendar-check"></i>
+
         </div>
 
         <div class="card-info">
+
             <h2>{{ events }}</h2>
+
             <p>Total Events</p>
+
             <small>Awareness Programs</small>
+
         </div>
 
     </div>
+
+    <!-- Gallery -->
 
     <div class="card stat-card purple">
 
         <div class="card-icon">
+
             <i class="fa-solid fa-image"></i>
+
         </div>
 
         <div class="card-info">
+
             <h2>{{ gallery }}</h2>
+
             <p>Gallery Images</p>
+
             <small>Club Memories</small>
+
         </div>
 
     </div>
 
+    <!-- Announcements -->
+
     <div class="card stat-card orange">
 
         <div class="card-icon">
+
             <i class="fa-solid fa-bullhorn"></i>
+
         </div>
 
         <div class="card-info">
+
             <h2>{{ announcements }}</h2>
+
             <p>Announcements</p>
+
             <small>Latest Updates</small>
+
         </div>
 
     </div>
@@ -250,10 +339,12 @@
 </div>
 
 <!-- ===========================
-     MISSION & VISION
+        MISSION & VISION
 =========================== -->
 
 <div class="info-grid">
+
+    <!-- Mission -->
 
     <div class="info-card">
 
@@ -267,18 +358,19 @@
 
         <p>
 
-            Our mission is to educate students about
-            the harmful effects of drug abuse,
+            Our mission is to educate students
+            about the harmful effects of drug abuse,
             organize awareness campaigns,
             encourage leadership,
             promote healthy lifestyles,
-            and create a safe,
-            responsible,
-            and drug-free campus.
+            and create a safe, responsible,
+            and drug-free educational environment.
 
         </p>
 
     </div>
+
+    <!-- Vision -->
 
     <div class="info-card">
 
@@ -292,12 +384,12 @@
 
         <p>
 
-            To build a campus where every student
-            becomes a responsible citizen,
+            To create a healthy campus where every
+            student becomes a responsible citizen,
             spreads awareness,
-            supports a healthy society,
-            and contributes towards a
-            drug-free India.
+            inspires positive change,
+            and contributes towards
+            a drug-free India.
 
         </p>
 
@@ -306,7 +398,7 @@
 </div>
 
 <!-- ===========================
-     CLUB HIGHLIGHTS
+        CLUB HIGHLIGHTS
 =========================== -->
 
 <div class="content">
@@ -329,8 +421,9 @@
 
             <p>
 
-                Build leadership and teamwork
-                through awareness activities.
+                Develop leadership,
+                teamwork and communication
+                through club activities.
 
             </p>
 
@@ -344,8 +437,9 @@
 
             <p>
 
-                Participate in social campaigns
-                and community outreach programs.
+                Participate in awareness
+                campaigns and social
+                responsibility programs.
 
             </p>
 
@@ -360,8 +454,8 @@
             <p>
 
                 Attend seminars,
-                workshops,
-                and awareness sessions.
+                workshops and awareness
+                sessions conducted regularly.
 
             </p>
 
@@ -376,8 +470,8 @@
             <p>
 
                 Earn certificates,
-                recognition,
-                and valuable experience.
+                recognition and
+                valuable experience.
 
             </p>
 
@@ -388,7 +482,7 @@
 </div>
 
 <!-- ===========================
-     QUICK ACCESS
+        QUICK ACCESS
 =========================== -->
 
 <div class="content">
@@ -403,6 +497,8 @@
 
     <div class="cards">
 
+        <!-- Events -->
+
         <div class="card quick-card">
 
             <a href="{{ url_for('auth.events') }}">
@@ -413,14 +509,16 @@
 
                 <p>
 
-                    Explore all upcoming
-                    awareness programs.
+                    Explore awareness programs,
+                    seminars and upcoming events.
 
                 </p>
 
             </a>
 
         </div>
+
+        <!-- Gallery -->
 
         <div class="card quick-card">
 
@@ -432,14 +530,16 @@
 
                 <p>
 
-                    Browse photos from
-                    Anti Drug Club activities.
+                    Browse club activities,
+                    campaigns and memorable moments.
 
                 </p>
 
             </a>
 
         </div>
+
+        <!-- Announcement -->
 
         <div class="card quick-card">
 
@@ -451,14 +551,16 @@
 
                 <p>
 
-                    Stay updated with
-                    the latest notices.
+                    Read the latest notices
+                    and important club updates.
 
                 </p>
 
             </a>
 
         </div>
+
+        <!-- Profile -->
 
         <div class="card quick-card">
 
@@ -470,8 +572,8 @@
 
                 <p>
 
-                    Manage your profile
-                    and account details.
+                    View and update
+                    your profile information.
 
                 </p>
 
@@ -482,8 +584,9 @@
     </div>
 
 </div>
+
 <!-- ===========================
-     WHY JOIN THE CLUB
+        WHY JOIN
 =========================== -->
 
 <div class="content">
@@ -506,8 +609,8 @@
 
             <p>
 
-                Improve your leadership,
-                teamwork and communication skills.
+                Improve leadership,
+                confidence and teamwork.
 
             </p>
 
@@ -521,8 +624,8 @@
 
             <p>
 
-                Help build a healthier and
-                drug-free society.
+                Help create a healthier
+                and drug-free society.
 
             </p>
 
@@ -536,8 +639,8 @@
 
             <p>
 
-                Receive certificates
-                and appreciation for participation.
+                Receive participation
+                and appreciation certificates.
 
             </p>
 
@@ -551,8 +654,8 @@
 
             <p>
 
-                Learn about drug prevention
-                and healthy living.
+                Learn about healthy
+                lifestyles and prevention.
 
             </p>
 
@@ -563,7 +666,7 @@
 </div>
 
 <!-- ===========================
-     FOOTER
+        FOOTER
 =========================== -->
 
 <footer class="footer">
@@ -589,56 +692,70 @@
 </footer>
 
 <!-- ===========================
-     JAVASCRIPT
+        JAVASCRIPT
 =========================== -->
 
 <script>
 
+// ==============================
 // Greeting
+// ==============================
 
-const greeting=document.getElementById("greeting");
+const greeting = document.getElementById("greeting");
 
-const hour=new Date().getHours();
+const hour = new Date().getHours();
 
-if(hour<12){
+if(hour < 12){
 
-greeting.innerHTML="🌞 Good Morning, {{ fullname }}";
+    greeting.innerHTML =
+    "🌞 Good Morning, {{ user.fullname }}";
 
 }
-else if(hour<17){
+else if(hour < 17){
 
-greeting.innerHTML="☀️ Good Afternoon, {{ fullname }}";
+    greeting.innerHTML =
+    "☀️ Good Afternoon, {{ user.fullname }}";
 
 }
 else{
 
-greeting.innerHTML="🌙 Good Evening, {{ fullname }}";
+    greeting.innerHTML =
+    "🌙 Good Evening, {{ user.fullname }}";
 
 }
 
-// Live Date
+// ==============================
+// Live Date & Time
+// ==============================
 
-const date=document.getElementById("currentDate");
+const currentDate =
+document.getElementById("currentDate");
 
-const time=document.getElementById("currentTime");
+const currentTime =
+document.getElementById("currentTime");
 
 function updateClock(){
 
-const now=new Date();
+    const now = new Date();
 
-date.innerHTML=now.toLocaleDateString("en-IN",{
+    currentDate.innerHTML =
+    now.toLocaleDateString("en-IN",{
 
-weekday:"long",
+        weekday:"long",
+        day:"numeric",
+        month:"long",
+        year:"numeric"
 
-day:"numeric",
+    });
 
-month:"long",
+    currentTime.innerHTML =
+    now.toLocaleTimeString("en-IN",{
 
-year:"numeric"
+        hour:"2-digit",
+        minute:"2-digit",
+        second:"2-digit"
 
-});
-
-time.innerHTML=now.toLocaleTimeString("en-IN");
+    });
 
 }
 
@@ -646,25 +763,28 @@ updateClock();
 
 setInterval(updateClock,1000);
 
+// ==============================
 // Card Animation
+// ==============================
 
-const cards=document.querySelectorAll(".card");
+const cards =
+document.querySelectorAll(".card");
 
 cards.forEach((card,index)=>{
 
-card.style.opacity="0";
+    card.style.opacity="0";
 
-card.style.transform="translateY(30px)";
+    card.style.transform="translateY(30px)";
 
-setTimeout(()=>{
+    setTimeout(()=>{
 
-card.style.transition=".6s";
+        card.style.transition="0.6s";
 
-card.style.opacity="1";
+        card.style.opacity="1";
 
-card.style.transform="translateY(0)";
+        card.style.transform="translateY(0)";
 
-},index*150);
+    },index*120);
 
 });
 
