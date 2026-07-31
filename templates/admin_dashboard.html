@@ -3,488 +3,957 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="Anti Drug Club Admin Dashboard">
+<meta name="description"
+content="Anti Drug Club Admin Dashboard">
 
-    <title>Admin Dashboard | Anti Drug Club</title>
+<title>Admin Dashboard | Anti Drug Club</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <link rel="icon" type="image/png"
-      href="{{ url_for('static', filename='images/logo.png') }}">
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
 </head>
 
 <body>
 
-<!-- Flash Messages -->
+<!-- ==========================
+        FLASH MESSAGES
+=========================== -->
 
 {% with messages = get_flashed_messages(with_categories=true) %}
 {% if messages %}
+
 {% for category, message in messages %}
 
 <div class="alert {{ category }}">
 
-    <i class="fa-solid fa-circle-info"></i>
+<i class="fa-solid fa-circle-info"></i>
 
-    {{ message }}
+{{ message }}
 
 </div>
 
 {% endfor %}
+
 {% endif %}
 {% endwith %}
 
-<!-- Sidebar -->
+<!-- ==========================
+        SIDEBAR
+=========================== -->
 
 <div class="sidebar">
 
-    <div class="logo">
+<div class="logo">
 
-    <img src="{{ url_for('static', filename='images/logo.png') }}"
-         alt="Anti Drug Club Logo"
-         class="club-logo">
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Logo">
 
-    <h2>ADC Admin</h2>
+<h2>
 
-</div>
+ADC ADMIN
 
-    <ul>
+</h2>
 
-        <li class="active">
+<p>
 
-            <a href="{{ url_for('admin.admin_dashboard') }}">
+Management Panel
 
-                <i class="fa-solid fa-house"></i>
-
-                Dashboard
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('admin.admin_members') }}">
-
-                <i class="fa-solid fa-users"></i>
-
-                Members
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('admin.admin_events') }}">
-
-                <i class="fa-solid fa-calendar-days"></i>
-
-                Events
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('admin.admin_gallery') }}">
-
-                <i class="fa-solid fa-image"></i>
-
-                Gallery
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('admin.admin_announcements') }}">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                Announcements
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('admin.admin_logout') }}">
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                Logout
-
-            </a>
-
-        </li>
-
-    </ul>
+</p>
 
 </div>
 
-<!-- Main Content -->
+<ul>
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- ==========================
+        MAIN CONTENT
+=========================== -->
 
 <div class="main">
 
-    <!-- Topbar -->
+<!-- ==========================
+        TOPBAR
+=========================== -->
 
-    <div class="topbar">
+<div class="topbar">
 
-        <div>
+<div>
 
-            <h1>
+<h1>
 
-                Welcome, {{ admin }} 👋
+Welcome, {{ admin }} 👋
 
-            </h1>
+</h1>
 
-            <p>
+<p>
 
-                Anti Drug Club Administration Panel
+Anti Drug Club Administration Dashboard
 
-            </p>
-
-        </div>
-
-        <div class="user">
-
-            <i class="fa-solid fa-user-shield fa-2x"></i>
-
-        </div>
-
-    </div>
-
-    <!-- Dashboard Statistics -->
-
-    <div class="cards">
-
-        <div class="card">
-
-            <i class="fa-solid fa-users fa-2x"></i>
-
-            <h2>{{ members }}</h2>
-
-            <p>Total Members</p>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-calendar-check fa-2x"></i>
-
-            <h2>{{ events }}</h2>
-
-            <p>Total Events</p>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-images fa-2x"></i>
-
-            <h2>{{ gallery }}</h2>
-
-            <p>Gallery Images</p>
-
-        </div>
-
-        <div class="card">
-
-            <i class="fa-solid fa-bullhorn fa-2x"></i>
-
-            <h2>{{ announcements }}</h2>
-
-            <p>Announcements</p>
-
-        </div>
-
-    </div>
-
-    <!-- Quick Actions -->
-
-    <div class="content">
-
-        <h2>
-
-            Quick Actions
-
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <a href="{{ url_for('admin.admin_members') }}">
-
-                    <i class="fa-solid fa-user-plus fa-3x"></i>
-
-                    <h3>Manage Members</h3>
-
-                </a>
-
-            </div>
-
-            <div class="card">
-
-                <a href="{{ url_for('admin.admin_events') }}">
-
-                    <i class="fa-solid fa-calendar-plus fa-3x"></i>
-
-                    <h3>Create Event</h3>
-
-                </a>
-
-            </div>
-
-            <div class="card">
-
-                <a href="{{ url_for('admin.admin_gallery') }}">
-
-                    <i class="fa-solid fa-image fa-3x"></i>
-
-                    <h3>Upload Gallery</h3>
-
-                </a>
-
-            </div>
-
-            <div class="card">
-
-                <a href="{{ url_for('admin.admin_announcements') }}">
-
-                    <i class="fa-solid fa-bullhorn fa-3x"></i>
-
-                    <h3>Announcements</h3>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-        <!-- System Overview -->
-
-    <div class="content">
-
-        <h2>
-
-            <i class="fa-solid fa-chart-line"></i>
-
-            System Overview
-
-        </h2>
-
-        <p>
-
-            Welcome to the Anti Drug Club Management System Administration Panel.
-            From here, you can manage student members, organize awareness events,
-            upload gallery images, publish announcements, and monitor club activities.
-
-        </p>
-
-    </div>
-
-    <!-- Recent Activity -->
-
-    <div class="content">
-
-        <h2>
-
-            <i class="fa-solid fa-clock-rotate-left"></i>
-
-            Recent Activity
-
-        </h2>
-
-        <ul class="activity-list">
-
-            <li>
-
-                <i class="fa-solid fa-user-plus"></i>
-
-                Register and manage Anti Drug Club members.
-
-            </li>
-
-            <li>
-
-                <i class="fa-solid fa-calendar-days"></i>
-
-                Create, edit and delete awareness events.
-
-            </li>
-
-            <li>
-
-                <i class="fa-solid fa-image"></i>
-
-                Upload and manage gallery photos.
-
-            </li>
-
-            <li>
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                Publish important announcements.
-
-            </li>
-
-            <li>
-
-                <i class="fa-solid fa-shield-heart"></i>
-
-                Promote a healthy and drug-free campus.
-
-            </li>
-
-        </ul>
-
-    </div>
-
-    <!-- Administrator Tips -->
-
-    <div class="content">
-
-        <h2>
-
-            <i class="fa-solid fa-lightbulb"></i>
-
-            Administrator Tips
-
-        </h2>
-
-        <div class="cards">
-
-            <div class="card">
-
-                <i class="fa-solid fa-users"></i>
-
-                <h3>Members</h3>
-
-                <p>
-
-                    Keep student records accurate and remove inactive members when necessary.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-calendar-check"></i>
-
-                <h3>Events</h3>
-
-                <p>
-
-                    Schedule awareness programs and workshops regularly.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-camera"></i>
-
-                <h3>Gallery</h3>
-
-                <p>
-
-                    Upload event photos to showcase Anti Drug Club activities.
-
-                </p>
-
-            </div>
-
-            <div class="card">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                <h3>Announcements</h3>
-
-                <p>
-
-                    Inform members about upcoming events and important notices.
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Contact -->
-
-    <div class="content">
-
-        <h2>
-
-            <i class="fa-solid fa-address-card"></i>
-
-            Contact
-
-        </h2>
-
-        <p>
-
-            📧 Email :
-            antidrugclub@college.edu
-
-        </p>
-
-        <p>
-
-            📞 Phone :
-            +91 XXXXX XXXXX
-
-        </p>
-
-        <p>
-
-            📍 Dhanalakshmi Srinivasan University,
-            Perambalur, Tamil Nadu.
-
-        </p>
-
-    </div>
-
-    <!-- Footer -->
-
-    <footer>
-
-        <p>
-
-            © 2026 Anti Drug Club Management System
-
-        </p>
-
-        <p>
-
-            Designed with ❤️ for a Drug-Free Campus
-
-        </p>
-
-    </footer>
+</p>
 
 </div>
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+
+{{ admin }}
+
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================
+        DASHBOARD CARDS
+=========================== -->
+<!-- ==========================================
+            DASHBOARD STATISTICS
+========================================== -->
+
+<div class="cards">
+
+    <!-- Members -->
+
+    <div class="card">
+
+        <i class="fa-solid fa-users fa-2x"></i>
+
+        <h2>
+
+            {{ members }}
+
+        </h2>
+
+        <p>
+
+            Total Members
+
+        </p>
+
+        <br>
+
+        <a
+        href="{{ url_for('admin.admin_members') }}"
+        class="dashboard-btn">
+
+            <i class="fa-solid fa-eye"></i>
+
+            View Members
+
+        </a>
+
+    </div>
+
+    <!-- Events -->
+
+    <div class="card">
+
+        <i class="fa-solid fa-calendar-check fa-2x"></i>
+
+        <h2>
+
+            {{ events }}
+
+        </h2>
+
+        <p>
+
+            Total Events
+
+        </p>
+
+        <br>
+
+        <a
+        href="{{ url_for('admin.admin_events') }}"
+        class="dashboard-btn">
+
+            <i class="fa-solid fa-calendar-plus"></i>
+
+            Manage Events
+
+        </a>
+
+    </div>
+
+    <!-- Gallery -->
+
+    <div class="card">
+
+        <i class="fa-solid fa-images fa-2x"></i>
+
+        <h2>
+
+            {{ gallery }}
+
+        </h2>
+
+        <p>
+
+            Gallery Images
+
+        </p>
+
+        <br>
+
+        <a
+        href="{{ url_for('admin.admin_gallery') }}"
+        class="dashboard-btn">
+
+            <i class="fa-solid fa-image"></i>
+
+            Open Gallery
+
+        </a>
+
+    </div>
+
+    <!-- Announcements -->
+
+    <div class="card">
+
+        <i class="fa-solid fa-bullhorn fa-2x"></i>
+
+        <h2>
+
+            {{ announcements }}
+
+        </h2>
+
+        <p>
+
+            Announcements
+
+        </p>
+
+        <br>
+
+        <a
+        href="{{ url_for('admin.admin_announcements') }}"
+        class="dashboard-btn">
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            Manage Notices
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- ==========================================
+                QUICK ACCESS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-bolt"></i>
+
+Quick Access
+
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users fa-3x"></i>
+
+<h3>
+
+Members
+
+</h3>
+
+<p>
+
+Manage registered students.
+
+</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days fa-3x"></i>
+
+<h3>
+
+Events
+
+</h3>
+
+<p>
+
+Create and manage awareness programs.
+
+</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image fa-3x"></i>
+
+<h3>
+
+Gallery
+
+</h3>
+
+<p>
+
+Upload and manage event photos.
+
+</p>
+
+</a>
+
+</div>
+
+<div class="card">
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn fa-3x"></i>
+
+<h3>
+
+Announcements
+
+</h3>
+
+<p>
+
+Publish important notices.
+
+</p>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================================
+            RECENT SECTION
+========================================== -->
+
+<!-- ==========================================
+            RECENT MEMBERS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-user-clock"></i>
+
+Recent Registered Members
+
+</h2>
+
+{% if recent_members %}
+
+<div class="table-responsive">
+
+<table class="member-table">
+
+<thead>
+
+<tr>
+
+<th>Photo</th>
+
+<th>Name</th>
+
+<th>Register No</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for member in recent_members %}
+
+<tr>
+
+<td>
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + member.profile_image) }}"
+class="member-photo"
+alt="Profile">
+
+</td>
+
+<td>
+
+{{ member.fullname }}
+
+</td>
+
+<td>
+
+{{ member.register_no }}
+
+</td>
+
+<td>
+
+{{ member.department }}
+
+</td>
+
+<td>
+
+{{ member.year }}
+
+</td>
+
+<td>
+
+{% if member.status=="active" %}
+
+<span class="success">
+
+🟢 Active
+
+</span>
+
+{% else %}
+
+<span class="pending">
+
+🔴 Inactive
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% else %}
+
+<p>
+
+No recently registered members.
+
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ==========================================
+        RECENT ANNOUNCEMENTS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Latest Announcements
+
+</h2>
+
+{% if recent_announcements %}
+
+<div class="announcement-list">
+
+{% for announcement in recent_announcements %}
+
+<div class="card">
+
+<h3>
+
+{{ announcement.title }}
+
+</h3>
+
+<p>
+
+{{ announcement.message }}
+
+</p>
+
+<small>
+
+<i class="fa-solid fa-calendar"></i>
+
+{{ announcement.created_at }}
+
+</small>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<p>
+
+No announcements available.
+
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ==========================================
+            SYSTEM OVERVIEW
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-chart-line"></i>
+
+System Overview
+
+</h2>
+
+<p>
+
+Welcome to the <strong>Anti Drug Club Management System</strong> administration panel.
+
+</p>
+
+<p>
+
+Use this dashboard to manage student members, organize awareness events, upload gallery images, publish announcements, and monitor Anti Drug Club activities across the campus.
+
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-users fa-2x"></i>
+
+<h3>
+
+Members
+
+</h3>
+
+<p>
+
+Manage student registrations and membership status.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check fa-2x"></i>
+
+<h3>
+
+Events
+
+</h3>
+
+<p>
+
+Plan awareness programs, seminars, and competitions.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-camera fa-2x"></i>
+
+<h3>
+
+Gallery
+
+</h3>
+
+<p>
+
+Store and showcase photos from club activities.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullhorn fa-2x"></i>
+
+<h3>
+
+Announcements
+
+</h3>
+
+<p>
+
+Share important notices with all club members.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================================
+        ADMINISTRATOR TIPS
+========================================== -->
+
+<!-- ==========================================
+            ADMINISTRATOR TIPS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-lightbulb"></i>
+
+Administrator Tips
+
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-users fa-2x"></i>
+
+<h3>
+
+Members
+
+</h3>
+
+<p>
+
+Keep student information updated and regularly review inactive accounts.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check fa-2x"></i>
+
+<h3>
+
+Events
+
+</h3>
+
+<p>
+
+Organize awareness programs, seminars and competitions regularly.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-camera fa-2x"></i>
+
+<h3>
+
+Gallery
+
+</h3>
+
+<p>
+
+Upload high-quality event photos to showcase Anti Drug Club activities.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-bullhorn fa-2x"></i>
+
+<h3>
+
+Announcements
+
+</h3>
+
+<p>
+
+Publish important notices so every student stays informed.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ==========================================
+            CONTACT INFORMATION
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-address-card"></i>
+
+Contact Information
+
+</h2>
+
+<p>
+
+📧 Email :
+<strong>antidrugclub@college.edu</strong>
+
+</p>
+
+<p>
+
+📞 Phone :
+<strong>+91 XXXXX XXXXX</strong>
+
+</p>
+
+<p>
+
+📍 Address :
+Dhanalakshmi Srinivasan University,
+Perambalur,
+Tamil Nadu.
+
+</p>
+
+</div>
+
+<!-- ==========================================
+            FOOTER
+========================================== -->
+
+<footer>
+
+<p>
+
+© 2026 Anti Drug Club Management System
+
+</p>
+
+<p>
+
+Designed with ❤️ for a Healthy, Safe & Drug-Free Campus
+
+</p>
+
+</footer>
+
+</div>
+
+<!-- ==========================================
+            DASHBOARD SCRIPT
+========================================== -->
+
+<script>
+
+// Auto-hide flash messages
+
+const alerts = document.querySelectorAll(".alert");
+
+alerts.forEach(function(alert){
+
+setTimeout(function(){
+
+alert.style.transition = "0.5s";
+
+alert.style.opacity = "0";
+
+setTimeout(function(){
+
+alert.remove();
+
+},500);
+
+},3000);
+
+});
+
+// Card Animation
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(function(card,index){
+
+card.style.opacity="0";
+
+card.style.transform="translateY(25px)";
+
+setTimeout(function(){
+
+card.style.transition="0.6s";
+
+card.style.opacity="1";
+
+card.style.transform="translateY(0)";
+
+},index*120);
+
+});
+
+</script>
 
 </body>
 

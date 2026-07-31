@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Edit Member | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+<!-- ===========================
+        SIDEBAR
+=========================== -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo">
+
+<h2>
+
+ADC ADMIN
+
+</h2>
+
+<p>
+
+Administration Panel
+
+</p>
+
+</div>
+
+<ul>
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<!-- ===========================
+        MAIN
+=========================== -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Edit Member
+
+</h1>
+
+<p>
+
+Update student information
+
+</p>
+
+</div>
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield"></i>
+
+<span>
+
+{{ admin }}
+
+</span>
+
+</div>
+
+</div>
+
+<!-- ===========================
+        EDIT FORM
+=========================== -->
+
+<div class="content profile-card">
+
+<div class="profile-header">
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + member.profile_image) }}"
+class="profile-photo">
+
+<h2>
+
+{{ member.fullname }}
+
+</h2>
+
+<p>
+
+Student Member
+
+</p>
+
+</div>
+
+<form
+method="POST">
+
+<label>
+
+Full Name
+
+</label>
+
+<input
+type="text"
+name="fullname"
+value="{{ member.fullname }}"
+required>
+
+<label>
+
+Register Number
+
+</label>
+
+<input
+type="text"
+value="{{ member.register_no }}"
+readonly>
+
+<label>
+
+Department
+
+</label>
+
+<select
+name="department"
+required>
+
+<option
+{% if member.department=="Mechanical" %}selected{% endif %}>
+Mechanical
+</option>
+
+<option
+{% if member.department=="CSE" %}selected{% endif %}>
+CSE
+</option>
+
+<option
+{% if member.department=="ECE" %}selected{% endif %}>
+ECE
+</option>
+
+<option
+{% if member.department=="EEE" %}selected{% endif %}>
+EEE
+</option>
+
+<option
+{% if member.department=="Civil" %}selected{% endif %}>
+Civil
+</option>
+
+<option
+{% if member.department=="IT" %}selected{% endif %}>
+IT
+</option>
+
+</select>
+
+<label>
+
+Year
+
+</label>
+
+<select
+name="year"
+required>
+
+<option
+{% if member.year=="I Year" %}selected{% endif %}>
+I Year
+</option>
+
+<option
+{% if member.year=="II Year" %}selected{% endif %}>
+II Year
+</option>
+
+<option
+{% if member.year=="III Year" %}selected{% endif %}>
+III Year
+</option>
+
+<option
+{% if member.year=="IV Year" %}selected{% endif %}>
+IV Year
+</option>
+
+</select>
+
+<label>
+
+Email Address
+
+</label>
+
+<input
+type="email"
+name="email"
+value="{{ member.email }}"
+required>
+
+<label>
+
+Phone Number
+
+</label>
+
+<input
+type="text"
+name="phone"
+value="{{ member.phone }}"
+required>
+
+<label>
+
+Account Status
+
+</label>
+
+<select
+name="status"
+required>
+
+<option
+value="active"
+{% if member.status=="active" %}selected{% endif %}>
+
+Active
+
+</option>
+
+<option
+value="inactive"
+{% if member.status=="inactive" %}selected{% endif %}>
+
+Inactive
+
+</option>
+
+</select>
+
+<div class="button-group">
+
+<button
+type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Changes
+
+</button>
+
+<a
+href="{{ url_for('admin.view_member', id=member.id) }}"
+class="btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- ===========================
+        FOOTER
+=========================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+<p>
+
+Administrator Member Management
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</footer>
+
+</div>
+
+<!-- ===========================
+        JAVASCRIPT
+=========================== -->
+
+<script>
+
+const phoneInput =
+document.querySelector(
+'input[name="phone"]'
+);
+
+if(phoneInput){
+
+phoneInput.addEventListener(
+'input',
+function(){
+
+this.value =
+this.value.replace(
+/[^0-9]/g,
+''
+);
+
+if(this.value.length > 10){
+
+this.value =
+this.value.slice(
+0,
+10
+);
+
+}
+
+}
+);
+
+}
+
+const form =
+document.querySelector(
+"form"
+);
+
+form.addEventListener(
+"submit",
+function(e){
+
+const fullname =
+document.querySelector(
+'input[name="fullname"]'
+).value.trim();
+
+const email =
+document.querySelector(
+'input[name="email"]'
+).value.trim();
+
+const phone =
+document.querySelector(
+'input[name="phone"]'
+).value.trim();
+
+if(
+
+fullname==="" ||
+
+email==="" ||
+
+phone===""
+
+){
+
+e.preventDefault();
+
+alert(
+"Please fill all required fields."
+);
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

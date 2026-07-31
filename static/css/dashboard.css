@@ -3521,6 +3521,229 @@ a{
 
 }
 
+/* ===============================
+   Dashboard Button
+================================= */
+
+.dashboard-btn{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    padding:10px 18px;
+
+    background:#0A2647;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.dashboard-btn:hover{
+
+    background:#2ECC71;
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   MEMBER DETAILS TABLE
+========================================== */
+
+.member-details{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+.member-details tr{
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.member-details th{
+
+    width:35%;
+
+    padding:18px;
+
+    text-align:left;
+
+    color:#0A2647;
+
+    font-weight:700;
+
+    background:#f8fafc;
+
+}
+
+.member-details td{
+
+    padding:18px;
+
+    color:#555;
+
+}
+
+.member-details i{
+
+    color:#2ECC71;
+
+    margin-right:10px;
+
+}
+
+.member-details tr:hover{
+
+    background:#f9fcff;
+
+}
+
+.success{
+
+    display:inline-block;
+
+    background:#d4edda;
+
+    color:#198754;
+
+    padding:6px 15px;
+
+    border-radius:25px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    display:inline-block;
+
+    background:#f8d7da;
+
+    color:#dc3545;
+
+    padding:6px 15px;
+
+    border-radius:25px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.profile-card{
+
+    max-width:950px;
+
+    margin:auto;
+
+}
+
+/* ===============================
+   MEMBER VIEW PAGE
+================================= */
+
+.member-section{
+
+    margin-top:30px;
+
+}
+
+.member-actions{
+
+    margin-top:30px;
+
+}
+
+.member-details{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.member-details th{
+
+    width:35%;
+
+    padding:16px;
+
+    background:#f8fafc;
+
+    color:#0A2647;
+
+    text-align:left;
+
+    font-weight:600;
+
+}
+
+.member-details td{
+
+    padding:16px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.member-details tr:hover{
+
+    background:#fafafa;
+
+}
+
+.success{
+
+    display:inline-block;
+
+    padding:6px 15px;
+
+    border-radius:20px;
+
+    background:#d4edda;
+
+    color:#198754;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    display:inline-block;
+
+    padding:6px 15px;
+
+    border-radius:20px;
+
+    background:#f8d7da;
+
+    color:#dc3545;
+
+    font-weight:600;
+
+}
 /* ===========================
    END OF MODERN DASHBOARD UI
 =========================== */

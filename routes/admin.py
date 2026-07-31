@@ -11,7 +11,6 @@ from flask import (
 
 from werkzeug.security import check_password_hash
 from werkzeug.utils import secure_filename
-
 from functools import wraps
 
 from models.database import get_connection
@@ -238,6 +237,270 @@ def admin_members():
         members=members,
         admin=session["admin_name"]
     )
+
+# =====================================================
+# VIEW MEMBER
+# =====================================================
+
+@admin.route("/admin/member/<int:id>")
+@admin_required
+def view_member(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE id=?
+    """, (id,))
+
+    member = cursor.fetchone()
+
+    conn.close()
+
+    if member is None:
+
+        flash(
+            "Member not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    return render_template(
+
+        "admin_view_member.html",
+
+        member=member,
+
+        admin=session["admin_name"]
+
+    )
+
+# =====================================================
+# EDIT MEMBER
+# =====================================================
+
+@admin.route("/admin/member/edit/<int:id>", methods=["GET", "POST"])
+@admin_required
+def edit_member(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE id=?
+    """, (id,))
+
+    member = cursor.fetchone()
+
+    if member is None:
+
+        conn.close()
+
+        flash(
+            "Member not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_members")
+        )
+
+    if request.method == "POST":
+
+        fullname = request.form.get(
+            "fullname",
+            ""
+        ).strip()
+
+        department = request.form.get(
+            "department",
+            ""
+        ).strip()
+
+        year = request.form.get(
+            "year",
+            ""
+        ).strip()
+
+        phone = request.form.get(
+            "phone",
+            ""
+        ).strip()
+
+        email = request.form.get(
+            "email",
+            ""
+        ).strip().lower()
+
+        status = request.form.get(
+            "status",
+            ""
+        ).strip()
+
+        # Check if email is already used by another member
+
+        cursor.execute("""
+
+            SELECT id
+
+            FROM members
+
+            WHERE email=?
+
+            AND id<>?
+
+        """, (
+
+            email,
+
+            id
+
+        ))
+
+        if cursor.fetchone():
+
+            conn.close()
+
+            flash(
+
+                "Email already exists.",
+
+                "danger"
+
+            )
+
+            return redirect(
+
+                url_for(
+
+                    "admin.edit_member",
+
+                    id=id
+
+                )
+
+            )
+
+        cursor.execute("""
+
+            UPDATE members
+
+            SET
+
+                fullname=?,
+
+                department=?,
+
+                year=?,
+
+                phone=?,
+
+                email=?,
+
+                status=?
+
+            WHERE id=?
+
+        """, (
+
+            fullname,
+
+            department,
+
+            year,
+
+            phone,
+
+            email,
+
+            status,
+
+            id
+
+        ))
+
+        conn.commit()
+
+        conn.close()
+
+        flash(
+
+            "Member updated successfully.",
+
+            "success"
+
+        )
+
+        return redirect(
+
+            url_for(
+
+                "admin.view_member",
+
+                id=id
+
+            )
+
+        )
+
+    conn.close()
+
+    return render_template(
+
+        "admin_edit_member.html",
+
+        member=member,
+
+        admin=session["admin_name"]
+
+    )
+
+# =====================================================
+# VIEW MEMBER ID CARD
+# =====================================================
+
+@admin.route("/admin/member/<int:id>/id-card")
+@admin_required
+def view_member_id(id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+
+        SELECT *
+
+        FROM members
+
+        WHERE id=?
+
+    """, (id,))
+
+    member = cursor.fetchone()
+
+    conn.close()
+
+    if member is None:
+
+        flash("Member not found.", "danger")
+
+        return redirect(url_for("admin.admin_members"))
+
+    return render_template(
+
+        "student_id.html",
+
+        user=member
+
+    )
+
 
 
 # =====================================================

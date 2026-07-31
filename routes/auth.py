@@ -1,10 +1,32 @@
-from flask import Blueprint, render_template, request, redirect, url_for, session, flash
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import (
+    Blueprint,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session,
+    flash,
+    send_file
+)
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
+
 from werkzeug.utils import secure_filename
+
 from models.database import get_connection
 
 import os
 import uuid
+import io
+
+import qrcode
+
+from reportlab.lib.units import inch
+from reportlab.lib.utils import ImageReader
+from reportlab.pdfgen import canvas
 
 # =====================================
 # Blueprint
@@ -36,6 +58,17 @@ def allowed_file(filename):
         "." in filename and
         filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
     )
+
+# =====================================
+# ID CARD SETTINGS
+# =====================================
+
+ID_CARD_FOLDER = "static/idcards"
+
+os.makedirs(
+    ID_CARD_FOLDER,
+    exist_ok=True
+)
 
 
 # =====================================
@@ -1088,6 +1121,311 @@ def change_password():
     return redirect(
         url_for("auth.profile")
     )
+
+# =====================================
+# STUDENT ID CARD
+# =====================================
+
+@auth.route("/student-id")
+def student_id():
+
+    # Check Login
+
+    if "user_id" not in session:
+
+        flash(
+            "Please login first.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("auth.login")
+        )
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Get Logged-in Student
+
+    cursor.execute("""
+
+        SELECT *
+
+        FROM members
+
+        WHERE id=?
+
+    """, (
+
+        session["user_id"],
+
+    ))
+
+    user = cursor.fetchone()
+
+    conn.close()
+
+    # User Not Found
+
+    if not user:
+
+        flash(
+            "Student not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("auth.dashboard")
+        )
+
+    # Open Student ID Page
+
+    return render_template(
+
+        "student_id.html",
+
+        user=user,
+
+        fullname=user["fullname"]
+
+    )
+
+# =====================================
+# DOWNLOAD STUDENT ID PDF
+# =====================================
+
+@auth.route("/student-id/download")
+def download_student_id():
+
+    if "user_id" not in session:
+
+        flash(
+            "Please login first.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("auth.login")
+        )
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+
+        SELECT *
+
+        FROM members
+
+        WHERE id=?
+
+    """, (
+
+        session["user_id"],
+
+    ))
+
+    user = cursor.fetchone()
+
+    conn.close()
+
+    if not user:
+
+        flash(
+            "Student not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("auth.dashboard")
+        )
+
+    # -------------------------
+    # Create QR Code
+    # -------------------------
+
+    qr_text = f"""
+
+Name: {user['fullname']}
+Register No: {user['register_no']}
+Department: {user['department']}
+Year: {user['year']}
+
+"""
+
+    qr = qrcode.make(qr_text)
+
+    qr_buffer = io.BytesIO()
+
+    qr.save(qr_buffer)
+
+    qr_buffer.seek(0)
+
+    # -------------------------
+    # Create PDF
+    # -------------------------
+
+    pdf = io.BytesIO()
+
+    c = canvas.Canvas(pdf)
+
+    c.setTitle("Student ID Card")
+
+    c.setFont("Helvetica-Bold",20)
+
+    c.drawString(
+        170,
+        790,
+        "ANTI DRUG CLUB"
+    )
+
+    c.setFont("Helvetica",13)
+
+    c.drawString(
+        160,
+        770,
+        "Student Membership Card"
+    )
+
+    c.line(
+        50,
+        750,
+        550,
+        750
+    )
+
+    # -------------------------
+    # Student Photo
+    # -------------------------
+
+    image_path = os.path.join(
+
+        "static",
+        "uploads",
+        "profile",
+        user["profile_image"]
+
+    )
+
+    if os.path.exists(image_path):
+
+        c.drawImage(
+
+            image_path,
+
+            60,
+
+            560,
+
+            width=110,
+
+            height=110
+
+        )
+
+    # -------------------------
+    # Student Details
+    # -------------------------
+
+    c.setFont("Helvetica-Bold",13)
+
+    c.drawString(
+        200,
+        670,
+        f"Name : {user['fullname']}"
+    )
+
+    c.drawString(
+        200,
+        640,
+        f"Register No : {user['register_no']}"
+    )
+
+    c.drawString(
+        200,
+        610,
+        f"Department : {user['department']}"
+    )
+
+    c.drawString(
+        200,
+        580,
+        f"Year : {user['year']}"
+    )
+
+    c.drawString(
+        200,
+        550,
+        "Role : Student Member"
+    )
+
+    # -------------------------
+    # QR Code
+    # -------------------------
+
+    qr_image = ImageReader(qr_buffer)
+
+    c.drawImage(
+
+        qr_image,
+
+        390,
+
+        510,
+
+        width=120,
+
+        height=120
+
+    )
+
+    c.setFont("Helvetica",10)
+
+    c.drawString(
+        385,
+        495,
+        "Scan Student Information"
+    )
+
+    # -------------------------
+    # Footer
+    # -------------------------
+
+    c.line(
+        50,
+        470,
+        550,
+        470
+    )
+
+    c.setFont("Helvetica",11)
+
+    c.drawCentredString(
+
+        300,
+
+        445,
+
+        "Together Towards A Drug-Free Campus"
+
+    )
+
+    c.save()
+
+    pdf.seek(0)
+
+    return send_file(
+
+        pdf,
+
+        as_attachment=True,
+
+        download_name="Student_ID_Card.pdf",
+
+        mimetype="application/pdf"
+
+    )
+
 
 
 # =====================================
