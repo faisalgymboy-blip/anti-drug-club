@@ -13,11 +13,17 @@ content="Anti Drug Club Admin Member Management">
 
 <title>Members | Anti Drug Club</title>
 
+<!-- Main CSS -->
+
 <link rel="stylesheet"
 href="{{ url_for('static', filename='css/dashboard.css') }}">
 
+<!-- Font Awesome -->
+
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Favicon -->
 
 <link rel="icon"
 type="image/png"
@@ -27,11 +33,13 @@ href="{{ url_for('static', filename='images/logo.png') }}">
 
 <body>
 
-<!-- ===========================
-        FLASH MESSAGE
-=========================== -->
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
 
 {% with messages = get_flashed_messages(with_categories=true) %}
+
 {% if messages %}
 
 {% for category, message in messages %}
@@ -47,11 +55,13 @@ href="{{ url_for('static', filename='images/logo.png') }}">
 {% endfor %}
 
 {% endif %}
+
 {% endwith %}
 
-<!-- ===========================
-        SIDEBAR
-=========================== -->
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
 
 <div class="sidebar">
 
@@ -60,7 +70,7 @@ href="{{ url_for('static', filename='images/logo.png') }}">
 <img
 src="{{ url_for('static', filename='images/logo.png') }}"
 class="club-logo"
-alt="Logo">
+alt="Anti Drug Club Logo">
 
 <h2>
 
@@ -76,7 +86,11 @@ Administration Panel
 
 </div>
 
+
 <ul>
+
+
+<!-- Dashboard -->
 
 <li>
 
@@ -90,6 +104,9 @@ Dashboard
 
 </li>
 
+
+<!-- Members -->
+
 <li class="active">
 
 <a href="{{ url_for('admin.admin_members') }}">
@@ -101,6 +118,24 @@ Members
 </a>
 
 </li>
+
+
+<!-- Analytics -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<!-- Events -->
 
 <li>
 
@@ -114,6 +149,9 @@ Events
 
 </li>
 
+
+<!-- Gallery -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_gallery') }}">
@@ -125,6 +163,9 @@ Gallery
 </a>
 
 </li>
+
+
+<!-- Announcements -->
 
 <li>
 
@@ -138,6 +179,9 @@ Announcements
 
 </li>
 
+
+<!-- Logout -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_logout') }}">
@@ -150,19 +194,22 @@ Logout
 
 </li>
 
+
 </ul>
 
 </div>
 
-<!-- ===========================
-        MAIN
-=========================== -->
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
 
 <div class="main">
 
-<!-- ===========================
-        TOPBAR
-=========================== -->
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
 
 <div class="topbar">
 
@@ -182,25 +229,44 @@ Manage all registered Anti Drug Club students
 
 </div>
 
+
 <div class="user">
 
-<i class="fa-solid fa-user-shield"></i>
+<i class="fa-solid fa-user-shield fa-2x"></i>
 
-<span>
+<div>
+
+<strong>
 
 {{ admin }}
 
-</span>
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
 
 </div>
 
 </div>
 
-<!-- ===========================
-        MEMBER CONTENT
-=========================== -->
+</div>
+
+
+<!-- ==========================================
+            MEMBER MANAGEMENT START
+========================================== -->
 
 <div class="content">
+
+
+<!-- ==========================================
+            MEMBER HEADER
+========================================== -->
 
 <div class="member-header">
 
@@ -216,43 +282,107 @@ Registered Members
 
 <p>
 
-Total Students :
-<b>{{ members|length }}</b>
+Total Students:
+
+<strong>
+
+{{ members|length }}
+
+</strong>
 
 </p>
 
 </div>
 
+
+<!-- ==========================================
+                MEMBER TOOLS
+========================================== -->
+
 <div class="member-tools">
+
+
+<!-- Search -->
 
 <input
 type="text"
 id="searchInput"
-placeholder="🔍 Search student...">
+placeholder="🔍 Search student..."
+autocomplete="off">
+
+
+<!-- Department Filter -->
 
 <select id="departmentFilter">
 
-<option value="">All Departments</option>
+<option value="">
 
-<option>Mechanical</option>
+All Departments
 
-<option>CSE</option>
+</option>
 
-<option>ECE</option>
+<option value="Mechanical">
 
-<option>EEE</option>
+Mechanical
 
-<option>Civil</option>
+</option>
 
-<option>IT</option>
+<option value="CSE">
+
+CSE
+
+</option>
+
+<option value="ECE">
+
+ECE
+
+</option>
+
+<option value="EEE">
+
+EEE
+
+</option>
+
+<option value="Civil">
+
+Civil
+
+</option>
+
+<option value="IT">
+
+IT
+
+</option>
 
 </select>
+
+
+<!-- Export Excel -->
+
+<a
+href="{{ url_for('admin.export_members') }}"
+class="export-btn">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Export Excel
+
+</a>
+
 
 </div>
 
 </div>
 
 <br>
+
+
+<!-- ==========================================
+                MEMBER TABLE START
+========================================== -->
 {% if members %}
 
 <div class="table-responsive">
@@ -285,20 +415,31 @@ placeholder="🔍 Search student...">
 
 </thead>
 
+
 <tbody>
 
 {% for member in members %}
 
 <tr>
 
+
+<!-- ==========================================
+                PROFILE PHOTO
+========================================== -->
+
 <td>
 
 <img
 src="{{ url_for('static', filename='uploads/profile/' + member.profile_image) }}"
 class="member-photo"
-alt="Profile">
+alt="{{ member.fullname }}">
 
 </td>
+
+
+<!-- ==========================================
+                MEMBER NAME
+========================================== -->
 
 <td>
 
@@ -310,11 +451,21 @@ alt="Profile">
 
 </td>
 
+
+<!-- ==========================================
+                REGISTER NUMBER
+========================================== -->
+
 <td>
 
 {{ member.register_no }}
 
 </td>
+
+
+<!-- ==========================================
+                DEPARTMENT
+========================================== -->
 
 <td>
 
@@ -322,15 +473,25 @@ alt="Profile">
 
 </td>
 
+
+<!-- ==========================================
+                    YEAR
+========================================== -->
+
 <td>
 
 {{ member.year }}
 
 </td>
 
+
+<!-- ==========================================
+                ACCOUNT STATUS
+========================================== -->
+
 <td>
 
-{% if member.status=="active" %}
+{% if member.status == "active" %}
 
 <span class="success">
 
@@ -354,11 +515,21 @@ Inactive
 
 </td>
 
+
+<!-- ==========================================
+                    EMAIL
+========================================== -->
+
 <td>
 
 {{ member.email }}
 
 </td>
+
+
+<!-- ==========================================
+                    PHONE
+========================================== -->
 
 <td>
 
@@ -366,37 +537,77 @@ Inactive
 
 </td>
 
+
+<!-- ==========================================
+                ACTION BUTTONS
+========================================== -->
+
 <td>
 
-<<div class="action-buttons">
+<div class="action-buttons">
+
+
+<!-- VIEW MEMBER -->
 
 <a
 href="{{ url_for('admin.view_member', id=member.id) }}"
 class="btn btn-primary"
-title="View">
+title="View Member">
 
 <i class="fa-solid fa-eye"></i>
 
 </a>
 
+
+<!-- EDIT MEMBER -->
+
+<a
+href="{{ url_for('admin.edit_member', id=member.id) }}"
+class="btn btn-success"
+title="Edit Member">
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+</a>
+
+
+<!-- ACTIVATE / DEACTIVATE -->
+
 <a
 href="{{ url_for('admin.member_status', id=member.id) }}"
 class="btn btn-warning"
-title="Status">
+
+{% if member.status == "active" %}
+
+title="Deactivate Member"
+
+onclick="return confirm('Are you sure you want to deactivate this member?');"
+
+{% else %}
+
+title="Activate Member"
+
+onclick="return confirm('Are you sure you want to activate this member?');"
+
+{% endif %}>
 
 <i class="fa-solid fa-repeat"></i>
 
 </a>
 
+
+<!-- DELETE MEMBER -->
+
 <a
 href="{{ url_for('admin.delete_member', id=member.id) }}"
 class="btn btn-danger"
-onclick="return confirm('Delete this member?')"
-title="Delete">
+title="Delete Member"
+onclick="return confirm('Are you sure you want to permanently delete this member?');">
 
 <i class="fa-solid fa-trash"></i>
 
 </a>
+
 
 </div>
 
@@ -412,11 +623,17 @@ title="Delete">
 
 </div>
 
+
 {% else %}
+
+
+<!-- ==========================================
+                EMPTY STATE
+========================================== -->
 
 <div class="empty-state">
 
-<i class="fa-solid fa-users-slash"></i>
+<i class="fa-solid fa-users-slash fa-4x"></i>
 
 <h2>
 
@@ -432,7 +649,7 @@ There are currently no registered student members.
 
 <p>
 
-New registrations will automatically appear here.
+New student registrations will automatically appear here.
 
 </p>
 
@@ -440,76 +657,126 @@ New registrations will automatically appear here.
 
 {% endif %}
 
+
 <!-- ==========================================
-            MEMBER STATISTICS
+            MEMBER TABLE END
 ========================================== -->
-
-<div class="cards">
-
-    <div class="card">
-
-        <i class="fa-solid fa-users"></i>
-
-        <h2>
-
-            {{ members|length }}
-
-        </h2>
-
-        <p>
-
-            Total Members
-
-        </p>
-
-    </div>
-
-    <div class="card">
-
-        <i class="fa-solid fa-user-check"></i>
-
-        <h2>
-
-            {{ members
-            |selectattr("status","equalto","active")
-            |list
-            |length }}
-
-        </h2>
-
-        <p>
-
-            Active Members
-
-        </p>
-
-    </div>
-
-    <div class="card">
-
-        <i class="fa-solid fa-user-xmark"></i>
-
-        <h2>
-
-            {{ members
-            |selectattr("status","equalto","inactive")
-            |list
-            |length }}
-
-        </h2>
-
-        <p>
-
-            Inactive Members
-
-        </p>
-
-    </div>
 
 </div>
 
+
 <!-- ==========================================
-        MEMBER INFORMATION
+            MEMBER STATISTICS START
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Member Statistics
+
+</h2>
+
+<p>
+
+Quick overview of registered Anti Drug Club members.
+
+</p>
+
+
+<div class="cards">
+
+
+<!-- ==========================================
+                TOTAL MEMBERS
+========================================== -->
+
+<div class="card">
+
+<i class="fa-solid fa-users fa-2x"></i>
+
+<h2>
+
+{{ members|length }}
+
+</h2>
+
+<p>
+
+Total Members
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+                ACTIVE MEMBERS
+========================================== -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-check fa-2x"></i>
+
+<h2>
+
+{{
+    members
+    |selectattr("status", "equalto", "active")
+    |list
+    |length
+}}
+
+</h2>
+
+<p>
+
+Active Members
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+                INACTIVE MEMBERS
+========================================== -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-xmark fa-2x"></i>
+
+<h2>
+
+{{
+    members
+    |selectattr("status", "equalto", "inactive")
+    |list
+    |length
+}}
+
+</h2>
+
+<p>
+
+Inactive Members
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        MEMBER INFORMATION START
+========================================== -->
+<!-- ==========================================
+            MEMBER INFORMATION
 ========================================== -->
 
 <div class="content">
@@ -524,47 +791,51 @@ Member Management
 
 <p>
 
-This page allows administrators to manage all registered Anti Drug Club members.
+This page allows administrators to view and manage all registered
+Anti Drug Club student members.
 
 </p>
 
 <br>
 
-<ul style="padding-left:20px;line-height:2;">
+<ul style="padding-left:20px; line-height:2;">
 
 <li>
-
-🔍 Search students instantly.
-
+🔍 Search students by name, register number, email or phone.
 </li>
 
 <li>
-
-🎓 Filter members by department.
-
+🎓 Filter registered students by department.
 </li>
 
 <li>
-
-🟢 Activate or deactivate student accounts.
-
+👁️ View complete student profile information.
 </li>
 
 <li>
-
-🗑 Delete unwanted student records.
-
+✏️ Edit student information when required.
 </li>
 
 <li>
+🔄 Activate or deactivate student accounts.
+</li>
 
-📊 Monitor total registered students.
+<li>
+🗑️ Delete unwanted student records.
+</li>
 
+<li>
+📥 Export registered member information to Excel.
+</li>
+
+<li>
+📊 Monitor total, active and inactive members.
 </li>
 
 </ul>
 
 </div>
+
 
 <!-- ==========================================
                 FOOTER
@@ -592,9 +863,16 @@ Member Management Panel
 
 </footer>
 
-</div>
+
 <!-- ==========================================
-            SEARCH & FILTER SCRIPT
+            END MAIN CONTENT
+========================================== -->
+
+</div>
+
+
+<!-- ==========================================
+        SEARCH & FILTER SCRIPT
 ========================================== -->
 
 <script>
@@ -605,38 +883,52 @@ document.getElementById("searchInput");
 const departmentFilter =
 document.getElementById("departmentFilter");
 
-const rows =
+const memberRows =
 document.querySelectorAll(".member-table tbody tr");
 
-function filterMembers(){
 
-    const search =
-    searchInput.value.toLowerCase();
+/* ==========================================
+            FILTER MEMBERS
+========================================== */
 
-    const department =
-    departmentFilter.value.toLowerCase();
+function filterMembers() {
 
-    rows.forEach(function(row){
+    const searchValue =
+    searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
 
-        const text =
+    const departmentValue =
+    departmentFilter
+        ? departmentFilter.value.toLowerCase().trim()
+        : "";
+
+
+    memberRows.forEach(function(row) {
+
+        const rowText =
         row.innerText.toLowerCase();
 
         const departmentCell =
-        row.cells[3].innerText.toLowerCase();
+        row.cells.length > 3
+            ? row.cells[3].innerText.toLowerCase().trim()
+            : "";
 
-        const searchMatch =
-        text.includes(search);
 
-        const departmentMatch =
-        department === "" ||
-        departmentCell === department;
+        const matchesSearch =
+        rowText.includes(searchValue);
 
-        if(searchMatch && departmentMatch){
+
+        const matchesDepartment =
+        departmentValue === "" ||
+        departmentCell === departmentValue;
+
+
+        if (matchesSearch && matchesDepartment) {
 
             row.style.display = "";
 
-        }
-        else{
+        } else {
 
             row.style.display = "none";
 
@@ -646,45 +938,90 @@ function filterMembers(){
 
 }
 
-searchInput.addEventListener(
 
-    "keyup",
+/* ==========================================
+            SEARCH EVENT
+========================================== */
 
-    filterMembers
+if (searchInput) {
 
-);
+    searchInput.addEventListener(
+        "input",
+        filterMembers
+    );
 
-departmentFilter.addEventListener(
+}
 
-    "change",
 
-    filterMembers
+/* ==========================================
+        DEPARTMENT FILTER EVENT
+========================================== */
 
-);
+if (departmentFilter) {
 
-// =============================
-// Table Animation
-// =============================
+    departmentFilter.addEventListener(
+        "change",
+        filterMembers
+    );
 
-rows.forEach((row,index)=>{
+}
 
-    row.style.opacity="0";
 
-    row.style.transform="translateY(20px)";
+/* ==========================================
+            TABLE ANIMATION
+========================================== */
 
-    setTimeout(()=>{
+memberRows.forEach(function(row, index) {
 
-        row.style.transition=".5s";
+    row.style.opacity = "0";
 
-        row.style.opacity="1";
+    row.style.transform = "translateY(15px)";
 
-        row.style.transform="translateY(0)";
 
-    },index*80);
+    setTimeout(function() {
+
+        row.style.transition =
+        "opacity 0.4s ease, transform 0.4s ease";
+
+        row.style.opacity = "1";
+
+        row.style.transform = "translateY(0)";
+
+    }, index * 60);
+
+});
+
+
+/* ==========================================
+        AUTO-HIDE FLASH MESSAGES
+========================================== */
+
+const alerts =
+document.querySelectorAll(".alert");
+
+
+alerts.forEach(function(alert) {
+
+    setTimeout(function() {
+
+        alert.style.transition =
+        "opacity 0.5s ease";
+
+        alert.style.opacity = "0";
+
+
+        setTimeout(function() {
+
+            alert.remove();
+
+        }, 500);
+
+    }, 3000);
 
 });
 
 </script>
+
 
 </body>
 

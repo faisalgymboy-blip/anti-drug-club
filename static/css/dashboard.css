@@ -3744,6 +3744,52 @@ a{
     font-weight:600;
 
 }
+
+/* ==========================================
+   EXPORT EXCEL BUTTON
+========================================== */
+
+.export-btn{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:11px 18px;
+
+    background:#198754;
+    color:#ffffff;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    font-size:14px;
+    font-weight:600;
+
+    border:none;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.export-btn:hover{
+
+    background:#146c43;
+
+    color:#ffffff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.export-btn i{
+
+    font-size:17px;
+}
 /* ===========================
    END OF MODERN DASHBOARD UI
 =========================== */

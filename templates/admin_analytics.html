@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Anti Drug Club Admin Analytics Dashboard">
+
+    <title>Analytics | Anti Drug Club</title>
+
+    <!-- Main Dashboard CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+          type="image/png"
+          href="{{ url_for('static', filename='images/logo.png') }}">
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+    {% for category, message in messages %}
+
+    <div class="alert {{ category }}">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+    <!-- Logo -->
+
+    <div class="logo">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            class="club-logo"
+            alt="Anti Drug Club Logo">
+
+        <h2>
+
+            ADC ADMIN
+
+        </h2>
+
+        <p>
+
+            Administration Panel
+
+        </p>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <ul>
+
+        <!-- Dashboard -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_dashboard') }}">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+
+        <!-- Members -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_members') }}">
+
+                <i class="fa-solid fa-users"></i>
+
+                Members
+
+            </a>
+
+        </li>
+
+
+        <!-- Analytics -->
+
+        <li class="active">
+
+            <a href="{{ url_for('admin.admin_analytics') }}">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                Analytics
+
+            </a>
+
+        </li>
+
+
+        <!-- Events -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_events') }}">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Events
+
+            </a>
+
+        </li>
+
+
+        <!-- Gallery -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_gallery') }}">
+
+                <i class="fa-solid fa-image"></i>
+
+                Gallery
+
+            </a>
+
+        </li>
+
+
+        <!-- Announcements -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_announcements') }}">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+
+        <!-- Logout -->
+
+        <li>
+
+            <a href="{{ url_for('admin.admin_logout') }}">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+    <!-- ======================================
+                    TOPBAR
+    ======================================= -->
+
+    <div class="topbar">
+
+        <div>
+
+            <h1>
+
+                Analytics Dashboard 📊
+
+            </h1>
+
+            <p>
+
+                Monitor Anti Drug Club statistics and activities
+
+            </p>
+
+        </div>
+
+
+        <!-- Admin Information -->
+
+        <div class="user">
+
+            <i class="fa-solid fa-user-shield fa-2x"></i>
+
+            <div>
+
+                <strong>
+
+                    {{ admin }}
+
+                </strong>
+
+                <br>
+
+                <small>
+
+                    Administrator
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+                PAGE INTRODUCTION
+    ======================================= -->
+
+    <div class="content">
+
+        <h2>
+
+            <i class="fa-solid fa-chart-line"></i>
+
+            Club Analytics Overview
+
+        </h2>
+
+        <p>
+
+            View real-time statistics about Anti Drug Club members,
+            events, gallery activities and announcements.
+
+        </p>
+
+    </div>
+
+
+    <!-- ======================================
+              MEMBER STATISTICS START
+    ======================================= -->
+    <!-- ==========================================
+            MEMBER STATISTICS
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-users"></i>
+
+        Member Overview
+
+    </h2>
+
+    <p>
+
+        Current membership statistics of the Anti Drug Club.
+
+    </p>
+
+    <div class="cards">
+
+
+        <!-- ==============================
+                TOTAL MEMBERS
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-users fa-2x"></i>
+
+            <h2>
+
+                {{ total_members }}
+
+            </h2>
+
+            <p>
+
+                Total Members
+
+            </p>
+
+            <small>
+
+                Registered Students
+
+            </small>
+
+        </div>
+
+
+        <!-- ==============================
+                ACTIVE MEMBERS
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-user-check fa-2x"></i>
+
+            <h2>
+
+                {{ active_members }}
+
+            </h2>
+
+            <p>
+
+                Active Members
+
+            </p>
+
+            <small>
+
+                Currently Active
+
+            </small>
+
+        </div>
+
+
+        <!-- ==============================
+                INACTIVE MEMBERS
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-user-xmark fa-2x"></i>
+
+            <h2>
+
+                {{ inactive_members }}
+
+            </h2>
+
+            <p>
+
+                Inactive Members
+
+            </p>
+
+            <small>
+
+                Currently Inactive
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+            CLUB ACTIVITY STATISTICS
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-simple"></i>
+
+        Club Activity
+
+    </h2>
+
+    <p>
+
+        Overview of events, gallery uploads and announcements.
+
+    </p>
+
+
+    <div class="cards">
+
+
+        <!-- ==============================
+                    EVENTS
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-calendar-check fa-2x"></i>
+
+            <h2>
+
+                {{ total_events }}
+
+            </h2>
+
+            <p>
+
+                Total Events
+
+            </p>
+
+            <small>
+
+                Awareness Programs
+
+            </small>
+
+        </div>
+
+
+        <!-- ==============================
+                    GALLERY
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-images fa-2x"></i>
+
+            <h2>
+
+                {{ total_gallery }}
+
+            </h2>
+
+            <p>
+
+                Gallery Images
+
+            </p>
+
+            <small>
+
+                Club Memories
+
+            </small>
+
+        </div>
+
+
+        <!-- ==============================
+                ANNOUNCEMENTS
+        =============================== -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-bullhorn fa-2x"></i>
+
+            <h2>
+
+                {{ total_announcements }}
+
+            </h2>
+
+            <p>
+
+                Announcements
+
+            </p>
+
+            <small>
+
+                Published Notices
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+            QUICK MANAGEMENT
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-bolt"></i>
+
+        Quick Management
+
+    </h2>
+
+
+    <div class="cards">
+
+
+        <!-- MEMBERS -->
+
+        <div class="card">
+
+            <a href="{{ url_for('admin.admin_members') }}">
+
+                <i class="fa-solid fa-users-gear fa-2x"></i>
+
+                <h3>
+
+                    Manage Members
+
+                </h3>
+
+                <p>
+
+                    View and manage registered members.
+
+                </p>
+
+            </a>
+
+        </div>
+
+
+        <!-- EVENTS -->
+
+        <div class="card">
+
+            <a href="{{ url_for('admin.admin_events') }}">
+
+                <i class="fa-solid fa-calendar-plus fa-2x"></i>
+
+                <h3>
+
+                    Manage Events
+
+                </h3>
+
+                <p>
+
+                    Create and manage awareness events.
+
+                </p>
+
+            </a>
+
+        </div>
+
+
+        <!-- GALLERY -->
+
+        <div class="card">
+
+            <a href="{{ url_for('admin.admin_gallery') }}">
+
+                <i class="fa-solid fa-photo-film fa-2x"></i>
+
+                <h3>
+
+                    Manage Gallery
+
+                </h3>
+
+                <p>
+
+                    Upload and manage club photographs.
+
+                </p>
+
+            </a>
+
+        </div>
+
+
+        <!-- ANNOUNCEMENTS -->
+
+        <div class="card">
+
+            <a href="{{ url_for('admin.admin_announcements') }}">
+
+                <i class="fa-solid fa-bullhorn fa-2x"></i>
+
+                <h3>
+
+                    Announcements
+
+                </h3>
+
+                <p>
+
+                    Publish and manage important notices.
+
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+              ANALYTICS CHARTS START
+========================================== -->
+
+<!-- ==========================================
+        ANALYTICS CHART SECTION
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        Member Analytics
+
+    </h2>
+
+    <p>
+
+        Visual overview of Anti Drug Club membership statistics.
+
+    </p>
+
+
+    <!-- ======================================
+            DEPARTMENT-WISE CHART
+    ======================================= -->
+
+    <div style="
+        margin-top:30px;
+        background:#ffffff;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.06);
+    ">
+
+        <h3>
+
+            <i class="fa-solid fa-building-columns"></i>
+
+            Department-wise Members
+
+        </h3>
+
+        <p>
+
+            Number of registered members from each department.
+
+        </p>
+
+        <div style="
+            width:100%;
+            max-width:900px;
+            height:400px;
+            margin:30px auto 0;
+        ">
+
+            <canvas id="departmentChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+            MEMBER STATUS CHART
+    ======================================= -->
+
+    <div style="
+        margin-top:30px;
+        background:#ffffff;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 5px 20px rgba(0,0,0,0.06);
+    ">
+
+        <h3>
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+            Member Status
+
+        </h3>
+
+        <p>
+
+            Comparison between active and inactive members.
+
+        </p>
+
+        <div style="
+            width:100%;
+            max-width:450px;
+            height:350px;
+            margin:30px auto 0;
+        ">
+
+            <canvas id="memberStatusChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+        ANALYTICS SUMMARY
+========================================== -->
+
+<div class="content">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        Analytics Summary
+
+    </h2>
+
+    <div class="cards">
+
+
+        <!-- ACTIVE -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-circle-check fa-2x"></i>
+
+            <h2>
+
+                {{ active_members }}
+
+            </h2>
+
+            <p>
+
+                Active Students
+
+            </p>
+
+        </div>
+
+
+        <!-- INACTIVE -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-circle-xmark fa-2x"></i>
+
+            <h2>
+
+                {{ inactive_members }}
+
+            </h2>
+
+            <p>
+
+                Inactive Students
+
+            </p>
+
+        </div>
+
+
+        <!-- TOTAL -->
+
+        <div class="card">
+
+            <i class="fa-solid fa-users fa-2x"></i>
+
+            <h2>
+
+                {{ total_members }}
+
+            </h2>
+
+            <p>
+
+                Total Students
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+        CHART DATA FROM FLASK
+========================================== -->
+
+<!--
+    Store Jinja data as JSON instead of putting
+    Jinja directly inside normal JavaScript.
+
+    This prevents the VS Code JavaScript errors
+    we saw earlier.
+-->
+
+
+<!-- Department Labels -->
+
+<script
+    id="department-labels"
+    type="application/json">
+{{ department_labels | tojson }}
+</script>
+
+
+<!-- Department Values -->
+
+<script
+    id="department-values"
+    type="application/json">
+{{ department_values | tojson }}
+</script>
+
+
+<!-- Active Members -->
+
+<script
+    id="active-members-data"
+    type="application/json">
+{{ active_members | tojson }}
+</script>
+
+
+<!-- Inactive Members -->
+
+<script
+    id="inactive-members-data"
+    type="application/json">
+{{ inactive_members | tojson }}
+</script>
+
+
+<!-- ==========================================
+        ANALYTICS JAVASCRIPT START
+========================================== -->
+
+<script>
+
+/* ==========================================
+        READ FLASK JSON DATA
+========================================== */
+
+const departmentLabels = JSON.parse(
+    document.getElementById("department-labels").textContent
+);
+
+const departmentValues = JSON.parse(
+    document.getElementById("department-values").textContent
+);
+
+const activeMembers = JSON.parse(
+    document.getElementById("active-members-data").textContent
+);
+
+const inactiveMembers = JSON.parse(
+    document.getElementById("inactive-members-data").textContent
+);
+
+
+/* ==========================================
+        DEPARTMENT BAR CHART
+========================================== */
+
+const departmentCanvas =
+document.getElementById("departmentChart");
+
+if (departmentCanvas) {
+
+    new Chart(departmentCanvas, {
+
+        type: "bar",
+
+        data: {
+
+            labels: departmentLabels,
+
+            datasets: [
+
+                {
+
+                    label: "Members",
+
+                    data: departmentValues,
+
+                    borderWidth: 1,
+
+                    borderRadius: 8
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                },
+
+                title: {
+
+                    display: false
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+
+                        precision: 0
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+        MEMBER STATUS DOUGHNUT CHART
+========================================== */
+
+const statusCanvas =
+document.getElementById("memberStatusChart");
+
+if (statusCanvas) {
+
+    new Chart(statusCanvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: [
+
+                "Active Members",
+
+                "Inactive Members"
+
+            ],
+
+            datasets: [
+
+                {
+
+                    data: [
+
+                        activeMembers,
+
+                        inactiveMembers
+
+                    ],
+
+                    borderWidth: 2
+
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            cutout: "65%",
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+<!-- ==========================================
+            FOOTER START
+========================================== -->
+
+<!-- ==========================================
+                FOOTER
+========================================== -->
+
+<footer class="footer">
+
+    <h3>
+        Anti Drug Club Management System
+    </h3>
+
+    <p>
+        Analytics & Administration Panel
+    </p>
+
+    <small>
+        © 2026 All Rights Reserved
+    </small>
+
+</footer>
+
+
+<!-- ==========================================
+        FLASH MESSAGE SCRIPT
+========================================== -->
+
+<script>
+
+const alerts = document.querySelectorAll(".alert");
+
+alerts.forEach(function(alert) {
+
+    setTimeout(function() {
+
+        alert.style.transition = "opacity 0.5s ease";
+
+        alert.style.opacity = "0";
+
+        setTimeout(function() {
+
+            alert.remove();
+
+        }, 500);
+
+    }, 3000);
+
+});
+
+</script>
+
+
+<!-- ==========================================
+        CARD ANIMATION
+========================================== -->
+
+<script>
+
+const dashboardCards =
+document.querySelectorAll(".card");
+
+dashboardCards.forEach(function(card, index) {
+
+    card.style.opacity = "0";
+
+    card.style.transform = "translateY(20px)";
+
+    setTimeout(function() {
+
+        card.style.transition =
+        "opacity 0.5s ease, transform 0.5s ease";
+
+        card.style.opacity = "1";
+
+        card.style.transform = "translateY(0)";
+
+    }, index * 80);
+
+});
+
+</script>
+
+
+<!-- ==========================================
+        END MAIN CONTENT
+========================================== -->
+
+</div>
+
+</body>
+
+</html>

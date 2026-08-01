@@ -13,6 +13,11 @@ from werkzeug.security import check_password_hash
 from werkzeug.utils import secure_filename
 from functools import wraps
 
+from openpyxl import Workbook
+from openpyxl.styles import Font, Alignment
+from flask import send_file
+from io import BytesIO
+
 from models.database import get_connection
 
 import os
@@ -1253,6 +1258,274 @@ def delete_image(folder, filename):
         except Exception:
             pass
 
+# =====================================================
+# ANALYTICS DASHBOARD
+# =====================================================
+
+@admin.route("/admin/analytics")
+@admin_required
+def admin_analytics():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # -------------------------------------------------
+    # TOTAL MEMBERS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM members
+        WHERE role='student'
+    """)
+
+    total_members = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # ACTIVE MEMBERS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM members
+        WHERE role='student'
+        AND status='active'
+    """)
+
+    active_members = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # INACTIVE MEMBERS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM members
+        WHERE role='student'
+        AND status='inactive'
+    """)
+
+    inactive_members = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # TOTAL EVENTS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM events
+    """)
+
+    total_events = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # TOTAL GALLERY IMAGES
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM gallery
+    """)
+
+    total_gallery = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # TOTAL ANNOUNCEMENTS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM announcements
+    """)
+
+    total_announcements = cursor.fetchone()[0]
+
+    # -------------------------------------------------
+    # DEPARTMENT-WISE MEMBERS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT department, COUNT(*) AS total
+        FROM members
+        WHERE role='student'
+        GROUP BY department
+        ORDER BY total DESC
+    """)
+
+    department_data = cursor.fetchall()
+
+    department_labels = []
+    department_values = []
+
+    for row in department_data:
+
+        department_labels.append(
+            row["department"]
+        )
+
+        department_values.append(
+            row["total"]
+        )
+
+    conn.close()
+
+    # -------------------------------------------------
+    # LOAD ANALYTICS PAGE
+    # -------------------------------------------------
+
+    return render_template(
+        "admin_analytics.html",
+
+        admin=session["admin_name"],
+
+        total_members=total_members,
+
+        active_members=active_members,
+
+        inactive_members=inactive_members,
+
+        total_events=total_events,
+
+        total_gallery=total_gallery,
+
+        total_announcements=total_announcements,
+
+        department_labels=department_labels,
+
+        department_values=department_values
+    )
+
+
+
+# =====================================================
+# EXPORT MEMBERS TO EXCEL
+# =====================================================
+
+@admin.route("/admin/members/export")
+@admin_required
+def export_members():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT
+            id,
+            fullname,
+            register_no,
+            department,
+            year,
+            phone,
+            email,
+            status,
+            created_at
+        FROM members
+        WHERE role='student'
+        ORDER BY id ASC
+    """)
+
+    members = cursor.fetchall()
+
+    conn.close()
+
+    # =============================================
+    # CREATE EXCEL WORKBOOK
+    # =============================================
+
+    workbook = Workbook()
+
+    sheet = workbook.active
+
+    sheet.title = "Members"
+
+    # =============================================
+    # HEADINGS
+    # =============================================
+
+    headings = [
+        "ID",
+        "Full Name",
+        "Register Number",
+        "Department",
+        "Year",
+        "Phone",
+        "Email",
+        "Status",
+        "Joined Date"
+    ]
+
+    sheet.append(headings)
+
+    # =============================================
+    # STYLE HEADINGS
+    # =============================================
+
+    for cell in sheet[1]:
+
+        cell.font = Font(
+            bold=True
+        )
+
+        cell.alignment = Alignment(
+            horizontal="center",
+            vertical="center"
+        )
+
+    # =============================================
+    # ADD MEMBER DATA
+    # =============================================
+
+    for member in members:
+
+        sheet.append([
+            member["id"],
+            member["fullname"],
+            member["register_no"],
+            member["department"],
+            member["year"],
+            member["phone"],
+            member["email"],
+            member["status"].title(),
+            member["created_at"]
+        ])
+
+    # =============================================
+    # COLUMN WIDTHS
+    # =============================================
+
+    sheet.column_dimensions["A"].width = 8
+    sheet.column_dimensions["B"].width = 25
+    sheet.column_dimensions["C"].width = 20
+    sheet.column_dimensions["D"].width = 22
+    sheet.column_dimensions["E"].width = 15
+    sheet.column_dimensions["F"].width = 18
+    sheet.column_dimensions["G"].width = 30
+    sheet.column_dimensions["H"].width = 15
+    sheet.column_dimensions["I"].width = 22
+
+    # =============================================
+    # SAVE EXCEL IN MEMORY
+    # =============================================
+
+    excel_file = BytesIO()
+
+    workbook.save(excel_file)
+
+    excel_file.seek(0)
+
+    # =============================================
+    # DOWNLOAD FILE
+    # =============================================
+
+    return send_file(
+        excel_file,
+        as_attachment=True,
+        download_name="anti_drug_club_members.xlsx",
+        mimetype=(
+            "application/vnd.openxmlformats-"
+            "officedocument.spreadsheetml.sheet"
+        )
+    )
 
 # =====================================================
 # ADMIN LOGOUT
