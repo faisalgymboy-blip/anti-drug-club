@@ -5,804 +5,3659 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport"
+<meta
+name="viewport"
 content="width=device-width, initial-scale=1.0">
 
-<title>Student Dashboard | Anti Drug Club</title>
+<meta
+name="description"
+content="Anti Drug Club Student Dashboard">
 
-<link rel="stylesheet"
+<title>
+Student Dashboard | Anti Drug Club
+</title>
+
+
+<!-- ==========================================
+                DASHBOARD CSS
+========================================== -->
+
+<link
+rel="stylesheet"
 href="{{ url_for('static', filename='css/dashboard.css') }}">
 
-<link rel="stylesheet"
+
+<!-- ==========================================
+                FONT AWESOME
+========================================== -->
+
+<link
+rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<link rel="icon"
+
+<!-- ==========================================
+                    FAVICON
+========================================== -->
+
+<link
+rel="icon"
 type="image/png"
 href="{{ url_for('static', filename='images/logo.png') }}">
 
 </head>
 
+
 <body>
 
-<!-- ===========================
-        SIDEBAR
-=========================== -->
 
-<div class="sidebar">
+<!-- ==========================================
+                MOBILE MENU BUTTON
+========================================== -->
 
-    <div class="logo">
+<button
+type="button"
+class="mobile-menu-btn"
+id="mobileMenuBtn"
+aria-label="Open navigation menu"
+aria-expanded="false">
 
-        <img
-        src="{{ url_for('static', filename='images/logo.png') }}"
-        class="club-logo"
-        alt="Logo">
+<i class="fa-solid fa-bars"></i>
 
-        <h2>
+</button>
 
-            ANTI DRUG CLUB
 
-        </h2>
+<!-- ==========================================
+                SIDEBAR OVERLAY
+========================================== -->
 
-        <p>
+<div
+class="sidebar-overlay"
+id="sidebarOverlay">
+</div>
 
-            Drug Free Campus
 
-        </p>
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
 
-    </div>
+<div
+class="sidebar"
+id="sidebar">
 
-    <ul>
 
-        <li class="active">
+<!-- ==========================================
+                SIDEBAR LOGO
+========================================== -->
 
-            <a href="{{ url_for('auth.dashboard') }}">
+<div class="logo">
 
-                <i class="fa-solid fa-house"></i>
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
 
-                Dashboard
+<h2>
 
-            </a>
+ANTI DRUG CLUB
 
-        </li>
+</h2>
 
-        <li>
+<p>
 
-            <a href="{{ url_for('auth.events') }}">
+Drug Free Campus
 
-                <i class="fa-solid fa-calendar-days"></i>
-
-                Events
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('auth.gallery') }}">
-
-                <i class="fa-solid fa-image"></i>
-
-                Gallery
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('auth.announcements') }}">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                Announcements
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('auth.profile') }}">
-
-                <i class="fa-solid fa-user"></i>
-
-                My Profile
-
-            </a>
-
-        </li>
-
-        <li>
-
-            <a href="{{ url_for('auth.student_id') }}">
-
-             <i class="fa-solid fa-id-card"></i>
-
-              Student ID
-
-            </a>
-
-        </li>
-        
-        <li>
-
-            <a href="{{ url_for('auth.logout') }}">
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                Logout
-
-            </a>
-
-        </li>
-
-    </ul>
+</p>
 
 </div>
 
-<!-- ===========================
-        MAIN
-=========================== -->
+
+<!-- ==========================================
+                NAVIGATION
+========================================== -->
+
+<ul>
+
+
+<!-- Dashboard -->
+
+<li class="active">
+
+<a href="{{ url_for('auth.dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+<span>
+Dashboard
+</span>
+
+</a>
+
+</li>
+
+
+<!-- Events -->
+
+<li>
+
+<a href="{{ url_for('auth.events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+<span>
+Events
+</span>
+
+</a>
+
+</li>
+
+
+<!-- Gallery -->
+
+<li>
+
+<a href="{{ url_for('auth.gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+<span>
+Gallery
+</span>
+
+</a>
+
+</li>
+
+
+<!-- Announcements -->
+
+<li>
+
+<a href="{{ url_for('auth.announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+<span>
+Announcements
+</span>
+
+</a>
+
+</li>
+
+
+<!-- My Profile -->
+
+<li>
+
+<a href="{{ url_for('auth.profile') }}">
+
+<i class="fa-solid fa-user"></i>
+
+<span>
+My Profile
+</span>
+
+</a>
+
+</li>
+
+
+<!-- Student ID -->
+
+<li>
+
+<a href="{{ url_for('auth.student_id') }}">
+
+<i class="fa-solid fa-id-card"></i>
+
+<span>
+Student ID
+</span>
+
+</a>
+
+</li>
+
+
+<!-- Logout -->
+
+<li>
+
+<a
+href="{{ url_for('auth.logout') }}"
+class="logout-link">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+<span>
+Logout
+</span>
+
+</a>
+
+</li>
+
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
 
 <div class="main">
 
-<!-- ===========================
-        TOPBAR
-=========================== -->
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
 
 <div class="topbar">
 
-    <div>
 
-        <h1 id="greeting">
+<!-- ==========================================
+                GREETING AREA
+========================================== -->
 
-            👋 Welcome,
-            {{ fullname }}
+<div class="topbar-heading">
 
-        </h1>
+<h1 id="greeting">
 
-        <p>
+👋 Welcome,
+{{ fullname }}
 
-            Anti Drug Club Management System
+</h1>
 
-        </p>
+<p>
 
-    </div>
+Anti Drug Club Management System
 
-    <div class="user">
-
-        <div class="date-time">
-
-            <h3 id="currentDate"></h3>
-
-            <small id="currentTime"></small>
-
-        </div>
-
-        <img
-        src="{{ url_for('static', filename='uploads/profile/' + user.profile_image) }}"
-        class="top-profile"
-        alt="Profile">
-
-        <span>
-
-            {{ user.fullname }}
-
-        </span>
-
-    </div>
+</p>
 
 </div>
 
-<!-- ===========================
-        HERO SECTION
-=========================== -->
+
+<!-- ==========================================
+                USER AREA
+========================================== -->
+
+<div class="user">
+
+
+<!-- Date / Time -->
+
+<div class="date-time">
+
+<h3 id="currentDate">
+
+</h3>
+
+<small id="currentTime">
+
+</small>
+
+</div>
+
+
+<!-- Student Profile Photo -->
+
+{% if user.profile_image %}
+
+<img
+src="{{ url_for(
+    'static',
+    filename='uploads/profile/' + user.profile_image
+) }}"
+class="top-profile"
+alt="{{ user.fullname }}">
+
+{% else %}
+
+<img
+src="{{ url_for(
+    'static',
+    filename='uploads/profile/default.png'
+) }}"
+class="top-profile"
+alt="Student Profile">
+
+{% endif %}
+
+
+<!-- Student Name -->
+
+<div class="top-user-info">
+
+<strong>
+
+{{ user.fullname }}
+
+</strong>
+
+<small>
+
+{{ user.register_no }}
+
+</small>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                HERO SECTION
+========================================== -->
 
 <div class="hero-banner">
 
-    <div class="hero-content">
 
-        <h2>
+<!-- Hero Text -->
 
-            Welcome Back,
-            {{ fullname }} 👋
+<div class="hero-content">
 
-        </h2>
+<div class="hero-badge">
 
-        <p>
+<i class="fa-solid fa-shield-heart"></i>
 
-            Stay connected with awareness
-            programs, seminars, campaigns,
-            announcements and club activities.
-
-            Together we build a healthy,
-            responsible and drug-free campus.
-
-        </p>
-
-        <div class="hero-buttons">
-
-            <a
-            href="{{ url_for('auth.events') }}"
-            class="hero-btn">
-
-                <i class="fa-solid fa-calendar-days"></i>
-
-                Explore Events
-
-            </a>
-
-            <a
-            href="{{ url_for('auth.profile') }}"
-            class="hero-btn outline">
-
-                <i class="fa-solid fa-user"></i>
-
-                My Profile
-
-            </a>
-
-        </div>
-
-    </div>
-
-    <div class="hero-icon">
-
-        <i class="fa-solid fa-shield-heart"></i>
-
-    </div>
+Student Member
 
 </div>
 
-<!-- ===========================
-        DASHBOARD CARDS
-=========================== -->
 
-<div class="cards">
-        <!-- Total Members -->
+<h2>
 
-    <div class="card stat-card blue">
+Welcome Back,
+{{ fullname }} 👋
 
-        <div class="card-icon">
+</h2>
 
-            <i class="fa-solid fa-users"></i>
 
-        </div>
+<p>
 
-        <div class="card-info">
+Stay connected with awareness programs,
+seminars, campaigns, announcements and
+Anti Drug Club activities.
 
-            <h2>{{ members }}</h2>
+Together we can build a healthy,
+responsible and drug-free campus.
 
-            <p>Total Members</p>
+</p>
 
-            <small>Registered Students</small>
 
-        </div>
+<!-- ==========================================
+                HERO BUTTONS
+========================================== -->
 
-    </div>
+<div class="hero-buttons">
 
-    <!-- Total Events -->
 
-    <div class="card stat-card green">
+<a
+href="{{ url_for('auth.events') }}"
+class="hero-btn">
 
-        <div class="card-icon">
+<i class="fa-solid fa-calendar-days"></i>
 
-            <i class="fa-solid fa-calendar-check"></i>
+Explore Events
 
-        </div>
+</a>
 
-        <div class="card-info">
 
-            <h2>{{ events }}</h2>
+<a
+href="{{ url_for('auth.profile') }}"
+class="hero-btn outline">
 
-            <p>Total Events</p>
+<i class="fa-solid fa-user"></i>
 
-            <small>Awareness Programs</small>
+My Profile
 
-        </div>
+</a>
 
-    </div>
 
-    <!-- Gallery -->
+<a
+href="{{ url_for('auth.student_id') }}"
+class="hero-btn outline">
 
-    <div class="card stat-card purple">
+<i class="fa-solid fa-id-card"></i>
 
-        <div class="card-icon">
+Student ID
 
-            <i class="fa-solid fa-image"></i>
+</a>
 
-        </div>
-
-        <div class="card-info">
-
-            <h2>{{ gallery }}</h2>
-
-            <p>Gallery Images</p>
-
-            <small>Club Memories</small>
-
-        </div>
-
-    </div>
-
-    <!-- Announcements -->
-
-    <div class="card stat-card orange">
-
-        <div class="card-icon">
-
-            <i class="fa-solid fa-bullhorn"></i>
-
-        </div>
-
-        <div class="card-info">
-
-            <h2>{{ announcements }}</h2>
-
-            <p>Announcements</p>
-
-            <small>Latest Updates</small>
-
-        </div>
-
-    </div>
 
 </div>
 
-<!-- ===========================
+</div>
+
+
+<!-- Hero Icon -->
+
+<div class="hero-icon">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        STUDENT INFORMATION STRIP
+========================================== -->
+
+<div class="student-summary">
+
+
+<div class="student-summary-item">
+
+<div class="summary-icon">
+
+<i class="fa-solid fa-id-card"></i>
+
+</div>
+
+<div>
+
+<small>
+Register Number
+</small>
+
+<strong>
+
+{{ user.register_no }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="student-summary-item">
+
+<div class="summary-icon">
+
+<i class="fa-solid fa-building-columns"></i>
+
+</div>
+
+<div>
+
+<small>
+Department
+</small>
+
+<strong>
+
+{{ user.department }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="student-summary-item">
+
+<div class="summary-icon">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+</div>
+
+<div>
+
+<small>
+Year
+</small>
+
+<strong>
+
+{{ user.year }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="student-summary-item">
+
+<div class="summary-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<div>
+
+<small>
+Account Status
+</small>
+
+<strong class="student-active-status">
+
+Active
+
+</strong>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        PART 1 ENDS HERE
+
+        PART 2 CONTINUES WITH:
+        DASHBOARD STATISTICS
+        + ATTENDANCE OVERVIEW
+========================================== -->
+
+<!-- ==========================================
+            DASHBOARD STATISTICS
+========================================== -->
+
+<div class="cards dashboard-stat-cards">
+
+
+<!-- ==========================================
+                TOTAL MEMBERS
+========================================== -->
+
+<div class="card stat-card blue">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<div class="card-info">
+
+<h2>
+
+{{ members }}
+
+</h2>
+
+<p>
+
+Total Members
+
+</p>
+
+<small>
+
+Registered Students
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                TOTAL EVENTS
+========================================== -->
+
+<div class="card stat-card green">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+</div>
+
+<div class="card-info">
+
+<h2>
+
+{{ events }}
+
+</h2>
+
+<p>
+
+Total Events
+
+</p>
+
+<small>
+
+Awareness Programs
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                GALLERY
+========================================== -->
+
+<div class="card stat-card purple">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-image"></i>
+
+</div>
+
+<div class="card-info">
+
+<h2>
+
+{{ gallery }}
+
+</h2>
+
+<p>
+
+Gallery Images
+
+</p>
+
+<small>
+
+Club Memories
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                ANNOUNCEMENTS
+========================================== -->
+
+<div class="card stat-card orange">
+
+<div class="card-icon">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+</div>
+
+<div class="card-info">
+
+<h2>
+
+{{ announcements }}
+
+</h2>
+
+<p>
+
+Announcements
+
+</p>
+
+<small>
+
+Latest Updates
+
+</small>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+            MY ATTENDANCE SECTION
+========================================== -->
+
+<div class="content attendance-section">
+
+
+<!-- ==========================================
+            ATTENDANCE HEADER
+========================================== -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+My Attendance
+
+</h2>
+
+<p>
+
+Track your participation in
+Anti Drug Club events.
+
+</p>
+
+</div>
+
+
+<div class="attendance-header-icon">
+
+<i class="fa-solid fa-chart-line"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE CARDS
+========================================== -->
+
+<div class="attendance-cards">
+
+
+<!-- ==========================================
+            RECORDED EVENTS
+========================================== -->
+
+<div class="attendance-card attendance-total">
+
+<div class="attendance-icon">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+</div>
+
+<div class="attendance-info">
+
+<h3>
+
+{{ attendance_total }}
+
+</h3>
+
+<p>
+
+Recorded Events
+
+</p>
+
+<small>
+
+Attendance marked
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                PRESENT
+========================================== -->
+
+<div class="attendance-card attendance-present">
+
+<div class="attendance-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<div class="attendance-info">
+
+<h3>
+
+{{ attendance_present }}
+
+</h3>
+
+<p>
+
+Present
+
+</p>
+
+<small>
+
+Events attended
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                ABSENT
+========================================== -->
+
+<div class="attendance-card attendance-absent">
+
+<div class="attendance-icon">
+
+<i class="fa-solid fa-circle-xmark"></i>
+
+</div>
+
+<div class="attendance-info">
+
+<h3>
+
+{{ attendance_absent }}
+
+</h3>
+
+<p>
+
+Absent
+
+</p>
+
+<small>
+
+Events missed
+
+</small>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        ATTENDANCE PERCENTAGE
+========================================== -->
+
+<div class="attendance-card attendance-rate">
+
+<div class="attendance-icon">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+</div>
+
+<div class="attendance-info">
+
+<h3>
+
+{{ attendance_percentage }}%
+
+</h3>
+
+<p>
+
+Attendance Rate
+
+</p>
+
+<small>
+
+Participation percentage
+
+</small>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        ATTENDANCE PROGRESS
+========================================== -->
+
+<div class="attendance-progress-wrapper">
+
+
+<div class="attendance-progress-heading">
+
+<div>
+
+<strong>
+
+Overall Attendance
+
+</strong>
+
+<small>
+
+{{ attendance_present }}
+present out of
+{{ attendance_total }}
+recorded events
+
+</small>
+
+</div>
+
+
+<div class="attendance-percentage">
+
+{{ attendance_percentage }}%
+
+</div>
+
+</div>
+
+
+<!-- Progress Bar -->
+
+<div
+class="attendance-progress"
+role="progressbar"
+aria-label="Student attendance percentage"
+aria-valuemin="0"
+aria-valuemax="100"
+aria-valuenow="{{ attendance_percentage }}">
+
+<div
+class="attendance-progress-bar"
+data-percentage="{{ attendance_percentage }}">
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE MESSAGE
+========================================== -->
+
+<div class="attendance-message">
+
+
+{% if attendance_total == 0 %}
+
+<i class="fa-solid fa-circle-info"></i>
+
+<span>
+
+Your attendance has not been recorded
+for any event yet.
+
+</span>
+
+
+{% elif attendance_percentage >= 75 %}
+
+<i class="fa-solid fa-circle-check"></i>
+
+<span>
+
+Great participation! Keep attending
+Anti Drug Club activities.
+
+</span>
+
+
+{% elif attendance_percentage >= 50 %}
+
+<i class="fa-solid fa-chart-line"></i>
+
+<span>
+
+Good progress. Participate in more
+club events to improve your attendance.
+
+</span>
+
+
+{% else %}
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+<span>
+
+Try to participate in upcoming
+Anti Drug Club events whenever possible.
+
+</span>
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        ATTENDANCE QUICK SUMMARY
+========================================== -->
+
+<div class="attendance-summary-grid">
+
+
+<div class="attendance-summary-card">
+
+<i class="fa-solid fa-user-check"></i>
+
+<div>
+
+<span>
+
+Participation
+
+</span>
+
+<strong>
+
+{% if attendance_total > 0 %}
+
+{{ attendance_present }}/{{ attendance_total }}
+
+{% else %}
+
+0/0
+
+{% endif %}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="attendance-summary-card">
+
+<i class="fa-solid fa-percent"></i>
+
+<div>
+
+<span>
+
+Attendance Rate
+
+</span>
+
+<strong>
+
+{{ attendance_percentage }}%
+
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="attendance-summary-card">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+<div>
+
+<span>
+
+Attended Events
+
+</span>
+
+<strong>
+
+{{ attendance_present }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        PART 2 ENDS HERE
+
+        PART 3:
+        RECENT ATTENDANCE
+        + UPCOMING EVENTS
+========================================== -->
+
+<!-- ==========================================
+        DASHBOARD ACTIVITY GRID
+========================================== -->
+
+<div class="dashboard-activity-grid">
+
+
+<!-- ==========================================
+            RECENT ATTENDANCE
+========================================== -->
+
+<div class="content recent-attendance-section">
+
+
+<!-- Section Header -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Recent Attendance
+
+</h2>
+
+<p>
+
+Your latest Anti Drug Club
+event attendance records.
+
+</p>
+
+</div>
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-clipboard-check"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        ATTENDANCE RECORDS AVAILABLE
+========================================== -->
+
+{% if recent_attendance %}
+
+
+<div class="attendance-table-wrapper">
+
+<table class="attendance-table">
+
+
+<!-- Table Header -->
+
+<thead>
+
+<tr>
+
+<th>
+
+Event
+
+</th>
+
+<th>
+
+Date
+
+</th>
+
+<th>
+
+Location
+
+</th>
+
+<th>
+
+Status
+
+</th>
+
+</tr>
+
+</thead>
+
+
+<!-- Table Body -->
+
+<tbody>
+
+
+{% for record in recent_attendance %}
+
+<tr>
+
+
+<!-- ======================================
+                EVENT
+====================================== -->
+
+<td>
+
+<div class="attendance-event-name">
+
+<div class="attendance-event-icon">
+
+<i class="fa-solid fa-calendar-day"></i>
+
+</div>
+
+<div>
+
+<strong>
+
+{{ record.event_title }}
+
+</strong>
+
+<small>
+
+Club Event
+
+</small>
+
+</div>
+
+</div>
+
+</td>
+
+
+<!-- ======================================
+                DATE
+====================================== -->
+
+<td>
+
+<div class="attendance-date">
+
+<i class="fa-regular fa-calendar"></i>
+
+{% if record.event_date %}
+
+{{ record.event_date }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</div>
+
+</td>
+
+
+<!-- ======================================
+                LOCATION
+====================================== -->
+
+<td>
+
+<div class="attendance-location">
+
+<i class="fa-solid fa-location-dot"></i>
+
+{% if record.location %}
+
+{{ record.location }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</div>
+
+</td>
+
+
+<!-- ======================================
+                STATUS
+====================================== -->
+
+<td>
+
+
+{% if record.status|lower == "present" %}
+
+<span class="attendance-status present">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Present
+
+</span>
+
+
+{% else %}
+
+<span class="attendance-status absent">
+
+<i class="fa-solid fa-circle-xmark"></i>
+
+Absent
+
+</span>
+
+{% endif %}
+
+
+</td>
+
+
+</tr>
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- Attendance Footer -->
+
+<div class="attendance-table-footer">
+
+<span>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Showing your latest attendance records.
+
+</span>
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+            NO ATTENDANCE
+========================================== -->
+
+<div class="dashboard-empty-state">
+
+<div class="empty-state-icon">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+</div>
+
+<h3>
+
+No Attendance Records Yet
+
+</h3>
+
+<p>
+
+Your attendance will appear here after
+an administrator records attendance
+for an Anti Drug Club event.
+
+</p>
+
+<a
+href="{{ url_for('auth.events') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Explore Events
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+            UPCOMING EVENTS
+========================================== -->
+
+<div class="content upcoming-events-section">
+
+
+<!-- Section Header -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Upcoming Events
+
+</h2>
+
+<p>
+
+Don't miss the latest
+Anti Drug Club activities.
+
+</p>
+
+</div>
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        UPCOMING EVENTS AVAILABLE
+========================================== -->
+
+{% if upcoming_events %}
+
+
+<div class="upcoming-event-list">
+
+
+{% for event in upcoming_events %}
+
+
+<div class="upcoming-event-card">
+
+
+<!-- ======================================
+            EVENT DATE BOX
+====================================== -->
+
+<div class="event-date-box">
+
+<i class="fa-solid fa-calendar-day"></i>
+
+<span>
+
+{% if event.event_date %}
+
+{{ event.event_date }}
+
+{% else %}
+
+TBA
+
+{% endif %}
+
+</span>
+
+</div>
+
+
+<!-- ======================================
+            EVENT INFORMATION
+====================================== -->
+
+<div class="upcoming-event-info">
+
+<h3>
+
+{{ event.title }}
+
+</h3>
+
+
+{% if event.location %}
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+{{ event.location }}
+
+</p>
+
+{% else %}
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+Location will be announced
+
+</p>
+
+{% endif %}
+
+
+{% if event.description %}
+
+<p class="upcoming-event-description">
+
+{{ event.description[:120] }}
+
+{% if event.description|length > 120 %}
+
+...
+
+{% endif %}
+
+</p>
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ======================================
+            EVENT STATUS
+====================================== -->
+
+<div class="upcoming-event-status">
+
+<span>
+
+<i class="fa-solid fa-clock"></i>
+
+Upcoming
+
+</span>
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+<!-- ==========================================
+            VIEW ALL EVENTS
+========================================== -->
+
+<div class="section-footer">
+
+<a
+href="{{ url_for('auth.events') }}"
+class="dashboard-action-btn">
+
+View All Events
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+            NO UPCOMING EVENTS
+========================================== -->
+
+<div class="dashboard-empty-state">
+
+<div class="empty-state-icon">
+
+<i class="fa-solid fa-calendar-xmark"></i>
+
+</div>
+
+<h3>
+
+No Upcoming Events
+
+</h3>
+
+<p>
+
+There are currently no upcoming
+Anti Drug Club events scheduled.
+
+Check again later for new activities.
+
+</p>
+
+<a
+href="{{ url_for('auth.events') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+View All Events
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        PARTICIPATION INFORMATION
+========================================== -->
+
+<div class="content participation-info">
+
+<div class="participation-content">
+
+
+<div class="participation-icon">
+
+<i class="fa-solid fa-hand-holding-heart"></i>
+
+</div>
+
+
+<div class="participation-text">
+
+<h2>
+
+Your Participation Matters
+
+</h2>
+
+<p>
+
+Every awareness program, seminar and
+club activity is an opportunity to learn,
+contribute and help build a healthier,
+drug-free campus community.
+
+</p>
+
+</div>
+
+
+<a
+href="{{ url_for('auth.events') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-arrow-right"></i>
+
+Find Events
+
+</a>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        PART 3 ENDS HERE
+
+        PART 4 CONTINUES WITH:
+
+        LATEST ANNOUNCEMENTS
         MISSION & VISION
-=========================== -->
+        CLUB HIGHLIGHTS
+========================================== -->
+
+<!-- ==========================================
+            LATEST ANNOUNCEMENTS
+========================================== -->
+
+<div class="content latest-announcements-section">
+
+
+<!-- ==========================================
+            SECTION HEADER
+========================================== -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Latest Announcements
+
+</h2>
+
+<p>
+
+Stay updated with the latest
+Anti Drug Club notices and information.
+
+</p>
+
+</div>
+
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-bell"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        ANNOUNCEMENTS AVAILABLE
+========================================== -->
+
+{% if latest_announcements %}
+
+
+<div class="announcement-dashboard-grid">
+
+
+{% for announcement in latest_announcements %}
+
+
+<div class="announcement-dashboard-card">
+
+
+<!-- Announcement Icon -->
+
+<div class="announcement-dashboard-icon">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+</div>
+
+
+<!-- Announcement Content -->
+
+<div class="announcement-dashboard-content">
+
+<div class="announcement-top">
+
+<h3>
+
+{{ announcement.title }}
+
+</h3>
+
+
+<span class="announcement-badge">
+
+<i class="fa-solid fa-circle"></i>
+
+Latest
+
+</span>
+
+</div>
+
+
+<p>
+
+{{ announcement.message[:180] }}
+
+{% if announcement.message|length > 180 %}
+
+...
+
+{% endif %}
+
+</p>
+
+
+<div class="announcement-meta">
+
+<span>
+
+<i class="fa-regular fa-clock"></i>
+
+{% if announcement.created_at %}
+
+{{ announcement.created_at }}
+
+{% else %}
+
+Recently Posted
+
+{% endif %}
+
+</span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+<!-- ==========================================
+            VIEW ALL BUTTON
+========================================== -->
+
+<div class="section-footer">
+
+<a
+href="{{ url_for('auth.announcements') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+View All Announcements
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+            NO ANNOUNCEMENTS
+========================================== -->
+
+<div class="dashboard-empty-state">
+
+<div class="empty-state-icon">
+
+<i class="fa-solid fa-bell-slash"></i>
+
+</div>
+
+<h3>
+
+No Announcements Yet
+
+</h3>
+
+<p>
+
+There are currently no announcements
+from the Anti Drug Club.
+
+New updates will appear here
+when they are published.
+
+</p>
+
+
+<a
+href="{{ url_for('auth.announcements') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+                MISSION & VISION
+========================================== -->
 
 <div class="info-grid">
 
-    <!-- Mission -->
 
-    <div class="info-card">
+<!-- ==========================================
+                    MISSION
+========================================== -->
 
-        <div class="info-title">
+<div class="info-card mission-card">
 
-            <i class="fa-solid fa-bullseye"></i>
 
-            <h2>Our Mission</h2>
+<div class="info-title">
 
-        </div>
+<div class="info-title-icon">
 
-        <p>
-
-            Our mission is to educate students
-            about the harmful effects of drug abuse,
-            organize awareness campaigns,
-            encourage leadership,
-            promote healthy lifestyles,
-            and create a safe, responsible,
-            and drug-free educational environment.
-
-        </p>
-
-    </div>
-
-    <!-- Vision -->
-
-    <div class="info-card">
-
-        <div class="info-title">
-
-            <i class="fa-solid fa-eye"></i>
-
-            <h2>Our Vision</h2>
-
-        </div>
-
-        <p>
-
-            To create a healthy campus where every
-            student becomes a responsible citizen,
-            spreads awareness,
-            inspires positive change,
-            and contributes towards
-            a drug-free India.
-
-        </p>
-
-    </div>
+<i class="fa-solid fa-bullseye"></i>
 
 </div>
 
-<!-- ===========================
-        CLUB HIGHLIGHTS
-=========================== -->
+<h2>
 
-<div class="content">
+Our Mission
 
-    <h2>
-
-        <i class="fa-solid fa-star"></i>
-
-        Club Highlights
-
-    </h2>
-
-    <div class="highlight-grid">
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-user-shield"></i>
-
-            <h3>Leadership</h3>
-
-            <p>
-
-                Develop leadership,
-                teamwork and communication
-                through club activities.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-handshake"></i>
-
-            <h3>Community Service</h3>
-
-            <p>
-
-                Participate in awareness
-                campaigns and social
-                responsibility programs.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-book-open"></i>
-
-            <h3>Learning</h3>
-
-            <p>
-
-                Attend seminars,
-                workshops and awareness
-                sessions conducted regularly.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-award"></i>
-
-            <h3>Achievements</h3>
-
-            <p>
-
-                Earn certificates,
-                recognition and
-                valuable experience.
-
-            </p>
-
-        </div>
-
-    </div>
+</h2>
 
 </div>
 
-<!-- ===========================
+
+<p>
+
+Our mission is to educate students
+about the harmful effects of drug abuse,
+organize awareness campaigns,
+encourage leadership,
+promote healthy lifestyles,
+and create a safe, responsible,
+and drug-free educational environment.
+
+</p>
+
+
+<div class="info-card-footer">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<span>
+
+Awareness • Prevention • Responsibility
+
+</span>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+                    VISION
+========================================== -->
+
+<div class="info-card vision-card">
+
+
+<div class="info-title">
+
+<div class="info-title-icon">
+
+<i class="fa-solid fa-eye"></i>
+
+</div>
+
+<h2>
+
+Our Vision
+
+</h2>
+
+</div>
+
+
+<p>
+
+To create a healthy campus where every
+student becomes a responsible citizen,
+spreads awareness,
+inspires positive change,
+and contributes towards
+a drug-free India.
+
+</p>
+
+
+<div class="info-card-footer">
+
+<i class="fa-solid fa-seedling"></i>
+
+<span>
+
+Healthy Students • Healthy Campus
+
+</span>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+                CLUB HIGHLIGHTS
+========================================== -->
+
+<div class="content club-highlights-section">
+
+
+<!-- Section Header -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-star"></i>
+
+Club Highlights
+
+</h2>
+
+<p>
+
+Build skills, serve the community
+and create positive change.
+
+</p>
+
+</div>
+
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-award"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                HIGHLIGHT GRID
+========================================== -->
+
+<div class="highlight-grid">
+
+
+<!-- ==========================================
+                LEADERSHIP
+========================================== -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-user-shield"></i>
+
+</div>
+
+<h3>
+
+Leadership
+
+</h3>
+
+<p>
+
+Develop leadership,
+teamwork and communication
+through club activities.
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+            COMMUNITY SERVICE
+========================================== -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-handshake"></i>
+
+</div>
+
+<h3>
+
+Community Service
+
+</h3>
+
+<p>
+
+Participate in awareness
+campaigns and social
+responsibility programs.
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+                    LEARNING
+========================================== -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-book-open"></i>
+
+</div>
+
+<h3>
+
+Learning
+
+</h3>
+
+<p>
+
+Attend seminars,
+workshops and awareness
+sessions conducted regularly.
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+                ACHIEVEMENTS
+========================================== -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-award"></i>
+
+</div>
+
+<h3>
+
+Achievements
+
+</h3>
+
+<p>
+
+Earn certificates,
+recognition and
+valuable experience.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+            AWARENESS MESSAGE
+========================================== -->
+
+<div class="awareness-banner">
+
+
+<div class="awareness-banner-icon">
+
+<i class="fa-solid fa-heart-circle-check"></i>
+
+</div>
+
+
+<div class="awareness-banner-content">
+
+<h2>
+
+Together for a Drug-Free Campus
+
+</h2>
+
+<p>
+
+Awareness starts with knowledge,
+grows through responsibility,
+and becomes stronger when
+students support one another.
+
+</p>
+
+</div>
+
+
+<div class="awareness-banner-symbol">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        PART 4 ENDS HERE
+
+        PART 5 CONTINUES WITH:
+
         QUICK ACCESS
-=========================== -->
+        WHY JOIN ANTI DRUG CLUB
+        STUDENT SUPPORT / ACTION AREA
+========================================== -->
 
-<div class="content">
+<!-- ==========================================
+                QUICK ACCESS
+========================================== -->
 
-    <h2>
+<div class="content quick-access-section">
 
-        <i class="fa-solid fa-bolt"></i>
 
-        Quick Access
+<!-- Section Header -->
 
-    </h2>
+<div class="section-heading">
 
-    <div class="cards">
+<div>
 
-        <!-- Events -->
+<h2>
 
-        <div class="card quick-card">
+<i class="fa-solid fa-bolt"></i>
 
-            <a href="{{ url_for('auth.events') }}">
+Quick Access
 
-                <i class="fa-solid fa-calendar-days"></i>
+</h2>
 
-                <h3>Events</h3>
+<p>
 
-                <p>
+Access important student features
+from one place.
 
-                    Explore awareness programs,
-                    seminars and upcoming events.
-
-                </p>
-
-            </a>
-
-        </div>
-
-        <!-- Gallery -->
-
-        <div class="card quick-card">
-
-            <a href="{{ url_for('auth.gallery') }}">
-
-                <i class="fa-solid fa-image"></i>
-
-                <h3>Gallery</h3>
-
-                <p>
-
-                    Browse club activities,
-                    campaigns and memorable moments.
-
-                </p>
-
-            </a>
-
-        </div>
-
-        <!-- Announcement -->
-
-        <div class="card quick-card">
-
-            <a href="{{ url_for('auth.announcements') }}">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                <h3>Announcements</h3>
-
-                <p>
-
-                    Read the latest notices
-                    and important club updates.
-
-                </p>
-
-            </a>
-
-        </div>
-
-        <!-- Profile -->
-
-        <div class="card quick-card">
-
-            <a href="{{ url_for('auth.profile') }}">
-
-                <i class="fa-solid fa-user"></i>
-
-                <h3>My Profile</h3>
-
-                <p>
-
-                    View and update
-                    your profile information.
-
-                </p>
-
-            </a>
-
-        </div>
-
-    </div>
+</p>
 
 </div>
 
-<!-- ===========================
-        WHY JOIN
-=========================== -->
 
-<div class="content">
+<div class="section-heading-icon">
 
-    <h2>
-
-        <i class="fa-solid fa-heart-circle-check"></i>
-
-        Why Join Anti Drug Club?
-
-    </h2>
-
-    <div class="highlight-grid">
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-users"></i>
-
-            <h3>Leadership</h3>
-
-            <p>
-
-                Improve leadership,
-                confidence and teamwork.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-hand-holding-heart"></i>
-
-            <h3>Social Responsibility</h3>
-
-            <p>
-
-                Help create a healthier
-                and drug-free society.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-award"></i>
-
-            <h3>Certificates</h3>
-
-            <p>
-
-                Receive participation
-                and appreciation certificates.
-
-            </p>
-
-        </div>
-
-        <div class="highlight-item">
-
-            <i class="fa-solid fa-lightbulb"></i>
-
-            <h3>Awareness</h3>
-
-            <p>
-
-                Learn about healthy
-                lifestyles and prevention.
-
-            </p>
-
-        </div>
-
-    </div>
+<i class="fa-solid fa-grip"></i>
 
 </div>
 
-<!-- ===========================
+</div>
+
+
+<!-- ==========================================
+            QUICK ACCESS GRID
+========================================== -->
+
+<div class="cards quick-access-grid">
+
+
+<!-- ==========================================
+                    EVENTS
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.events') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+Events
+
+</h3>
+
+<p>
+
+Explore awareness programs,
+seminars and upcoming club events.
+
+</p>
+
+<span>
+
+Explore Events
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+<!-- ==========================================
+                    GALLERY
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.gallery') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-images"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+Gallery
+
+</h3>
+
+<p>
+
+Browse club activities,
+campaigns and memorable moments.
+
+</p>
+
+<span>
+
+View Gallery
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+<!-- ==========================================
+                ANNOUNCEMENTS
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.announcements') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+Announcements
+
+</h3>
+
+<p>
+
+Read the latest notices
+and important club updates.
+
+</p>
+
+<span>
+
+View Updates
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+<!-- ==========================================
+                    PROFILE
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.profile') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-user-gear"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+My Profile
+
+</h3>
+
+<p>
+
+View and update your
+student profile information.
+
+</p>
+
+<span>
+
+Manage Profile
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+<!-- ==========================================
+                STUDENT ID
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.student_id') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-id-card"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+Student ID
+
+</h3>
+
+<p>
+
+View your digital
+Anti Drug Club membership card.
+
+</p>
+
+<span>
+
+View ID Card
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+<!-- ==========================================
+            DOWNLOAD STUDENT ID
+========================================== -->
+
+<div class="card quick-card">
+
+<a href="{{ url_for('auth.download_student_id') }}">
+
+
+<div class="quick-card-icon">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+</div>
+
+
+<div class="quick-card-content">
+
+<h3>
+
+Download ID
+
+</h3>
+
+<p>
+
+Download your Anti Drug Club
+student membership card as PDF.
+
+</p>
+
+<span>
+
+Download PDF
+
+<i class="fa-solid fa-download"></i>
+
+</span>
+
+</div>
+
+
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+        WHY JOIN ANTI DRUG CLUB
+========================================== -->
+
+<div class="content why-join-section">
+
+
+<!-- Section Header -->
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-heart-circle-check"></i>
+
+Why Join Anti Drug Club?
+
+</h2>
+
+<p>
+
+Learn, lead and contribute
+towards a healthier campus.
+
+</p>
+
+</div>
+
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-people-group"></i>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                BENEFITS GRID
+========================================== -->
+
+<div class="highlight-grid">
+
+
+<!-- Leadership -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<h3>
+
+Leadership
+
+</h3>
+
+<p>
+
+Improve leadership,
+confidence, teamwork
+and communication skills.
+
+</p>
+
+</div>
+
+
+<!-- Social Responsibility -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-hand-holding-heart"></i>
+
+</div>
+
+<h3>
+
+Social Responsibility
+
+</h3>
+
+<p>
+
+Help create a healthier,
+safer and drug-free
+campus community.
+
+</p>
+
+</div>
+
+
+<!-- Certificates -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-award"></i>
+
+</div>
+
+<h3>
+
+Certificates
+
+</h3>
+
+<p>
+
+Receive participation
+and appreciation certificates
+for club activities.
+
+</p>
+
+</div>
+
+
+<!-- Awareness -->
+
+<div class="highlight-item">
+
+<div class="highlight-icon">
+
+<i class="fa-solid fa-lightbulb"></i>
+
+</div>
+
+<h3>
+
+Awareness
+
+</h3>
+
+<p>
+
+Learn about healthy
+lifestyles, prevention
+and responsible choices.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            STUDENT ACTION AREA
+========================================== -->
+
+<div class="student-action-section">
+
+
+<div class="student-action-content">
+
+
+<!-- ==========================================
+                ACTION ICON
+========================================== -->
+
+<div class="student-action-icon">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+</div>
+
+
+<!-- ==========================================
+                ACTION TEXT
+========================================== -->
+
+<div class="student-action-text">
+
+<small>
+
+STUDENT MEMBER
+
+</small>
+
+<h2>
+
+Make Your Participation Count
+
+</h2>
+
+<p>
+
+Stay active in Anti Drug Club programs,
+check upcoming events and keep track
+of your attendance from your dashboard.
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+                ACTION BUTTONS
+========================================== -->
+
+<div class="student-action-buttons">
+
+
+<a
+href="{{ url_for('auth.events') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Upcoming Events
+
+</a>
+
+
+<a
+href="{{ url_for('auth.profile') }}"
+class="dashboard-action-btn secondary">
+
+<i class="fa-solid fa-user"></i>
+
+My Profile
+
+</a>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            MEMBER INFORMATION
+========================================== -->
+
+<div class="content member-information-section">
+
+
+<div class="section-heading">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-address-card"></i>
+
+Member Information
+
+</h2>
+
+<p>
+
+Your registered Anti Drug Club
+membership information.
+
+</p>
+
+</div>
+
+
+<div class="section-heading-icon">
+
+<i class="fa-solid fa-user-check"></i>
+
+</div>
+
+</div>
+
+
+<div class="member-information-grid">
+
+
+<!-- Full Name -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-user"></i>
+
+<div>
+
+<small>
+
+Full Name
+
+</small>
+
+<strong>
+
+{{ user.fullname }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- Register Number -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-id-badge"></i>
+
+<div>
+
+<small>
+
+Register Number
+
+</small>
+
+<strong>
+
+{{ user.register_no }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- Department -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-building-columns"></i>
+
+<div>
+
+<small>
+
+Department
+
+</small>
+
+<strong>
+
+{{ user.department }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- Year -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<div>
+
+<small>
+
+Year
+
+</small>
+
+<strong>
+
+{{ user.year }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- Email -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-envelope"></i>
+
+<div>
+
+<small>
+
+Email
+
+</small>
+
+<strong>
+
+{{ user.email }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+<!-- Phone -->
+
+<div class="member-information-item">
+
+<i class="fa-solid fa-phone"></i>
+
+<div>
+
+<small>
+
+Phone
+
+</small>
+
+<strong>
+
+{{ user.phone }}
+
+</strong>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+            PROFILE BUTTON
+========================================== -->
+
+<div class="section-footer">
+
+<a
+href="{{ url_for('auth.profile') }}"
+class="dashboard-action-btn">
+
+<i class="fa-solid fa-user-pen"></i>
+
+Update My Profile
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+        PART 5 ENDS HERE
+
+        PART 6 WILL CONTAIN:
+
         FOOTER
-=========================== -->
+        MOBILE SIDEBAR JAVASCRIPT
+        GREETING
+        LIVE DATE & TIME
+        ATTENDANCE PROGRESS ANIMATION
+        CARD ANIMATION
+        FINAL HTML CLOSING TAGS
+========================================== -->
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
 
 <footer class="footer">
 
-    <h3>
+<div class="footer-content">
 
-        Anti Drug Club Management System
 
-    </h3>
+<div class="footer-brand">
 
-    <p>
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+alt="Anti Drug Club Logo">
 
-        Together We Build A Drug-Free Campus
+<div>
 
-    </p>
+<h3>
 
-    <small>
+Anti Drug Club
 
-        © 2026 All Rights Reserved
+</h3>
 
-    </small>
+<p>
+
+Dhanalakshmi Srinivasan University
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="footer-message">
+
+<p>
+
+<i class="fa-solid fa-shield-heart"></i>
+
+Together for a Healthy and Drug-Free Campus
+
+</p>
+
+<small>
+
+© 2026 Anti Drug Club Management System.
+All Rights Reserved.
+
+</small>
+
+</div>
+
+
+</div>
 
 </footer>
 
-<!-- ===========================
-        JAVASCRIPT
-=========================== -->
+
+<!-- ==========================================
+                END MAIN CONTENT
+========================================== -->
+
+</div>
+
+
+<!-- ==========================================
+                JAVASCRIPT
+========================================== -->
 
 <script>
 
-// ==============================
-// Greeting
-// ==============================
 
-const greeting = document.getElementById("greeting");
+// ==========================================
+// MOBILE SIDEBAR
+// ==========================================
 
-const hour = new Date().getHours();
+const mobileMenuBtn =
+document.getElementById("mobileMenuBtn");
 
-if(hour < 12){
+const sidebar =
+document.getElementById("sidebar");
 
-    greeting.innerHTML =
-    "🌞 Good Morning, {{ user.fullname }}";
+const sidebarOverlay =
+document.getElementById("sidebarOverlay");
+
+
+function openSidebar() {
+
+    if (!sidebar) {
+        return;
+    }
+
+    sidebar.classList.add("show");
+
+    if (sidebarOverlay) {
+        sidebarOverlay.classList.add("show");
+    }
+
+    if (mobileMenuBtn) {
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        mobileMenuBtn.innerHTML =
+        '<i class="fa-solid fa-xmark"></i>';
+
+    }
+
+    document.body.classList.add(
+        "sidebar-open"
+    );
 
 }
-else if(hour < 17){
 
-    greeting.innerHTML =
-    "☀️ Good Afternoon, {{ user.fullname }}";
+
+function closeSidebar() {
+
+    if (!sidebar) {
+        return;
+    }
+
+    sidebar.classList.remove("show");
+
+    if (sidebarOverlay) {
+        sidebarOverlay.classList.remove("show");
+    }
+
+    if (mobileMenuBtn) {
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuBtn.innerHTML =
+        '<i class="fa-solid fa-bars"></i>';
+
+    }
+
+    document.body.classList.remove(
+        "sidebar-open"
+    );
 
 }
-else{
 
-    greeting.innerHTML =
-    "🌙 Good Evening, {{ user.fullname }}";
+
+if (mobileMenuBtn) {
+
+    mobileMenuBtn.addEventListener(
+        "click",
+        function() {
+
+            if (
+                sidebar &&
+                sidebar.classList.contains("show")
+            ) {
+
+                closeSidebar();
+
+            } else {
+
+                openSidebar();
+
+            }
+
+        }
+    );
 
 }
 
-// ==============================
-// Live Date & Time
-// ==============================
 
-const currentDate =
-document.getElementById("currentDate");
+if (sidebarOverlay) {
 
-const currentTime =
-document.getElementById("currentTime");
+    sidebarOverlay.addEventListener(
+        "click",
+        closeSidebar
+    );
 
-function updateClock(){
+}
+
+
+// ==========================================
+// CLOSE SIDEBAR AFTER MOBILE NAV CLICK
+// ==========================================
+
+const sidebarLinks =
+document.querySelectorAll(
+    "#sidebar ul li a"
+);
+
+
+sidebarLinks.forEach(
+    function(link) {
+
+        link.addEventListener(
+            "click",
+            function() {
+
+                if (
+                    window.innerWidth <= 900
+                ) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+// ==========================================
+// CLOSE SIDEBAR WITH ESC KEY
+// ==========================================
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeSidebar();
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// RESET SIDEBAR ON DESKTOP
+// ==========================================
+
+window.addEventListener(
+    "resize",
+    function() {
+
+        if (
+            window.innerWidth > 900
+        ) {
+
+            closeSidebar();
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// LIVE DATE AND TIME
+// ==========================================
+
+function updateDateTime() {
 
     const now = new Date();
 
-    currentDate.innerHTML =
-    now.toLocaleDateString("en-IN",{
+    const dateElement =
+    document.getElementById(
+        "currentDate"
+    );
 
-        weekday:"long",
-        day:"numeric",
-        month:"long",
-        year:"numeric"
+    const timeElement =
+    document.getElementById(
+        "currentTime"
+    );
 
-    });
 
-    currentTime.innerHTML =
-    now.toLocaleTimeString("en-IN",{
+    if (dateElement) {
 
-        hour:"2-digit",
-        minute:"2-digit",
-        second:"2-digit"
+        dateElement.innerText =
+        now.toLocaleDateString(
+            "en-IN",
+            {
+                weekday: "short",
+                day: "2-digit",
+                month: "short",
+                year: "numeric"
+            }
+        );
 
-    });
+    }
+
+
+    if (timeElement) {
+
+        timeElement.innerText =
+        now.toLocaleTimeString(
+            "en-IN",
+            {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            }
+        );
+
+    }
 
 }
 
-updateClock();
 
-setInterval(updateClock,1000);
+updateDateTime();
 
-// ==============================
-// Card Animation
-// ==============================
 
-const cards =
-document.querySelectorAll(".card");
+setInterval(
+    updateDateTime,
+    1000
+);
 
-cards.forEach((card,index)=>{
 
-    card.style.opacity="0";
+// ==========================================
+// AUTOMATIC GREETING
+// ==========================================
 
-    card.style.transform="translateY(30px)";
+function updateGreeting() {
 
-    setTimeout(()=>{
+    const greeting =
+    document.getElementById(
+        "greeting"
+    );
 
-        card.style.transition="0.6s";
 
-        card.style.opacity="1";
+    if (!greeting) {
+        return;
+    }
 
-        card.style.transform="translateY(0)";
 
-    },index*120);
+    const hour =
+    new Date().getHours();
 
-});
+
+    let message;
+
+
+    if (hour < 12) {
+
+        message =
+        "🌅 Good Morning";
+
+    }
+
+    else if (hour < 17) {
+
+        message =
+        "☀️ Good Afternoon";
+
+    }
+
+    else {
+
+        message =
+        "🌙 Good Evening";
+
+    }
+
+
+    greeting.textContent =
+    message +
+    ", {{ fullname|e }}";
+
+}
+
+
+updateGreeting();
+
+
+// ==========================================
+// ATTENDANCE PROGRESS BAR
+// ==========================================
+
+const attendanceProgressBar =
+document.querySelector(
+    ".attendance-progress-bar"
+);
+
+
+if (attendanceProgressBar) {
+
+    let percentage =
+    Number(
+        attendanceProgressBar.dataset.percentage
+    );
+
+
+    // Invalid number protection
+
+    if (
+        !Number.isFinite(
+            percentage
+        )
+    ) {
+
+        percentage = 0;
+
+    }
+
+
+    // Keep percentage between 0 and 100
+
+    percentage =
+    Math.max(
+        0,
+        Math.min(
+            100,
+            percentage
+        )
+    );
+
+
+    // Start from zero
+
+    attendanceProgressBar.style.width =
+    "0%";
+
+
+    // Animate after page load
+
+    setTimeout(
+        function() {
+
+            attendanceProgressBar.style.width =
+            percentage + "%";
+
+        },
+        300
+    );
+
+}
+
+
+// ==========================================
+// DASHBOARD CARD ANIMATION
+// ==========================================
+
+const animatedCards =
+document.querySelectorAll(
+    ".stat-card, " +
+    ".attendance-card, " +
+    ".quick-card, " +
+    ".highlight-item, " +
+    ".announcement-dashboard-card, " +
+    ".upcoming-event-card"
+);
+
+
+if (
+    "IntersectionObserver"
+    in window
+) {
+
+    const cardObserver =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target.classList.add(
+                            "dashboard-visible"
+                        );
+
+                        cardObserver.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+
+    animatedCards.forEach(
+        function(card) {
+
+            card.classList.add(
+                "dashboard-animate"
+            );
+
+            cardObserver.observe(
+                card
+            );
+
+        }
+    );
+
+}
+
+else {
+
+    animatedCards.forEach(
+        function(card) {
+
+            card.classList.add(
+                "dashboard-visible"
+            );
+
+        }
+    );
+
+}
+
+
+// ==========================================
+// FLASH MESSAGE AUTO HIDE
+// ==========================================
+
+const alerts =
+document.querySelectorAll(
+    ".alert"
+);
+
+
+alerts.forEach(
+    function(alert) {
+
+        setTimeout(
+            function() {
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+                    function() {
+
+                        alert.remove();
+
+                    },
+                    500
+                );
+
+            },
+            3500
+        );
+
+    }
+);
+
+
+// ==========================================
+// END JAVASCRIPT
+// ==========================================
 
 </script>
 
-</div>
 
 </body>
 
