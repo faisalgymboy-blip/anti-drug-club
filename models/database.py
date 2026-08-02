@@ -3,6 +3,7 @@ import os
 
 from werkzeug.security import generate_password_hash
 
+
 # =====================================================
 # DATABASE CONFIGURATION
 # =====================================================
@@ -23,6 +24,7 @@ DATABASE_PATH = os.path.join(
     "antidrugclub.db"
 )
 
+
 # =====================================================
 # CREATE DATABASE FOLDER
 # =====================================================
@@ -31,6 +33,7 @@ os.makedirs(
     DATABASE_FOLDER,
     exist_ok=True
 )
+
 
 # =====================================================
 # DATABASE CONNECTION
@@ -42,6 +45,7 @@ def get_connection():
 
     conn.row_factory = sqlite3.Row
 
+    # Enable foreign key support
     conn.execute("PRAGMA foreign_keys = ON")
 
     return conn
@@ -56,6 +60,7 @@ def create_tables():
     conn = get_connection()
 
     cursor = conn.cursor()
+
 
     # =====================================================
     # MEMBERS TABLE
@@ -93,6 +98,7 @@ def create_tables():
 
     """)
 
+
     # =====================================================
     # EVENTS TABLE
     # =====================================================
@@ -119,6 +125,7 @@ def create_tables():
 
     """)
 
+
     # =====================================================
     # GALLERY TABLE
     # =====================================================
@@ -141,6 +148,7 @@ def create_tables():
 
     """)
 
+
     # =====================================================
     # ANNOUNCEMENTS TABLE
     # =====================================================
@@ -161,17 +169,64 @@ def create_tables():
 
     """)
 
+
+    # =====================================================
+    # ATTENDANCE TABLE
+    # =====================================================
+
+    cursor.execute("""
+
+    CREATE TABLE IF NOT EXISTS attendance(
+
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+        event_id INTEGER NOT NULL,
+
+        member_id INTEGER NOT NULL,
+
+        status TEXT NOT NULL DEFAULT 'absent',
+
+        marked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+        FOREIGN KEY (event_id)
+        REFERENCES events(id)
+        ON DELETE CASCADE,
+
+        FOREIGN KEY (member_id)
+        REFERENCES members(id)
+        ON DELETE CASCADE,
+
+        UNIQUE(event_id, member_id)
+
+    )
+
+    """)
+
+
     # =====================================================
     # CREATE DEFAULT ADMIN
     # =====================================================
 
     cursor.execute("""
+
         SELECT *
+
         FROM members
+
         WHERE email=?
-    """, ("admin@adc.com",))
+
+    """, (
+
+        "admin@adc.com",
+
+    ))
 
     admin = cursor.fetchone()
+
+
+    # =====================================================
+    # INSERT DEFAULT ADMIN
+    # =====================================================
 
     if admin is None:
 
@@ -197,30 +252,59 @@ def create_tables():
         """, (
 
             "Administrator",
+
             "ADMIN001",
+
             "Administration",
+
             "Admin",
+
             "9999999999",
+
             "admin@adc.com",
-            generate_password_hash("admin123"),
+
+            generate_password_hash(
+                "admin123"
+            ),
+
             "admin",
+
             "active",
+
             "default.png"
 
         ))
 
         print("✅ Default Admin Created")
 
+
     # =====================================================
-    # SAVE CHANGES
+    # SAVE DATABASE CHANGES
     # =====================================================
 
     conn.commit()
 
     conn.close()
 
+
+    # =====================================================
+    # SUCCESS MESSAGE
+    # =====================================================
+
     print("=======================================")
+
     print("✅ Anti Drug Club Database Ready")
+
+    print("✅ Members Table Ready")
+
+    print("✅ Events Table Ready")
+
+    print("✅ Gallery Table Ready")
+
+    print("✅ Announcements Table Ready")
+
+    print("✅ Attendance Table Ready")
+
     print("=======================================")
 
 
@@ -231,4 +315,3 @@ def create_tables():
 if __name__ == "__main__":
 
     create_tables()
-

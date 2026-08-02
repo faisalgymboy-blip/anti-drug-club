@@ -1528,6 +1528,1008 @@ def export_members():
     )
 
 # =====================================================
+# ATTENDANCE MANAGEMENT
+# =====================================================
+
+@admin.route("/admin/attendance")
+@admin_required
+def admin_attendance():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Get all events
+    cursor.execute("""
+        SELECT *
+        FROM events
+        ORDER BY event_date DESC
+    """)
+
+    events = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_attendance.html",
+        admin=session.get("admin_name", "Admin"),
+        events=events
+    )
+
+
+# =====================================================
+# MARK ATTENDANCE
+# =====================================================
+
+@admin.route(
+    "/admin/attendance/<int:event_id>",
+    methods=["GET", "POST"]
+)
+@admin_required
+def mark_attendance(event_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # -------------------------------------------------
+    # GET EVENT
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT *
+        FROM events
+        WHERE id=?
+    """, (event_id,))
+
+    event = cursor.fetchone()
+
+    if event is None:
+
+        conn.close()
+
+        flash(
+            "Event not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_attendance")
+        )
+
+    # -------------------------------------------------
+    # GET ACTIVE STUDENT MEMBERS
+    # -------------------------------------------------
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE role='student'
+        AND status='active'
+        ORDER BY fullname ASC
+    """)
+
+    members = cursor.fetchall()
+
+
+    # =================================================
+    # SAVE ATTENDANCE
+    # =================================================
+
+    if request.method == "POST":
+
+        for member in members:
+
+            field_name = (
+                f"attendance_{member['id']}"
+            )
+
+            status = request.form.get(
+                field_name,
+                "absent"
+            )
+
+            # Only allow valid values
+            if status not in (
+                "present",
+                "absent"
+            ):
+
+                status = "absent"
+
+            # Check existing attendance
+            cursor.execute("""
+                SELECT id
+                FROM attendance
+                WHERE event_id=?
+                AND member_id=?
+            """, (
+                event_id,
+                member["id"]
+            ))
+
+            attendance_record = (
+                cursor.fetchone()
+            )
+
+            # -----------------------------------------
+            # UPDATE EXISTING RECORD
+            # -----------------------------------------
+
+            if attendance_record:
+
+                cursor.execute("""
+                    UPDATE attendance
+
+                    SET
+                        status=?,
+                        marked_at=CURRENT_TIMESTAMP
+
+                    WHERE event_id=?
+                    AND member_id=?
+                """, (
+                    status,
+                    event_id,
+                    member["id"]
+                ))
+
+            # -----------------------------------------
+            # INSERT NEW RECORD
+            # -----------------------------------------
+
+            else:
+
+                cursor.execute("""
+                    INSERT INTO attendance
+                    (
+                        event_id,
+                        member_id,
+                        status
+                    )
+
+                    VALUES (?, ?, ?)
+                """, (
+                    event_id,
+                    member["id"],
+                    status
+                ))
+
+        conn.commit()
+
+        conn.close()
+
+        flash(
+            "Attendance saved successfully.",
+            "success"
+        )
+
+        return redirect(
+            url_for(
+                "admin.mark_attendance",
+                event_id=event_id
+            )
+        )
+
+
+    # =================================================
+    # GET EXISTING ATTENDANCE
+    # =================================================
+
+    cursor.execute("""
+        SELECT
+            member_id,
+            status
+
+        FROM attendance
+
+        WHERE event_id=?
+    """, (event_id,))
+
+    attendance_rows = cursor.fetchall()
+
+
+    # Convert attendance into dictionary
+    attendance = {}
+
+    for row in attendance_rows:
+
+        attendance[row["member_id"]] = (
+            row["status"]
+        )
+
+
+    # =================================================
+    # ATTENDANCE STATISTICS
+    # =================================================
+
+    cursor.execute("""
+        SELECT COUNT(*)
+
+        FROM attendance
+
+        WHERE event_id=?
+        AND status='present'
+    """, (event_id,))
+
+    present_count = cursor.fetchone()[0]
+
+
+    cursor.execute("""
+        SELECT COUNT(*)
+
+        FROM attendance
+
+        WHERE event_id=?
+        AND status='absent'
+    """, (event_id,))
+
+    absent_count = cursor.fetchone()[0]
+
+
+    conn.close()
+
+
+    # =================================================
+    # LOAD ATTENDANCE PAGE
+    # =================================================
+
+    return render_template(
+        "admin_mark_attendance.html",
+
+        admin=session.get(
+            "admin_name",
+            "Admin"
+        ),
+
+        event=event,
+
+        members=members,
+
+        attendance=attendance,
+
+        present_count=present_count,
+
+        absent_count=absent_count
+    )
+
+# =====================================================
+# ATTENDANCE HISTORY
+# =====================================================
+
+@admin.route("/admin/attendance/history")
+@admin_required
+def attendance_history():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT
+            e.id,
+            e.title,
+            e.event_date,
+            e.location,
+
+            COUNT(a.id) AS total_marked,
+
+            SUM(
+                CASE
+                    WHEN a.status='present'
+                    THEN 1
+                    ELSE 0
+                END
+            ) AS present_count,
+
+            SUM(
+                CASE
+                    WHEN a.status='absent'
+                    THEN 1
+                    ELSE 0
+                END
+            ) AS absent_count
+
+        FROM events e
+
+        LEFT JOIN attendance a
+        ON e.id = a.event_id
+
+        GROUP BY
+            e.id,
+            e.title,
+            e.event_date,
+            e.location
+
+        ORDER BY e.event_date DESC
+    """)
+
+    events = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        "admin_attendance_history.html",
+        admin=session.get("admin_name", "Admin"),
+        events=events
+    )
+
+
+# =====================================================
+# VIEW EVENT ATTENDANCE REPORT
+# =====================================================
+
+@admin.route("/admin/attendance/report/<int:event_id>")
+@admin_required
+def attendance_report(event_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Get event
+    cursor.execute("""
+        SELECT *
+        FROM events
+        WHERE id=?
+    """, (event_id,))
+
+    event = cursor.fetchone()
+
+    if event is None:
+
+        conn.close()
+
+        flash(
+            "Event not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.attendance_history")
+        )
+
+    # Get attendance records
+    cursor.execute("""
+        SELECT
+            m.id,
+            m.fullname,
+            m.register_no,
+            m.department,
+            m.year,
+            m.email,
+            m.phone,
+            m.profile_image,
+            a.status,
+            a.marked_at
+
+        FROM attendance a
+
+        JOIN members m
+        ON a.member_id = m.id
+
+        WHERE a.event_id=?
+
+        ORDER BY m.fullname ASC
+    """, (event_id,))
+
+    records = cursor.fetchall()
+
+    # Present count
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM attendance
+        WHERE event_id=?
+        AND status='present'
+    """, (event_id,))
+
+    present_count = cursor.fetchone()[0]
+
+    # Absent count
+    cursor.execute("""
+        SELECT COUNT(*)
+        FROM attendance
+        WHERE event_id=?
+        AND status='absent'
+    """, (event_id,))
+
+    absent_count = cursor.fetchone()[0]
+
+    total_marked = (
+        present_count +
+        absent_count
+    )
+
+    if total_marked > 0:
+
+        attendance_percentage = round(
+            (present_count / total_marked) * 100,
+            1
+        )
+
+    else:
+
+        attendance_percentage = 0
+
+    conn.close()
+
+    return render_template(
+        "admin_attendance_report.html",
+
+        admin=session.get(
+            "admin_name",
+            "Admin"
+        ),
+
+        event=event,
+        records=records,
+
+        present_count=present_count,
+        absent_count=absent_count,
+        total_marked=total_marked,
+
+        attendance_percentage=
+        attendance_percentage
+    )
+
+# =====================================================
+# EXPORT ATTENDANCE TO EXCEL
+# =====================================================
+
+@admin.route(
+    "/admin/attendance/export/<int:event_id>"
+)
+@admin_required
+def export_attendance(event_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+
+    # =================================================
+    # GET EVENT
+    # =================================================
+
+    cursor.execute("""
+        SELECT *
+        FROM events
+        WHERE id=?
+    """, (event_id,))
+
+    event = cursor.fetchone()
+
+
+    if event is None:
+
+        conn.close()
+
+        flash(
+            "Event not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for(
+                "admin.attendance_history"
+            )
+        )
+
+
+    # =================================================
+    # GET ATTENDANCE RECORDS
+    # =================================================
+
+    cursor.execute("""
+        SELECT
+
+            m.fullname,
+            m.register_no,
+            m.department,
+            m.year,
+            m.email,
+            m.phone,
+
+            a.status,
+            a.marked_at
+
+        FROM attendance a
+
+        JOIN members m
+        ON a.member_id = m.id
+
+        WHERE a.event_id=?
+
+        ORDER BY m.fullname ASC
+    """, (event_id,))
+
+
+    records = cursor.fetchall()
+
+    conn.close()
+
+
+    # =================================================
+    # CREATE EXCEL WORKBOOK
+    # =================================================
+
+    workbook = Workbook()
+
+    sheet = workbook.active
+
+    sheet.title = "Attendance Report"
+
+
+    # =================================================
+    # REPORT TITLE
+    # =================================================
+
+    sheet.merge_cells(
+        "A1:H1"
+    )
+
+    title_cell = sheet["A1"]
+
+    title_cell.value = (
+        "ANTI DRUG CLUB - ATTENDANCE REPORT"
+    )
+
+    title_cell.font = Font(
+        bold=True,
+        size=16
+    )
+
+    title_cell.alignment = Alignment(
+        horizontal="center"
+    )
+
+
+    # =================================================
+    # EVENT INFORMATION
+    # =================================================
+
+    sheet["A3"] = "Event"
+
+    sheet["B3"] = event["title"]
+
+
+    sheet["A4"] = "Date"
+
+    sheet["B4"] = (
+        event["event_date"]
+        or "Not Available"
+    )
+
+
+    sheet["A5"] = "Location"
+
+    sheet["B5"] = (
+        event["location"]
+        or "Not Available"
+    )
+
+
+    sheet["A3"].font = Font(bold=True)
+    sheet["A4"].font = Font(bold=True)
+    sheet["A5"].font = Font(bold=True)
+
+
+    # =================================================
+    # TABLE HEADERS
+    # =================================================
+
+    headers = [
+
+        "S.No",
+
+        "Student Name",
+
+        "Register Number",
+
+        "Department",
+
+        "Year",
+
+        "Email",
+
+        "Phone",
+
+        "Status"
+
+    ]
+
+
+    header_row = 7
+
+
+    for column, header in enumerate(
+        headers,
+        start=1
+    ):
+
+        cell = sheet.cell(
+            row=header_row,
+            column=column
+        )
+
+        cell.value = header
+
+        cell.font = Font(
+            bold=True
+        )
+
+        cell.alignment = Alignment(
+            horizontal="center",
+            vertical="center"
+        )
+
+
+    # =================================================
+    # ATTENDANCE DATA
+    # =================================================
+
+    present_count = 0
+    absent_count = 0
+
+
+    for index, record in enumerate(
+        records,
+        start=1
+    ):
+
+        row = header_row + index
+
+
+        status = (
+            record["status"]
+            or ""
+        ).capitalize()
+
+
+        if record["status"] == "present":
+
+            present_count += 1
+
+
+        elif record["status"] == "absent":
+
+            absent_count += 1
+
+
+        values = [
+
+            index,
+
+            record["fullname"],
+
+            record["register_no"],
+
+            record["department"],
+
+            record["year"],
+
+            record["email"],
+
+            record["phone"],
+
+            status
+
+        ]
+
+
+        for column, value in enumerate(
+            values,
+            start=1
+        ):
+
+            sheet.cell(
+                row=row,
+                column=column,
+                value=value
+            )
+
+
+    # =================================================
+    # SUMMARY
+    # =================================================
+
+    total_marked = (
+        present_count +
+        absent_count
+    )
+
+
+    if total_marked > 0:
+
+        percentage = round(
+            (
+                present_count /
+                total_marked
+            ) * 100,
+            1
+        )
+
+    else:
+
+        percentage = 0
+
+
+    summary_row = (
+        header_row +
+        len(records) +
+        3
+    )
+
+
+    sheet.cell(
+        row=summary_row,
+        column=1,
+        value="Attendance Summary"
+    ).font = Font(
+        bold=True,
+        size=13
+    )
+
+
+    sheet.cell(
+        row=summary_row + 1,
+        column=1,
+        value="Total Marked"
+    )
+
+    sheet.cell(
+        row=summary_row + 1,
+        column=2,
+        value=total_marked
+    )
+
+
+    sheet.cell(
+        row=summary_row + 2,
+        column=1,
+        value="Present"
+    )
+
+    sheet.cell(
+        row=summary_row + 2,
+        column=2,
+        value=present_count
+    )
+
+
+    sheet.cell(
+        row=summary_row + 3,
+        column=1,
+        value="Absent"
+    )
+
+    sheet.cell(
+        row=summary_row + 3,
+        column=2,
+        value=absent_count
+    )
+
+
+    sheet.cell(
+        row=summary_row + 4,
+        column=1,
+        value="Attendance %"
+    )
+
+    sheet.cell(
+        row=summary_row + 4,
+        column=2,
+        value=f"{percentage}%"
+    )
+
+
+    # =================================================
+    # COLUMN WIDTHS
+    # =================================================
+
+    widths = {
+
+        "A": 10,
+        "B": 28,
+        "C": 20,
+        "D": 20,
+        "E": 12,
+        "F": 30,
+        "G": 18,
+        "H": 15
+
+    }
+
+
+    for column, width in widths.items():
+
+        sheet.column_dimensions[
+            column
+        ].width = width
+
+
+    # =================================================
+    # SAVE EXCEL IN MEMORY
+    # =================================================
+
+    excel_file = BytesIO()
+
+    workbook.save(
+        excel_file
+    )
+
+    excel_file.seek(0)
+
+
+    # =================================================
+    # SAFE FILE NAME
+    # =================================================
+
+    safe_title = "".join(
+
+        character
+        if character.isalnum()
+        else "_"
+
+        for character
+        in event["title"]
+
+    )
+
+
+    filename = (
+        f"{safe_title}_Attendance.xlsx"
+    )
+
+
+    # =================================================
+    # SEND FILE
+    # =================================================
+
+    return send_file(
+
+        excel_file,
+
+        as_attachment=True,
+
+        download_name=filename,
+
+        mimetype=(
+            "application/"
+            "vnd.openxmlformats-officedocument."
+            "spreadsheetml.sheet"
+        )
+
+    )
+
+
+
+# =====================================================
+# EDIT EVENT
+# =====================================================
+
+@admin.route(
+    "/admin/events/edit/<int:event_id>",
+    methods=["GET", "POST"]
+)
+@admin_required
+def edit_event(event_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # Get event
+    cursor.execute("""
+        SELECT *
+        FROM events
+        WHERE id=?
+    """, (event_id,))
+
+    event = cursor.fetchone()
+
+    if event is None:
+
+        conn.close()
+
+        flash(
+            "Event not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_events")
+        )
+
+
+    # =================================================
+    # UPDATE EVENT
+    # =================================================
+
+    if request.method == "POST":
+
+        title = request.form.get(
+            "title",
+            ""
+        ).strip()
+
+        description = request.form.get(
+            "description",
+            ""
+        ).strip()
+
+        event_date = request.form.get(
+            "event_date",
+            ""
+        ).strip()
+
+        location = request.form.get(
+            "location",
+            ""
+        ).strip()
+
+
+        if not title:
+
+            flash(
+                "Event title is required.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for(
+                    "admin.edit_event",
+                    event_id=event_id
+                )
+            )
+
+
+        cursor.execute("""
+            UPDATE events
+
+            SET
+                title=?,
+                description=?,
+                event_date=?,
+                location=?
+
+            WHERE id=?
+        """, (
+            title,
+            description,
+            event_date,
+            location,
+            event_id
+        ))
+
+
+        conn.commit()
+
+        conn.close()
+
+
+        flash(
+            "Event updated successfully.",
+            "success"
+        )
+
+
+        return redirect(
+            url_for("admin.admin_events")
+        )
+
+
+    conn.close()
+
+
+    return render_template(
+        "edit_event.html",
+
+        admin=session.get(
+            "admin_name",
+            "Admin"
+        ),
+
+        event=event
+    )
+
+
+# =====================================================
 # ADMIN LOGOUT
 # =====================================================
 

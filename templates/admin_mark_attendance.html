@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Mark Student Attendance - Anti Drug Club">
+
+<title>Mark Attendance | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
+
+<h2>
+ADC ADMIN
+</h2>
+
+<p>
+Administration Panel
+</p>
+
+</div>
+
+
+<ul>
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Mark Attendance
+
+</h1>
+
+<p>
+
+Manage attendance for the selected event
+
+</p>
+
+</div>
+
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+{{ admin }}
+</strong>
+
+<br>
+
+<small>
+Administrator
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                EVENT INFORMATION
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+{{ event.title }}
+
+</h2>
+
+
+<p>
+
+<i class="fa-solid fa-calendar"></i>
+
+<strong>Date:</strong>
+
+{% if event.event_date %}
+
+{{ event.event_date }}
+
+{% else %}
+
+Not specified
+
+{% endif %}
+
+</p>
+
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+<strong>Location:</strong>
+
+{% if event.location %}
+
+{{ event.location }}
+
+{% else %}
+
+Not specified
+
+{% endif %}
+
+</p>
+
+
+{% if event.description %}
+
+<p>
+
+<i class="fa-solid fa-circle-info"></i>
+
+<strong>Description:</strong>
+
+{{ event.description }}
+
+</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE STATISTICS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Attendance Summary
+
+</h2>
+
+
+<div class="cards">
+
+
+<!-- TOTAL STUDENTS -->
+
+<div class="card">
+
+<i class="fa-solid fa-users fa-2x"></i>
+
+<h2 id="totalCount">
+
+{{ members|length }}
+
+</h2>
+
+<p>
+
+Total Students
+
+</p>
+
+</div>
+
+
+<!-- PRESENT -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-check fa-2x"></i>
+
+<h2 id="presentCount">
+
+{{ present_count }}
+
+</h2>
+
+<p>
+
+Present
+
+</p>
+
+</div>
+
+
+<!-- ABSENT -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-xmark fa-2x"></i>
+
+<h2 id="absentCount">
+
+{{ absent_count }}
+
+</h2>
+
+<p>
+
+Absent
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE FORM
+========================================== -->
+
+<div class="content">
+
+
+<div class="member-header">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Student Attendance
+
+</h2>
+
+<p>
+
+Select Present or Absent for each student.
+
+</p>
+
+</div>
+
+
+<div class="member-tools">
+
+<input
+type="text"
+id="attendanceSearch"
+placeholder="🔍 Search student..."
+autocomplete="off">
+
+<button
+type="button"
+class="btn btn-success"
+id="markAllPresent">
+
+<i class="fa-solid fa-check-double"></i>
+
+All Present
+
+</button>
+
+
+<button
+type="button"
+class="btn btn-warning"
+id="markAllAbsent">
+
+<i class="fa-solid fa-xmark"></i>
+
+All Absent
+
+</button>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+{% if members %}
+
+
+<form method="POST"
+id="attendanceForm">
+
+
+<div class="table-responsive">
+
+<table class="member-table">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Photo</th>
+
+<th>Student</th>
+
+<th>Register No</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Attendance</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+{% for member in members %}
+
+<tr class="attendance-row">
+
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+
+<td>
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + member.profile_image) }}"
+class="member-photo"
+alt="{{ member.fullname }}">
+
+</td>
+
+
+<td>
+
+<strong>
+
+{{ member.fullname }}
+
+</strong>
+
+</td>
+
+
+<td>
+
+{{ member.register_no }}
+
+</td>
+
+
+<td>
+
+{{ member.department }}
+
+</td>
+
+
+<td>
+
+{{ member.year }}
+
+</td>
+
+
+<td>
+
+
+<div class="attendance-options">
+
+
+<!-- PRESENT -->
+
+<label>
+
+<input
+type="radio"
+name="attendance_{{ member.id }}"
+value="present"
+
+{% if attendance.get(member.id) == "present" %}
+
+checked
+
+{% endif %}>
+
+<span>
+
+<i class="fa-solid fa-check"></i>
+
+Present
+
+</span>
+
+</label>
+
+
+<!-- ABSENT -->
+
+<label>
+
+<input
+type="radio"
+name="attendance_{{ member.id }}"
+value="absent"
+
+{% if attendance.get(member.id) == "absent" %}
+
+checked
+
+{% endif %}>
+
+<span>
+
+<i class="fa-solid fa-xmark"></i>
+
+Absent
+
+</span>
+
+</label>
+
+
+</div>
+
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- ==========================================
+                FORM ACTIONS
+========================================== -->
+
+<div class="member-actions"
+style="margin-top:25px;">
+
+
+<div class="button-group">
+
+
+<button
+type="submit"
+class="btn btn-success">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Attendance
+
+</button>
+
+
+<a
+href="{{ url_for('admin.admin_attendance') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Events
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</form>
+
+
+{% else %}
+
+
+<!-- ==========================================
+                NO STUDENTS
+========================================== -->
+
+<div class="empty-state">
+
+<i class="fa-solid fa-user-slash fa-4x"></i>
+
+<h2>
+
+No Active Students
+
+</h2>
+
+<p>
+
+There are currently no active student members
+available for attendance.
+
+</p>
+
+
+<a
+href="{{ url_for('admin.admin_members') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-users"></i>
+
+Manage Members
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+                INFORMATION
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Attendance Instructions
+
+</h2>
+
+
+<ul style="padding-left:20px; line-height:2;">
+
+<li>
+
+🔍 Use search to quickly find a student.
+
+</li>
+
+<li>
+
+✅ Select Present for students who attended the event.
+
+</li>
+
+<li>
+
+❌ Select Absent for students who did not attend.
+
+</li>
+
+<li>
+
+⚡ Use All Present or All Absent for faster marking.
+
+</li>
+
+<li>
+
+💾 Click Save Attendance after completing the list.
+
+</li>
+
+<li>
+
+🔄 You can return later and update attendance.
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+<p>
+
+Student Attendance Management
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</footer>
+
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE JAVASCRIPT
+========================================== -->
+
+<script>
+
+const attendanceSearch =
+document.getElementById("attendanceSearch");
+
+const attendanceRows =
+document.querySelectorAll(".attendance-row");
+
+const markAllPresent =
+document.getElementById("markAllPresent");
+
+const markAllAbsent =
+document.getElementById("markAllAbsent");
+
+const presentCount =
+document.getElementById("presentCount");
+
+const absentCount =
+document.getElementById("absentCount");
+
+
+/* ==========================================
+                SEARCH
+========================================== */
+
+if (attendanceSearch) {
+
+    attendanceSearch.addEventListener(
+        "input",
+        function() {
+
+            const searchValue =
+            this.value
+                .toLowerCase()
+                .trim();
+
+
+            attendanceRows.forEach(
+                function(row) {
+
+                    const rowText =
+                    row.innerText
+                        .toLowerCase();
+
+
+                    if (
+                        rowText.includes(
+                            searchValue
+                        )
+                    ) {
+
+                        row.style.display = "";
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+        UPDATE LIVE STATISTICS
+========================================== */
+
+function updateAttendanceCount() {
+
+    const present =
+    document.querySelectorAll(
+        'input[type="radio"][value="present"]:checked'
+    ).length;
+
+
+    const absent =
+    document.querySelectorAll(
+        'input[type="radio"][value="absent"]:checked'
+    ).length;
+
+
+    if (presentCount) {
+
+        presentCount.textContent =
+        present;
+
+    }
+
+
+    if (absentCount) {
+
+        absentCount.textContent =
+        absent;
+
+    }
+
+}
+
+
+/* ==========================================
+            ALL PRESENT
+========================================== */
+
+if (markAllPresent) {
+
+    markAllPresent.addEventListener(
+        "click",
+        function() {
+
+            attendanceRows.forEach(
+                function(row) {
+
+                    if (
+                        row.style.display !== "none"
+                    ) {
+
+                        const presentRadio =
+                        row.querySelector(
+                            'input[value="present"]'
+                        );
+
+
+                        if (presentRadio) {
+
+                            presentRadio.checked =
+                            true;
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            updateAttendanceCount();
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+            ALL ABSENT
+========================================== */
+
+if (markAllAbsent) {
+
+    markAllAbsent.addEventListener(
+        "click",
+        function() {
+
+            attendanceRows.forEach(
+                function(row) {
+
+                    if (
+                        row.style.display !== "none"
+                    ) {
+
+                        const absentRadio =
+                        row.querySelector(
+                            'input[value="absent"]'
+                        );
+
+
+                        if (absentRadio) {
+
+                            absentRadio.checked =
+                            true;
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            updateAttendanceCount();
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+        RADIO BUTTON CHANGE
+========================================== */
+
+const attendanceRadios =
+document.querySelectorAll(
+    '.attendance-options input[type="radio"]'
+);
+
+
+attendanceRadios.forEach(
+    function(radio) {
+
+        radio.addEventListener(
+            "change",
+            updateAttendanceCount
+        );
+
+    }
+);
+
+
+/* ==========================================
+        AUTO-HIDE FLASH MESSAGE
+========================================== */
+
+const alerts =
+document.querySelectorAll(".alert");
+
+
+alerts.forEach(
+    function(alert) {
+
+        setTimeout(
+            function() {
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+                    function() {
+
+                        alert.remove();
+
+                    },
+                    500
+                );
+
+            },
+            3000
+        );
+
+    }
+);
+
+
+/* ==========================================
+        INITIAL COUNT
+========================================== */
+
+updateAttendanceCount();
+
+</script>
+
+
+</body>
+
+</html>

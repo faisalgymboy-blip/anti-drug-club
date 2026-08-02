@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Anti Drug Club Attendance Management">
+
+<title>Attendance | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+              FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                  SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
+
+<h2>
+ADC ADMIN
+</h2>
+
+<p>
+Administration Panel
+</p>
+
+</div>
+
+
+<ul>
+
+
+<!-- Dashboard -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+<!-- Members -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+
+<!-- Analytics -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<!-- Events -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+
+<!-- Attendance -->
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<!-- Gallery -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+
+<!-- Announcements -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+
+<!-- Logout -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Attendance Management
+
+</h1>
+
+<p>
+
+Select an event and manage student attendance
+
+</p>
+
+</div>
+
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+{{ admin }}
+</strong>
+
+<br>
+
+<small>
+Administrator
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE OVERVIEW
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-clipboard-check"></i>
+
+Event Attendance
+
+</h2>
+
+<p>
+
+Select an Anti Drug Club event below to mark or update
+student attendance.
+
+</p>
+
+<br>
+
+<div class="button-group">
+
+<a
+href="{{ url_for('admin.attendance_history') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Attendance History
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                EVENT LIST
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Available Events
+
+</h2>
+
+<br>
+
+
+{% if events %}
+
+
+<div class="cards">
+
+
+{% for event in events %}
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-calendar-day fa-2x"></i>
+
+
+<h3>
+
+{{ event.title }}
+
+</h3>
+
+
+<p>
+
+<i class="fa-solid fa-calendar"></i>
+
+{% if event.event_date %}
+
+{{ event.event_date }}
+
+{% else %}
+
+Date not available
+
+{% endif %}
+
+</p>
+
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+{% if event.location %}
+
+{{ event.location }}
+
+{% else %}
+
+Location not available
+
+{% endif %}
+
+</p>
+
+
+{% if event.description %}
+
+<p>
+
+{{ event.description }}
+
+</p>
+
+{% endif %}
+
+
+<br>
+
+
+<a
+href="{{ url_for('admin.mark_attendance', event_id=event.id) }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Mark Attendance
+
+</a>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+                NO EVENTS
+========================================== -->
+
+<div class="empty-state">
+
+<i class="fa-solid fa-calendar-xmark fa-4x"></i>
+
+<h2>
+
+No Events Available
+
+</h2>
+
+<p>
+
+Create an Anti Drug Club event before marking attendance.
+
+</p>
+
+
+<a
+href="{{ url_for('admin.admin_events') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+Manage Events
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+            HOW ATTENDANCE WORKS
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Attendance Management
+
+</h2>
+
+<ul style="padding-left:20px; line-height:2;">
+
+<li>
+📅 Select the event you want to manage.
+</li>
+
+<li>
+👥 Registered active students will be displayed.
+</li>
+
+<li>
+✅ Mark students as Present.
+</li>
+
+<li>
+❌ Mark students as Absent.
+</li>
+
+<li>
+💾 Save attendance to the database.
+</li>
+
+<li>
+🔄 Attendance can be updated later if necessary.
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+<p>
+
+Event Attendance Management
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</footer>
+
+
+</div>
+
+
+<!-- ==========================================
+        FLASH MESSAGE AUTO HIDE
+========================================== -->
+
+<script>
+
+const alerts =
+document.querySelectorAll(".alert");
+
+alerts.forEach(function(alert) {
+
+    setTimeout(function() {
+
+        alert.style.transition =
+        "opacity 0.5s ease";
+
+        alert.style.opacity = "0";
+
+        setTimeout(function() {
+
+            alert.remove();
+
+        }, 500);
+
+    }, 3000);
+
+});
+
+</script>
+
+
+</body>
+
+</html>

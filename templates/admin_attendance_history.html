@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Anti Drug Club Attendance History">
+
+<title>Attendance History | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+</head>
+
+<body>
+
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
+
+<h2>
+ADC ADMIN
+</h2>
+
+<p>
+Administration Panel
+</p>
+
+</div>
+
+
+<ul>
+
+<!-- DASHBOARD -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+<!-- MEMBERS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+
+<!-- ANALYTICS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<!-- EVENTS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+
+<!-- ATTENDANCE -->
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<!-- GALLERY -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+
+<!-- ANNOUNCEMENTS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+
+<!-- LOGOUT -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Attendance History
+
+</h1>
+
+<p>
+
+View attendance statistics for all Anti Drug Club events
+
+</p>
+
+</div>
+
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+
+{{ admin }}
+
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                PAGE HEADER
+========================================== -->
+
+<div class="content">
+
+<div class="member-header">
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+Event Attendance History
+
+</h2>
+
+<p>
+
+View attendance records and reports for previous events.
+
+</p>
+
+</div>
+
+
+<div class="member-tools">
+
+<!-- SEARCH -->
+
+<input
+type="text"
+id="historySearch"
+placeholder="🔍 Search event..."
+autocomplete="off">
+
+
+<!-- BACK BUTTON -->
+
+<a
+href="{{ url_for('admin.admin_attendance') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Attendance
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE HISTORY
+========================================== -->
+
+<div class="content">
+
+
+{% if events %}
+
+
+<div class="table-responsive">
+
+<table class="member-table"
+id="historyTable">
+
+
+<thead>
+
+<tr>
+
+<th>#</th>
+
+<th>Event</th>
+
+<th>Date</th>
+
+<th>Location</th>
+
+<th>Total Marked</th>
+
+<th>Present</th>
+
+<th>Absent</th>
+
+<th>Attendance %</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+{% for event in events %}
+
+
+<tr class="history-row">
+
+
+<!-- NUMBER -->
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+
+<!-- EVENT TITLE -->
+
+<td>
+
+<strong>
+
+{{ event.title }}
+
+</strong>
+
+</td>
+
+
+<!-- EVENT DATE -->
+
+<td>
+
+{% if event.event_date %}
+
+{{ event.event_date }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</td>
+
+
+<!-- LOCATION -->
+
+<td>
+
+{% if event.location %}
+
+{{ event.location }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</td>
+
+
+<!-- TOTAL MARKED -->
+
+<td>
+
+{{ event.total_marked or 0 }}
+
+</td>
+
+
+<!-- PRESENT -->
+
+<td>
+
+<span class="success">
+
+<i class="fa-solid fa-user-check"></i>
+
+{{ event.present_count or 0 }}
+
+</span>
+
+</td>
+
+
+<!-- ABSENT -->
+
+<td>
+
+<span class="pending">
+
+<i class="fa-solid fa-user-xmark"></i>
+
+{{ event.absent_count or 0 }}
+
+</span>
+
+</td>
+
+
+<!-- ==========================================
+            ATTENDANCE PERCENTAGE
+========================================== -->
+
+<td>
+
+
+{% if event.total_marked and event.total_marked > 0 %}
+
+{% set percentage =
+    ((event.present_count or 0) * 100 / event.total_marked)
+%}
+
+
+<strong>
+
+{{ "%.1f"|format(percentage) }}%
+
+</strong>
+
+
+{% else %}
+
+
+<strong>
+
+0%
+
+</strong>
+
+
+{% endif %}
+
+
+</td>
+
+
+<!-- ==========================================
+                    ACTION
+========================================== -->
+
+<td>
+
+
+<div class="action-buttons">
+
+
+<!-- VIEW REPORT -->
+
+<a
+href="{{ url_for('admin.attendance_report', event_id=event.id) }}"
+class="btn btn-primary"
+title="View Attendance Report">
+
+<i class="fa-solid fa-eye"></i>
+
+</a>
+
+
+<!-- EDIT ATTENDANCE -->
+
+<a
+href="{{ url_for('admin.mark_attendance', event_id=event.id) }}"
+class="btn btn-warning"
+title="Update Attendance">
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+</a>
+
+
+</div>
+
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+                EMPTY STATE
+========================================== -->
+
+<div class="empty-state">
+
+<i class="fa-solid fa-clipboard-question fa-4x"></i>
+
+<h2>
+
+No Attendance History
+
+</h2>
+
+<p>
+
+There are currently no events available for attendance reports.
+
+</p>
+
+
+<a
+href="{{ url_for('admin.admin_events') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+Manage Events
+
+</a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+            HISTORY INFORMATION
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Attendance Reports
+
+</h2>
+
+
+<ul style="padding-left:20px; line-height:2;">
+
+<li>
+
+📅 Every Anti Drug Club event appears in the attendance history.
+
+</li>
+
+<li>
+
+👥 Total Marked shows how many student attendance records were saved.
+
+</li>
+
+<li>
+
+✅ Present shows the number of students who attended.
+
+</li>
+
+<li>
+
+❌ Absent shows the number of students marked absent.
+
+</li>
+
+<li>
+
+📊 Attendance percentage is calculated automatically.
+
+</li>
+
+<li>
+
+👁️ Use View Report to see the complete student attendance list.
+
+</li>
+
+<li>
+
+✏️ Use Update Attendance to change existing attendance records.
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+<p>
+
+Attendance History & Reports
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</footer>
+
+
+</div>
+
+
+<!-- ==========================================
+            SEARCH SCRIPT
+========================================== -->
+
+<script>
+
+const historySearch =
+document.getElementById("historySearch");
+
+const historyRows =
+document.querySelectorAll(".history-row");
+
+
+if (historySearch) {
+
+    historySearch.addEventListener(
+        "input",
+        function() {
+
+            const searchValue =
+            this.value
+                .toLowerCase()
+                .trim();
+
+
+            historyRows.forEach(
+                function(row) {
+
+                    const rowText =
+                    row.innerText
+                        .toLowerCase();
+
+
+                    if (
+                        rowText.includes(
+                            searchValue
+                        )
+                    ) {
+
+                        row.style.display = "";
+
+                    }
+
+                    else {
+
+                        row.style.display = "none";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* ==========================================
+            ROW ANIMATION
+========================================== */
+
+historyRows.forEach(
+    function(row, index) {
+
+        row.style.opacity = "0";
+
+        row.style.transform =
+        "translateY(15px)";
+
+
+        setTimeout(
+            function() {
+
+                row.style.transition =
+                "opacity 0.4s ease, transform 0.4s ease";
+
+                row.style.opacity = "1";
+
+                row.style.transform =
+                "translateY(0)";
+
+            },
+            index * 60
+        );
+
+    }
+);
+
+
+/* ==========================================
+        AUTO-HIDE FLASH MESSAGES
+========================================== */
+
+const alerts =
+document.querySelectorAll(".alert");
+
+
+alerts.forEach(
+    function(alert) {
+
+        setTimeout(
+            function() {
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+                    function() {
+
+                        alert.remove();
+
+                    },
+                    500
+                );
+
+            },
+            3000
+        );
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

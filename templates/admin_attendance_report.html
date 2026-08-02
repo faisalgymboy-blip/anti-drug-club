@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Anti Drug Club Event Attendance Report">
+
+<title>Attendance Report | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+
+<style>
+
+@media print {
+
+    /* Hide admin navigation */
+
+    .sidebar,
+    .topbar,
+    .member-tools,
+    .footer,
+    .alert {
+
+        display: none !important;
+
+    }
+
+
+    /* Full page report */
+
+    .main {
+
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+
+    }
+
+
+    .content {
+
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 0 20px 0 !important;
+        padding: 10px !important;
+
+    }
+
+
+    /* Hide search controls */
+
+    #reportSearch,
+    #statusFilter {
+
+        display: none !important;
+
+    }
+
+
+    /* Table */
+
+    .table-responsive {
+
+        overflow: visible !important;
+
+    }
+
+
+    .member-table {
+
+        width: 100% !important;
+        border-collapse: collapse !important;
+
+    }
+
+
+    .member-table th,
+    .member-table td {
+
+        border: 1px solid #000 !important;
+        padding: 7px !important;
+        font-size: 11px !important;
+
+    }
+
+
+    /* Remove student photo in PDF */
+
+    .member-table th:nth-child(2),
+    .member-table td:nth-child(2) {
+
+        display: none !important;
+
+    }
+
+
+    /* Keep colors printable */
+
+    .success,
+    .pending {
+
+        color: #000 !important;
+        background: transparent !important;
+
+    }
+
+
+    /* Avoid splitting rows */
+
+    tr {
+
+        page-break-inside: avoid;
+
+    }
+
+
+    /* Page configuration */
+
+    @page {
+
+        size: A4 landscape;
+        margin: 12mm;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
+
+<h2>
+
+ADC ADMIN
+
+</h2>
+
+<p>
+
+Administration Panel
+
+</p>
+
+</div>
+
+
+<ul>
+
+
+<!-- DASHBOARD -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+<!-- MEMBERS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+
+<!-- ANALYTICS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<!-- EVENTS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+
+<!-- ATTENDANCE -->
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<!-- GALLERY -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+
+<!-- ANNOUNCEMENTS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+
+<!-- LOGOUT -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Attendance Report
+
+</h1>
+
+<p>
+
+Detailed student attendance information
+
+</p>
+
+</div>
+
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+
+{{ admin }}
+
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                EVENT INFORMATION
+========================================== -->
+
+<div class="content">
+
+
+<div class="member-header">
+
+
+<div>
+
+
+<h2>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+{{ event.title }}
+
+</h2>
+
+
+<p>
+
+<i class="fa-solid fa-calendar"></i>
+
+<strong>Date:</strong>
+
+{% if event.event_date %}
+
+{{ event.event_date }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</p>
+
+
+<p>
+
+<i class="fa-solid fa-location-dot"></i>
+
+<strong>Location:</strong>
+
+{% if event.location %}
+
+{{ event.location }}
+
+{% else %}
+
+Not Available
+
+{% endif %}
+
+</p>
+
+
+</div>
+
+
+<!-- ==========================================
+                REPORT ACTIONS
+========================================== -->
+
+<div class="member-tools">
+
+
+<!-- EXPORT EXCEL -->
+
+<a
+href="{{ url_for('admin.export_attendance', event_id=event.id) }}"
+class="export-btn">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Export Excel
+
+</a>
+
+
+<!-- UPDATE ATTENDANCE -->
+
+<a
+href="{{ url_for('admin.mark_attendance', event_id=event.id) }}"
+class="btn btn-warning">
+
+<i class="fa-solid fa-pen-to-square"></i>
+
+Update Attendance
+
+</a>
+
+
+<!-- BACK TO HISTORY -->
+
+<a
+href="{{ url_for('admin.attendance_history') }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to History
+
+</a>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            ATTENDANCE STATISTICS
+========================================== -->
+
+<div class="content">
+
+
+<h2>
+
+<i class="fa-solid fa-chart-simple"></i>
+
+Attendance Summary
+
+</h2>
+
+
+<div class="cards">
+
+
+<!-- TOTAL MARKED -->
+
+<div class="card">
+
+<i class="fa-solid fa-users fa-2x"></i>
+
+<h2>
+
+{{ total_marked }}
+
+</h2>
+
+<p>
+
+Total Marked
+
+</p>
+
+</div>
+
+
+<!-- PRESENT -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-check fa-2x"></i>
+
+<h2>
+
+{{ present_count }}
+
+</h2>
+
+<p>
+
+Present
+
+</p>
+
+</div>
+
+
+<!-- ABSENT -->
+
+<div class="card">
+
+<i class="fa-solid fa-user-xmark fa-2x"></i>
+
+<h2>
+
+{{ absent_count }}
+
+</h2>
+
+<p>
+
+Absent
+
+</p>
+
+</div>
+
+
+<!-- ATTENDANCE PERCENTAGE -->
+
+<div class="card">
+
+<i class="fa-solid fa-percent fa-2x"></i>
+
+<h2>
+
+{{ attendance_percentage }}%
+
+</h2>
+
+<p>
+
+Attendance Rate
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+            STUDENT ATTENDANCE LIST
+========================================== -->
+
+<div class="content">
+
+
+<div class="member-header">
+
+
+<div>
+
+<h2>
+
+<i class="fa-solid fa-list-check"></i>
+
+Student Attendance Records
+
+</h2>
+
+<p>
+
+Complete attendance report for this event.
+
+</p>
+
+</div>
+
+
+<!-- ==========================================
+            SEARCH AND FILTER
+========================================== -->
+
+<div class="member-tools">
+
+
+<!-- SEARCH -->
+
+<input
+type="text"
+id="reportSearch"
+placeholder="🔍 Search student..."
+autocomplete="off">
+
+
+<!-- STATUS FILTER -->
+
+<select id="statusFilter">
+
+<option value="">
+
+All Status
+
+</option>
+
+<option value="present">
+
+Present
+
+</option>
+
+<option value="absent">
+
+Absent
+
+</option>
+
+</select>
+
+<!-- PRINT / PDF -->
+
+<button
+type="button"
+class="btn btn-primary"
+onclick="printAttendanceReport()">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+Print / PDF
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+<br>
+
+
+{% if records %}
+
+
+<!-- ==========================================
+                REPORT TABLE
+========================================== -->
+
+<div class="table-responsive">
+
+
+<table
+class="member-table"
+id="attendanceReportTable">
+
+
+<thead>
+
+
+<tr>
+
+<th>#</th>
+
+<th>Photo</th>
+
+<th>Name</th>
+
+<th>Register No</th>
+
+<th>Department</th>
+
+<th>Year</th>
+
+<th>Status</th>
+
+<th>Marked At</th>
+
+</tr>
+
+
+</thead>
+
+
+<tbody>
+
+
+{% for record in records %}
+
+
+<tr
+class="report-row"
+data-status="{{ record.status }}">
+
+
+<!-- SERIAL NUMBER -->
+
+<td>
+
+{{ loop.index }}
+
+</td>
+
+
+<!-- PROFILE PHOTO -->
+
+<td>
+
+<img
+src="{{ url_for('static', filename='uploads/profile/' + record.profile_image) }}"
+class="member-photo"
+alt="{{ record.fullname }}">
+
+</td>
+
+
+<!-- STUDENT NAME -->
+
+<td>
+
+<strong>
+
+{{ record.fullname }}
+
+</strong>
+
+</td>
+
+
+<!-- REGISTER NUMBER -->
+
+<td>
+
+{{ record.register_no }}
+
+</td>
+
+
+<!-- DEPARTMENT -->
+
+<td>
+
+{{ record.department }}
+
+</td>
+
+
+<!-- YEAR -->
+
+<td>
+
+{{ record.year }}
+
+</td>
+
+
+<!-- ATTENDANCE STATUS -->
+
+<td>
+
+
+{% if record.status == "present" %}
+
+
+<span class="success">
+
+<i class="fa-solid fa-circle-check"></i>
+
+Present
+
+</span>
+
+
+{% else %}
+
+
+<span class="pending">
+
+<i class="fa-solid fa-circle-xmark"></i>
+
+Absent
+
+</span>
+
+
+{% endif %}
+
+
+</td>
+
+
+<!-- MARKED TIME -->
+
+<td>
+
+
+{% if record.marked_at %}
+
+{{ record.marked_at }}
+
+{% else %}
+
+—
+
+{% endif %}
+
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+{% else %}
+
+
+<!-- ==========================================
+                EMPTY STATE
+========================================== -->
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-clipboard-question fa-4x"></i>
+
+
+<h2>
+
+No Attendance Records
+
+</h2>
+
+
+<p>
+
+Attendance has not been marked for this event yet.
+
+</p>
+
+
+<a
+href="{{ url_for('admin.mark_attendance', event_id=event.id) }}"
+class="btn btn-primary">
+
+<i class="fa-solid fa-clipboard-check"></i>
+
+Mark Attendance
+
+</a>
+
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<!-- ==========================================
+            REPORT INFORMATION
+========================================== -->
+
+<div class="content">
+
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Report Information
+
+</h2>
+
+
+<ul
+style="
+padding-left:20px;
+line-height:2;
+">
+
+
+<li>
+
+👥 Total Marked shows the number of saved attendance records.
+
+</li>
+
+
+<li>
+
+✅ Present shows students who attended the event.
+
+</li>
+
+
+<li>
+
+❌ Absent shows students who were marked absent.
+
+</li>
+
+
+<li>
+
+📊 Attendance Rate is calculated automatically.
+
+</li>
+
+
+<li>
+
+🔍 Search by student name, register number, department or year.
+
+</li>
+
+
+<li>
+
+🎯 Use the status filter to show only Present or Absent students.
+
+</li>
+
+
+<li>
+
+📥 Export Excel downloads the complete attendance report.
+
+</li>
+
+
+<li>
+
+✏️ Use Update Attendance if any attendance record needs correction.
+
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+
+<p>
+
+Event Attendance Report
+
+</p>
+
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+
+</footer>
+
+
+</div>
+
+
+<!-- ==========================================
+        SEARCH + FILTER JAVASCRIPT
+========================================== -->
+
+<script>
+
+
+const reportSearch =
+document.getElementById(
+    "reportSearch"
+);
+
+
+const statusFilter =
+document.getElementById(
+    "statusFilter"
+);
+
+
+const reportRows =
+document.querySelectorAll(
+    ".report-row"
+);
+
+
+/* ==========================================
+            FILTER FUNCTION
+========================================== */
+
+function filterReport() {
+
+
+    const searchValue =
+    reportSearch
+        ? reportSearch.value
+            .toLowerCase()
+            .trim()
+        : "";
+
+
+    const statusValue =
+    statusFilter
+        ? statusFilter.value
+            .toLowerCase()
+            .trim()
+        : "";
+
+
+    reportRows.forEach(
+        function(row) {
+
+
+            const rowText =
+            row.innerText
+                .toLowerCase();
+
+
+            const rowStatus =
+            (
+                row.dataset.status || ""
+            ).toLowerCase();
+
+
+            const matchesSearch =
+            rowText.includes(
+                searchValue
+            );
+
+
+            const matchesStatus =
+            statusValue === "" ||
+            rowStatus === statusValue;
+
+
+            if (
+                matchesSearch &&
+                matchesStatus
+            ) {
+
+                row.style.display = "";
+
+            }
+
+            else {
+
+                row.style.display =
+                "none";
+
+            }
+
+
+        }
+    );
+
+
+}
+
+
+/* ==========================================
+            SEARCH EVENT
+========================================== */
+
+if (reportSearch) {
+
+
+    reportSearch.addEventListener(
+
+        "input",
+
+        filterReport
+
+    );
+
+
+}
+
+
+/* ==========================================
+            STATUS FILTER
+========================================== */
+
+if (statusFilter) {
+
+
+    statusFilter.addEventListener(
+
+        "change",
+
+        filterReport
+
+    );
+
+
+}
+
+
+/* ==========================================
+            ROW ANIMATION
+========================================== */
+
+reportRows.forEach(
+
+    function(row, index) {
+
+
+        row.style.opacity =
+        "0";
+
+
+        row.style.transform =
+        "translateY(15px)";
+
+
+        setTimeout(
+
+            function() {
+
+
+                row.style.transition =
+                "opacity 0.4s ease, transform 0.4s ease";
+
+
+                row.style.opacity =
+                "1";
+
+
+                row.style.transform =
+                "translateY(0)";
+
+
+            },
+
+            index * 50
+
+        );
+
+
+    }
+
+);
+
+
+/* ==========================================
+        AUTO-HIDE FLASH MESSAGES
+========================================== */
+
+const alerts =
+document.querySelectorAll(
+    ".alert"
+);
+
+
+alerts.forEach(
+
+    function(alert) {
+
+
+        setTimeout(
+
+            function() {
+
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+
+                    function() {
+
+                        alert.remove();
+
+                    },
+
+                    500
+
+                );
+
+
+            },
+
+            3000
+
+        );
+
+
+    }
+
+);
+
+
+</script>
+
+<script>
+
+function printAttendanceReport() {
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+
+</html>

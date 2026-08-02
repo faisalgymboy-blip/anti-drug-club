@@ -8,24 +8,50 @@
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
+<meta name="description"
+content="Add New Anti Drug Club Event">
+
 <title>Add Event | Anti Drug Club</title>
+
+
+<!-- ==========================================
+                MAIN CSS
+========================================== -->
 
 <link rel="stylesheet"
 href="{{ url_for('static', filename='css/dashboard.css') }}">
 
+
+<!-- ==========================================
+                FONT AWESOME
+========================================== -->
+
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<link rel="icon" type="image/png"
-      href="{{ url_for('static', filename='images/logo.png') }}">
+
+<!-- ==========================================
+                    FAVICON
+========================================== -->
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
 </head>
+
 
 <body>
 
-<!-- Flash Messages -->
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
 
 {% with messages = get_flashed_messages(with_categories=true) %}
+
 {% if messages %}
+
 {% for category, message in messages %}
 
 <div class="alert {{ category }}">
@@ -37,25 +63,53 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </div>
 
 {% endfor %}
+
 {% endif %}
+
 {% endwith %}
 
-<!-- Sidebar -->
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
 
 <div class="sidebar">
 
-  <div class="logo">
 
-    <img src="{{ url_for('static', filename='images/logo.png') }}"
-         alt="Anti Drug Club Logo"
-         class="club-logo">
+<!-- ==========================================
+                    LOGO
+========================================== -->
 
-    <h2>ADC Admin</h2>
-  </div>
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+alt="Anti Drug Club Logo"
+class="club-logo">
+
+<h2>
+
+ADC ADMIN
+
+</h2>
+
+<p>
+
+Administration Panel
+
+</p>
 
 </div>
 
+
+<!-- ==========================================
+                SIDEBAR MENU
+========================================== -->
+
 <ul>
+
+
+<!-- DASHBOARD -->
 
 <li>
 
@@ -69,6 +123,9 @@ Dashboard
 
 </li>
 
+
+<!-- MEMBERS -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_members') }}">
@@ -80,6 +137,24 @@ Members
 </a>
 
 </li>
+
+
+<!-- ANALYTICS -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<!-- EVENTS -->
 
 <li class="active">
 
@@ -93,6 +168,24 @@ Events
 
 </li>
 
+
+<!-- ATTENDANCE -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<!-- GALLERY -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_gallery') }}">
@@ -104,6 +197,9 @@ Gallery
 </a>
 
 </li>
+
+
+<!-- ANNOUNCEMENTS -->
 
 <li>
 
@@ -117,6 +213,9 @@ Announcements
 
 </li>
 
+
+<!-- LOGOUT -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_logout') }}">
@@ -129,13 +228,22 @@ Logout
 
 </li>
 
+
 </ul>
 
 </div>
 
-<!-- Main -->
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
 
 <div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
 
 <div class="topbar">
 
@@ -155,20 +263,72 @@ Create a new Anti Drug Club awareness event.
 
 </div>
 
+
 <div class="user">
 
 <i class="fa-solid fa-user-shield fa-2x"></i>
 
+<div>
+
+<strong>
+
+{{ admin }}
+
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
+
 </div>
 
 </div>
+
+</div>
+
+
+<!-- ==========================================
+            EVENT FORM START
+========================================== -->
+
+<!-- ==========================================
+                EVENT FORM
+========================================== -->
 
 <div class="content">
 
-<form method="POST"
-enctype="multipart/form-data">
+<h2>
 
-<label>
+<i class="fa-solid fa-calendar-plus"></i>
+
+Event Information
+
+</h2>
+
+<p>
+
+Enter the details below to create a new Anti Drug Club event.
+
+</p>
+
+<br>
+
+
+<form
+method="POST"
+enctype="multipart/form-data"
+id="eventForm">
+
+
+<!-- ==========================================
+                EVENT TITLE
+========================================== -->
+
+<label for="title">
 
 <i class="fa-solid fa-heading"></i>
 
@@ -178,27 +338,39 @@ Event Title
 
 <input
 type="text"
+id="title"
 name="title"
 placeholder="Enter event title"
 required>
 
-<label>
+
+<!-- ==========================================
+                DESCRIPTION
+========================================== -->
+
+<label for="description">
 
 <i class="fa-solid fa-align-left"></i>
 
-Description
+Event Description
 
 </label>
 
 <textarea
+id="description"
 name="description"
 rows="5"
 placeholder="Enter event description"
 required></textarea>
 
-<label>
 
-<i class="fa-solid fa-calendar"></i>
+<!-- ==========================================
+                EVENT DATE
+========================================== -->
+
+<label for="event_date">
+
+<i class="fa-solid fa-calendar-days"></i>
 
 Event Date
 
@@ -206,24 +378,36 @@ Event Date
 
 <input
 type="date"
+id="event_date"
 name="event_date"
 required>
 
-<label>
+
+<!-- ==========================================
+                LOCATION
+========================================== -->
+
+<label for="location">
 
 <i class="fa-solid fa-location-dot"></i>
 
-Location
+Event Location
 
 </label>
 
 <input
 type="text"
+id="location"
 name="location"
-placeholder="Enter event location"
+placeholder="Example: Seminar Hall"
 required>
 
-<label>
+
+<!-- ==========================================
+                EVENT IMAGE
+========================================== -->
+
+<label for="image">
 
 <i class="fa-solid fa-image"></i>
 
@@ -233,12 +417,75 @@ Event Image
 
 <input
 type="file"
+id="image"
 name="image"
 accept="image/*">
 
+
+<p style="
+margin-top:8px;
+font-size:13px;
+opacity:0.75;
+">
+
+<i class="fa-solid fa-circle-info"></i>
+
+Upload an event poster or related image. This field is optional.
+
+</p>
+
+
+<!-- ==========================================
+                IMAGE PREVIEW
+========================================== -->
+
+<div
+id="imagePreviewContainer"
+style="
+display:none;
+margin-top:20px;
+">
+
+<h3>
+
+<i class="fa-solid fa-eye"></i>
+
+Image Preview
+
+</h3>
+
+<br>
+
+<img
+id="imagePreview"
+src=""
+alt="Event Image Preview"
+style="
+max-width:350px;
+width:100%;
+max-height:250px;
+object-fit:cover;
+border-radius:12px;
+">
+
+</div>
+
+
+<!-- ==========================================
+                FORM BUTTONS
+========================================== -->
+
 <br><br>
 
-<button type="submit">
+
+<div class="button-group">
+
+
+<!-- ADD EVENT -->
+
+<button
+type="submit"
+class="btn btn-success">
 
 <i class="fa-solid fa-plus"></i>
 
@@ -246,31 +493,268 @@ Add Event
 
 </button>
 
-<a href="{{ url_for('admin.admin_events') }}"
-class="btn"
-style="margin-left:15px;">
+
+<!-- BACK -->
+
+<a
+href="{{ url_for('admin.admin_events') }}"
+class="btn btn-primary">
 
 <i class="fa-solid fa-arrow-left"></i>
 
-Back
+Back to Events
 
 </a>
+
+
+</div>
+
 
 </form>
 
 </div>
 
-<footer>
+
+<!-- ==========================================
+            EVENT CREATION INFORMATION
+========================================== -->
+
+<div class="content">
+
+<h2>
+
+<i class="fa-solid fa-circle-info"></i>
+
+Event Creation Guide
+
+</h2>
+
+
+<ul style="
+padding-left:20px;
+line-height:2;
+">
+
+<li>
+
+📝 Enter a clear event title.
+
+</li>
+
+<li>
+
+📄 Provide a short description of the awareness program.
+
+</li>
+
+<li>
+
+📅 Select the correct event date.
+
+</li>
+
+<li>
+
+📍 Enter the venue or event location.
+
+</li>
+
+<li>
+
+🖼️ You can upload an event poster or photograph.
+
+</li>
+
+<li>
+
+📋 After creating the event, you can use it in the Attendance Management system.
+
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+            IMAGE PREVIEW SCRIPT
+========================================== -->
+
+<script>
+
+const imageInput =
+document.getElementById("image");
+
+const imagePreview =
+document.getElementById("imagePreview");
+
+const imagePreviewContainer =
+document.getElementById(
+    "imagePreviewContainer"
+);
+
+
+if (imageInput) {
+
+    imageInput.addEventListener(
+        "change",
+        function() {
+
+            const file =
+            this.files[0];
+
+
+            if (file) {
+
+                const reader =
+                new FileReader();
+
+
+                reader.onload =
+                function(event) {
+
+                    imagePreview.src =
+                    event.target.result;
+
+                    imagePreviewContainer.style.display =
+                    "block";
+
+                };
+
+
+                reader.readAsDataURL(
+                    file
+                );
+
+            }
+
+            else {
+
+                imagePreview.src = "";
+
+                imagePreviewContainer.style.display =
+                "none";
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+
+<!-- ==========================================
+                PART 3 START
+========================================== -->
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
 
 <p>
 
-© 2026 Anti Drug Club Management System
+Event Management Panel
 
 </p>
 
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
 </footer>
 
+
+<!-- ==========================================
+            END MAIN CONTENT
+========================================== -->
+
 </div>
+
+
+<!-- ==========================================
+        FLASH MESSAGE AUTO-HIDE
+========================================== -->
+
+<script>
+
+const alerts =
+document.querySelectorAll(".alert");
+
+
+alerts.forEach(function(alert) {
+
+    setTimeout(function() {
+
+        alert.style.transition =
+        "opacity 0.5s ease";
+
+        alert.style.opacity =
+        "0";
+
+
+        setTimeout(function() {
+
+            alert.remove();
+
+        }, 500);
+
+    }, 3000);
+
+});
+
+</script>
+
+
+<!-- ==========================================
+        PREVENT DOUBLE FORM SUBMISSION
+========================================== -->
+
+<script>
+
+const eventForm =
+document.getElementById("eventForm");
+
+
+if (eventForm) {
+
+    eventForm.addEventListener(
+        "submit",
+        function() {
+
+            const submitButton =
+            eventForm.querySelector(
+                'button[type="submit"]'
+            );
+
+
+            if (submitButton) {
+
+                submitButton.disabled =
+                true;
+
+                submitButton.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Adding Event...';
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
 
 </body>
 
