@@ -1,46 +1,69 @@
 /* =====================================================
    ANTI DRUG CLUB MANAGEMENT SYSTEM
    LOGIN.CSS
-   PART 1
-   RESET • VARIABLES • BODY • CONTAINER
-   LOGIN BOX
+
+   RESPONSIVE VERSION
+   MOBILE • TABLET • DESKTOP
 ===================================================== */
+
 
 /* =========================================
    GOOGLE FONT
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url(
+'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap'
+);
+
 
 /* =========================================
    RESET
 ========================================= */
 
 *{
+
     margin:0;
+
     padding:0;
+
     box-sizing:border-box;
+
     font-family:'Poppins',sans-serif;
+
 }
 
+
 html{
+
     scroll-behavior:smooth;
+
+    width:100%;
+
+    min-height:100%;
+
 }
+
 
 :root{
 
     --primary:#0A2647;
+
     --primary-light:#154c87;
 
     --secondary:#2ECC71;
+
     --secondary-dark:#27ae60;
 
     --white:#ffffff;
+
     --light:#f4f7fb;
+
     --gray:#666666;
 
     --danger:#dc3545;
+
     --warning:#ffc107;
+
     --success:#198754;
 
     --radius:20px;
@@ -48,9 +71,11 @@ html{
     --transition:.35s ease;
 
     --shadow:
-        0 15px 40px rgba(0,0,0,.18);
+        0 15px 40px
+        rgba(0,0,0,.18);
 
 }
+
 
 /* =========================================
    BODY
@@ -58,15 +83,21 @@ html{
 
 body{
 
+    width:100%;
+
     min-height:100vh;
+
+    margin:0;
+
+    padding:30px;
 
     display:flex;
 
-    justify-content:center;
+    flex-direction:column;
 
     align-items:center;
 
-    padding:30px;
+    justify-content:center;
 
     background:
 
@@ -82,11 +113,33 @@ body{
 
     background-position:center;
 
+    background-repeat:no-repeat;
+
     background-attachment:fixed;
 
     overflow-x:hidden;
 
 }
+
+
+/* =========================================
+   LOGIN SECTION
+========================================= */
+
+.login-section{
+
+    width:100%;
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
 
 /* =========================================
    CONTAINER
@@ -96,15 +149,20 @@ body{
 
     width:100%;
 
+    max-width:1200px;
+
+    margin:0 auto;
+
+    padding:20px;
+
     display:flex;
 
     justify-content:center;
 
     align-items:center;
 
-    padding:20px;
-
 }
+
 
 /* =========================================
    LOGIN BOX
@@ -116,27 +174,39 @@ body{
 
     max-width:470px;
 
-    background:rgba(255,255,255,.98);
-
-    backdrop-filter:blur(15px);
-
-    border-radius:var(--radius);
-
     padding:40px;
 
-    box-shadow:var(--shadow);
+    background:
+        rgba(255,255,255,.98);
 
-    animation:fadeUp .8s ease;
+    backdrop-filter:
+        blur(15px);
 
-    transition:var(--transition);
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow);
+
+    animation:
+        fadeUp .8s ease;
+
+    transition:
+        var(--transition);
 
 }
+
 
 .login-box:hover{
 
-    transform:translateY(-4px);
+    transform:
+        translateY(-4px);
 
 }
+
 
 /* =========================================
    LOGO SECTION
@@ -144,11 +214,14 @@ body{
 
 .logo-section{
 
+    width:100%;
+
     text-align:center;
 
     margin-bottom:30px;
 
 }
+
 
 .club-logo{
 
@@ -156,49 +229,67 @@ body{
 
     height:120px;
 
+    max-width:100%;
+
     border-radius:50%;
 
     object-fit:cover;
 
-    background:#fff;
+    background:#ffffff;
 
-    border:5px solid var(--white);
+    border:
+        5px solid
+        var(--white);
 
-    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,.15);
 
     margin-bottom:18px;
 
-    transition:var(--transition);
+    transition:
+        var(--transition);
 
 }
+
 
 .club-logo:hover{
 
-    transform:scale(1.05);
+    transform:
+        scale(1.05);
 
 }
 
+
 .logo-section h2{
 
-    color:var(--primary);
+    color:
+        var(--primary);
 
     font-size:28px;
 
     font-weight:700;
 
+    line-height:1.3;
+
     margin-bottom:8px;
+
+    word-wrap:break-word;
 
 }
 
+
 .logo-section p{
 
-    color:var(--gray);
+    color:
+        var(--gray);
 
     font-size:15px;
 
     line-height:1.6;
 
 }
+
 
 /* =========================================
    PAGE TITLE
@@ -208,33 +299,41 @@ body{
 
     text-align:center;
 
-    color:var(--primary);
+    color:
+        var(--primary);
 
     font-size:30px;
 
     font-weight:700;
 
+    line-height:1.3;
+
     margin-bottom:10px;
 
 }
 
-.login-box>p{
+
+.login-box > p{
 
     text-align:center;
 
-    color:var(--gray);
+    color:
+        var(--gray);
 
     margin-bottom:30px;
 
     font-size:15px;
+
+    line-height:1.6;
 
 }
 
 /* =====================================================
    LOGIN.CSS
    PART 2
-   FORM • INPUTS • SELECT • PASSWORD
+   FORM • INPUTS • PASSWORD • OPTIONS
 ===================================================== */
+
 
 /* =========================================
    FORM
@@ -246,15 +345,19 @@ form{
 
 }
 
+
 /* =========================================
    FORM GROUP
 ========================================= */
 
 .form-group{
 
+    width:100%;
+
     margin-bottom:20px;
 
 }
+
 
 .form-group label{
 
@@ -270,6 +373,7 @@ form{
 
 }
 
+
 /* =========================================
    INPUT CONTAINER
 ========================================= */
@@ -278,9 +382,15 @@ form{
 
     position:relative;
 
+    width:100%;
+
     display:flex;
 
     align-items:center;
+
+    margin-bottom:18px;
+
+    padding:15px;
 
     background:#f7f9fc;
 
@@ -288,11 +398,10 @@ form{
 
     border-radius:12px;
 
-    padding:15px;
-
     transition:var(--transition);
 
 }
+
 
 .input-box:hover{
 
@@ -300,31 +409,38 @@ form{
 
 }
 
+
 .input-box:focus-within{
-
-    border-color:var(--secondary);
-
-    box-shadow:0 0 12px rgba(46,204,113,.25);
 
     background:#ffffff;
 
+    border-color:var(--secondary);
+
+    box-shadow:
+        0 0 12px
+        rgba(46,204,113,.25);
+
 }
 
+
 /* =========================================
-   LEFT ICON
+   LEFT INPUT ICON
 ========================================= */
 
-.input-box i:first-child{
+.input-box > i:first-child{
+
+    flex-shrink:0;
+
+    width:22px;
 
     color:var(--primary);
 
     font-size:18px;
 
-    width:22px;
-
     text-align:center;
 
 }
+
 
 /* =========================================
    INPUT FIELD
@@ -334,61 +450,116 @@ form{
 
     flex:1;
 
+    width:100%;
+
+    min-width:0;
+
+    padding:0 0 0 12px;
+
     border:none;
 
     outline:none;
 
     background:transparent;
 
-    padding-left:12px;
+    color:#333333;
 
     font-size:15px;
 
-    color:#333;
-
 }
+
 
 .input-box input::placeholder{
 
-    color:#999;
+    color:#999999;
+
+    opacity:1;
 
 }
+
 
 /* =========================================
-   SELECT
+   PASSWORD BOX
 ========================================= */
 
-.input-box select{
+.password-box{
 
-    flex:1;
-
-    border:none;
-
-    outline:none;
-
-    background:transparent;
-
-    padding-left:12px;
-
-    font-size:15px;
-
-    color:#333;
-
-    cursor:pointer;
+    position:relative;
 
 }
+
+
+/* Leave room for eye icon */
+
+.password-box input{
+
+    padding-right:42px;
+
+}
+
 
 /* =========================================
    PASSWORD TOGGLE
 ========================================= */
 
+#togglePassword{
+
+    position:absolute;
+
+    top:50%;
+
+    right:15px;
+
+    transform:translateY(-50%);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:30px;
+
+    height:30px;
+
+    color:#888888;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+    user-select:none;
+
+}
+
+
+#togglePassword:hover{
+
+    color:var(--secondary);
+
+}
+
+
+#togglePassword i{
+
+    font-size:17px;
+
+}
+
+
+/* Support other pages using this class */
+
 .toggle-password{
 
     position:absolute;
 
+    top:50%;
+
     right:15px;
 
-    color:#888;
+    transform:translateY(-50%);
+
+    color:#888888;
 
     cursor:pointer;
 
@@ -396,11 +567,42 @@ form{
 
 }
 
+
 .toggle-password:hover{
 
     color:var(--secondary);
 
 }
+
+
+/* =========================================
+   SELECT FIELD
+========================================= */
+
+.input-box select{
+
+    flex:1;
+
+    width:100%;
+
+    min-width:0;
+
+    padding-left:12px;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:#333333;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+}
+
 
 /* =========================================
    INPUT VALIDATION
@@ -412,25 +614,30 @@ form{
 
 }
 
+
 .input-box.error{
 
     border-color:var(--danger);
 
 }
 
+
 /* =========================================
-   SMALL TEXT
+   SMALL FORM TEXT
 ========================================= */
 
 .form-text{
 
     margin-top:6px;
 
-    font-size:13px;
-
     color:var(--gray);
 
+    font-size:13px;
+
+    line-height:1.5;
+
 }
+
 
 /* =========================================
    FILE INPUT
@@ -438,89 +645,123 @@ form{
 
 .input-box input[type="file"]{
 
-    padding:0;
+    padding:0 0 0 12px;
 
     cursor:pointer;
 
 }
 
+
 /* =========================================
-   READ ONLY
+   READ ONLY INPUT
 ========================================= */
 
 .input-box input[readonly]{
 
-    background:#f3f3f3;
+    color:#777777;
 
     cursor:not-allowed;
 
 }
 
-/* =====================================================
-   LOGIN.CSS
-   PART 3
-   BUTTON • FORGOT PASSWORD • DIVIDER
-   REGISTER LINK • ALERTS
-===================================================== */
 
 /* =========================================
-   LOGIN BUTTON
+   REMEMBER + FORGOT PASSWORD
 ========================================= */
 
-button{
+.options{
 
     width:100%;
 
-    padding:15px;
+    display:flex;
 
-    border:none;
+    align-items:center;
 
-    outline:none;
+    justify-content:space-between;
 
-    border-radius:12px;
+    gap:15px;
 
-    background:var(--secondary);
+    margin:4px 0 22px;
 
-    color:#fff;
+}
 
-    font-size:17px;
 
-    font-weight:600;
+/* =========================================
+   REMEMBER ME
+========================================= */
+
+.options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    flex-shrink:0;
+
+    color:var(--gray);
+
+    font-size:14px;
+
+    font-weight:400;
 
     cursor:pointer;
 
-    transition:var(--transition);
+}
 
-    box-shadow:0 10px 20px rgba(46,204,113,.25);
+
+.options input[type="checkbox"]{
+
+    width:16px;
+
+    height:16px;
+
+    margin:0;
+
+    padding:0;
+
+    accent-color:var(--secondary);
+
+    cursor:pointer;
 
 }
 
-button:hover{
-
-    background:var(--secondary-dark);
-
-    transform:translateY(-3px);
-
-    box-shadow:0 15px 28px rgba(46,204,113,.35);
-
-}
-
-button:active{
-
-    transform:scale(.98);
-
-}
-
-button:disabled{
-
-    opacity:.7;
-
-    cursor:not-allowed;
-
-}
 
 /* =========================================
-   FORGOT PASSWORD
+   FORGOT PASSWORD LINK
+========================================= */
+
+.options a{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:500;
+
+    text-decoration:none;
+
+    transition:var(--transition);
+
+}
+
+
+.options a:hover{
+
+    color:var(--secondary);
+
+}
+
+
+/* =========================================
+   OLD FORGOT CLASS SUPPORT
 ========================================= */
 
 .forgot{
@@ -532,6 +773,7 @@ button:disabled{
     margin:18px 0 22px;
 
 }
+
 
 .forgot a{
 
@@ -547,150 +789,93 @@ button:disabled{
 
 }
 
+
 .forgot a:hover{
 
     color:var(--secondary);
 
 }
 
+/* =====================================================
+   LOGIN.CSS
+   PART 3
+   BUTTON • REGISTER • HOME • ALERTS • FOOTER
+===================================================== */
+
+
 /* =========================================
-   DIVIDER
+   LOGIN BUTTON
 ========================================= */
 
-.divider{
+button{
+
+    width:100%;
 
     display:flex;
 
     align-items:center;
 
-    margin:28px 0;
+    justify-content:center;
 
-}
+    gap:8px;
 
-.divider::before,
-.divider::after{
+    padding:15px;
 
-    content:"";
+    border:none;
 
-    flex:1;
-
-    height:1px;
-
-    background:#dddddd;
-
-}
-
-.divider span{
-
-    padding:0 15px;
-
-    color:#888;
-
-    font-size:14px;
-
-    font-weight:500;
-
-}
-
-/* =========================================
-   REGISTER / LOGIN LINK
-========================================= */
-
-.register{
-
-    text-align:center;
-
-    margin-top:20px;
-
-    font-size:15px;
-
-    color:var(--gray);
-
-}
-
-.register a{
-
-    color:var(--primary);
-
-    font-weight:600;
-
-    text-decoration:none;
-
-    transition:var(--transition);
-
-}
-
-.register a:hover{
-
-    color:var(--secondary);
-
-}
-
-/* =========================================
-   FLASH ALERTS
-========================================= */
-
-.alert{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:10px;
-
-    padding:15px 18px;
-
-    margin-bottom:20px;
+    outline:none;
 
     border-radius:12px;
 
-    font-size:15px;
+    background:var(--secondary);
 
-    font-weight:500;
+    color:#ffffff;
 
-    animation:fadeDown .5s ease;
+    font-size:17px;
 
-}
+    font-weight:600;
 
-.alert-success{
+    cursor:pointer;
 
-    background:#d4edda;
+    transition:var(--transition);
 
-    color:#155724;
-
-    border-left:5px solid #198754;
-
-}
-
-.alert-danger{
-
-    background:#f8d7da;
-
-    color:#721c24;
-
-    border-left:5px solid #dc3545;
+    box-shadow:
+        0 10px 20px
+        rgba(46,204,113,.25);
 
 }
 
-.alert-warning{
 
-    background:#fff3cd;
+button:hover{
 
-    color:#856404;
+    background:var(--secondary-dark);
 
-    border-left:5px solid #ffc107;
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 28px
+        rgba(46,204,113,.35);
+
+}
+
+
+button:active{
+
+    transform:scale(.98);
 
 }
 
-.alert-info{
 
-    background:#d1ecf1;
+button:disabled{
 
-    color:#0c5460;
+    opacity:.7;
 
-    border-left:5px solid #17a2b8;
+    cursor:not-allowed;
+
+    transform:none;
 
 }
+
 
 /* =========================================
    LOADING BUTTON
@@ -705,6 +890,7 @@ button.loading{
     pointer-events:none;
 
 }
+
 
 button.loading::after{
 
@@ -724,21 +910,312 @@ button.loading::after{
 
     margin-left:-9px;
 
-    border:2px solid rgba(255,255,255,.4);
+    border:
+        2px solid
+        rgba(255,255,255,.4);
 
-    border-top:2px solid #ffffff;
+    border-top:
+        2px solid #ffffff;
 
     border-radius:50%;
 
-    animation:spin .8s linear infinite;
+    animation:
+        spin .8s linear infinite;
+
+}
+
+
+/* =========================================
+   REGISTER LINK
+========================================= */
+
+.register{
+
+    width:100%;
+
+    margin-top:22px;
+
+    text-align:center;
+
+    color:var(--gray);
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+
+.register a{
+
+    display:inline-block;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:var(--transition);
+
+}
+
+
+.register a:hover{
+
+    color:var(--secondary);
+
+}
+
+
+/* =========================================
+   HOME LINK
+========================================= */
+
+.home-link{
+
+    width:100%;
+
+    margin-top:16px;
+
+    text-align:center;
+
+}
+
+
+.home-link a{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:7px;
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:500;
+
+    text-decoration:none;
+
+    transition:var(--transition);
+
+}
+
+
+.home-link a:hover{
+
+    color:var(--secondary);
+
+    transform:translateY(-1px);
+
+}
+
+
+/* =========================================
+   FLASH ALERTS
+========================================= */
+
+.alert{
+
+    width:100%;
+
+    max-width:470px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:15px 18px;
+
+    margin:0 auto 20px auto;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    font-weight:500;
+
+    line-height:1.5;
+
+    animation:
+        fadeDown .5s ease;
+
+    overflow-wrap:anywhere;
+
+}
+
+
+.alert i{
+
+    flex-shrink:0;
+
+    font-size:18px;
+
+}
+
+
+.alert span{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+/* =========================================
+   FLASH SUCCESS
+========================================= */
+
+.alert.success,
+.alert-success{
+
+    background:#d4edda;
+
+    color:#155724;
+
+    border-left:
+        5px solid
+        #198754;
+
+}
+
+
+/* =========================================
+   FLASH DANGER
+========================================= */
+
+.alert.danger,
+.alert-danger{
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+    border-left:
+        5px solid
+        #dc3545;
+
+}
+
+
+/* =========================================
+   FLASH WARNING
+========================================= */
+
+.alert.warning,
+.alert-warning{
+
+    background:#fff3cd;
+
+    color:#856404;
+
+    border-left:
+        5px solid
+        #ffc107;
+
+}
+
+
+/* =========================================
+   FLASH INFO
+========================================= */
+
+.alert.info,
+.alert-info{
+
+    background:#d1ecf1;
+
+    color:#0c5460;
+
+    border-left:
+        5px solid
+        #17a2b8;
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:12px 10px;
+
+    text-align:center;
+
+    color:rgba(255,255,255,.95);
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    text-shadow:
+        0 1px 3px
+        rgba(0,0,0,.25);
+
+}
+
+
+/* =========================================
+   DIVIDER
+   SUPPORT FOR OTHER AUTH PAGES
+========================================= */
+
+.divider{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    margin:28px 0;
+
+}
+
+
+.divider::before,
+.divider::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:#dddddd;
+
+}
+
+
+.divider span{
+
+    padding:0 15px;
+
+    color:#888888;
+
+    font-size:14px;
+
+    font-weight:500;
 
 }
 
 /* =====================================================
    LOGIN.CSS
    PART 4
-   ANIMATIONS • SCROLLBAR • UTILITIES
-   RESPONSIVE DESIGN
+   ANIMATIONS • ACCESSIBILITY • RESPONSIVE DESIGN
 ===================================================== */
 
 
@@ -747,20 +1224,29 @@ button.loading::after{
 ========================================= */
 
 ::-webkit-scrollbar{
+
     width:8px;
+
 }
 
 ::-webkit-scrollbar-track{
+
     background:#edf2f7;
+
 }
 
 ::-webkit-scrollbar-thumb{
+
     background:var(--secondary);
+
     border-radius:20px;
+
 }
 
 ::-webkit-scrollbar-thumb:hover{
+
     background:var(--secondary-dark);
+
 }
 
 
@@ -771,67 +1257,106 @@ button.loading::after{
 @keyframes fadeUp{
 
     from{
+
         opacity:0;
-        transform:translateY(40px);
+
+        transform:
+            translateY(40px);
+
     }
 
     to{
+
         opacity:1;
-        transform:translateY(0);
+
+        transform:
+            translateY(0);
+
     }
 
 }
+
 
 @keyframes fadeDown{
 
     from{
+
         opacity:0;
-        transform:translateY(-25px);
+
+        transform:
+            translateY(-25px);
+
     }
 
     to{
+
         opacity:1;
-        transform:translateY(0);
+
+        transform:
+            translateY(0);
+
     }
 
 }
+
 
 @keyframes fadeIn{
 
     from{
+
         opacity:0;
+
     }
 
     to{
+
         opacity:1;
+
     }
 
 }
+
 
 @keyframes spin{
 
     0%{
-        transform:rotate(0deg);
+
+        transform:
+            rotate(0deg);
+
     }
 
     100%{
-        transform:rotate(360deg);
+
+        transform:
+            rotate(360deg);
+
     }
 
 }
 
+
 @keyframes pulse{
 
     0%{
-        transform:scale(1);
+
+        transform:
+            scale(1);
+
     }
 
     50%{
-        transform:scale(1.04);
+
+        transform:
+            scale(1.04);
+
     }
 
     100%{
-        transform:scale(1);
+
+        transform:
+            scale(1);
+
     }
 
 }
@@ -842,287 +1367,898 @@ button.loading::after{
 ========================================= */
 
 .text-center{
+
     text-align:center;
+
 }
 
 .mt-1{
+
     margin-top:10px;
+
 }
 
 .mt-2{
+
     margin-top:20px;
+
 }
 
 .mt-3{
+
     margin-top:30px;
+
 }
 
 .mb-1{
+
     margin-bottom:10px;
+
 }
 
 .mb-2{
+
     margin-bottom:20px;
+
 }
 
 .mb-3{
+
     margin-bottom:30px;
+
 }
 
 .w-100{
+
     width:100%;
+
 }
 
 .d-none{
+
     display:none;
+
 }
 
 
 /* =========================================
-   FOCUS ACCESSIBILITY
+   ACCESSIBILITY
 ========================================= */
 
-button:focus,
-input:focus,
-select:focus,
-a:focus{
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+#togglePassword:focus-visible{
 
-    outline:none;
+    outline:
+        3px solid
+        rgba(46,204,113,.4);
+
+    outline-offset:3px;
 
 }
 
 
 /* =========================================
-   MOBILE (992px)
+   LARGE TABLET / SMALL LAPTOP
+   992px
 ========================================= */
 
 @media(max-width:992px){
 
-.login-box{
+    body{
 
-max-width:500px;
+        padding:25px;
 
-padding:35px;
+    }
 
-}
 
-.club-logo{
+    .container{
 
-width:110px;
-height:110px;
+        padding:15px;
 
-}
+    }
 
-.login-box h1{
 
-font-size:28px;
+    .login-box{
 
-}
+        max-width:500px;
+
+        padding:35px;
+
+    }
+
+
+    .club-logo{
+
+        width:110px;
+
+        height:110px;
+
+    }
+
+
+    .logo-section h2{
+
+        font-size:26px;
+
+    }
+
+
+    .login-box h1{
+
+        font-size:28px;
+
+    }
 
 }
 
 
 /* =========================================
-   TABLET (768px)
+   TABLET
+   768px
 ========================================= */
 
 @media(max-width:768px){
 
-body{
+    body{
 
-padding:20px;
+        padding:20px;
 
-background-attachment:scroll;
+        background-attachment:scroll;
 
-}
+    }
 
-.container{
 
-padding:10px;
+    .container{
 
-}
+        padding:10px;
 
-.login-box{
+    }
 
-padding:30px;
 
-border-radius:18px;
+    .login-box{
 
-}
+        width:100%;
 
-.club-logo{
+        max-width:470px;
 
-width:100px;
-height:100px;
+        padding:30px;
 
-}
+        border-radius:18px;
 
-.logo-section h2{
+    }
 
-font-size:24px;
 
-}
+    .logo-section{
 
-.login-box h1{
+        margin-bottom:25px;
 
-font-size:26px;
+    }
 
-}
 
-.input-box{
+    .club-logo{
 
-padding:14px;
+        width:100px;
 
-}
+        height:100px;
 
-button{
+    }
 
-padding:14px;
 
-font-size:16px;
+    .logo-section h2{
 
-}
+        font-size:24px;
+
+    }
+
+
+    .logo-section p{
+
+        font-size:14px;
+
+    }
+
+
+    .login-box h1{
+
+        font-size:26px;
+
+    }
+
+
+    .login-box > p{
+
+        font-size:14px;
+
+        margin-bottom:25px;
+
+    }
+
+
+    .input-box{
+
+        padding:14px;
+
+    }
+
+
+    button{
+
+        padding:14px;
+
+        font-size:16px;
+
+    }
 
 }
 
 
 /* =========================================
-   MOBILE (576px)
+   MOBILE
+   576px
 ========================================= */
 
 @media(max-width:576px){
 
-body{
+    html,
+    body{
 
-padding:15px;
+        width:100%;
 
-}
+        min-height:100%;
 
-.login-box{
+    }
 
-padding:22px;
 
-border-radius:15px;
+    body{
 
-}
+        display:flex;
 
-.club-logo{
+        flex-direction:column;
 
-width:85px;
-height:85px;
+        justify-content:flex-start;
 
-}
+        align-items:center;
 
-.logo-section h2{
+        min-height:100vh;
 
-font-size:21px;
+        padding:12px;
 
-}
+        background-attachment:scroll;
 
-.logo-section p{
+    }
 
-font-size:14px;
 
-}
+    /* =====================================
+       LOGIN SECTION
+    ===================================== */
 
-.login-box h1{
+    .login-section{
 
-font-size:22px;
+        width:100%;
 
-}
+        flex:1;
 
-.login-box>p{
+        min-height:auto;
 
-font-size:14px;
+        display:flex;
 
-}
+        align-items:center;
 
-.input-box{
+        justify-content:center;
 
-padding:13px;
+        padding:10px 0;
 
-}
+    }
 
-.input-box input,
-.input-box select{
 
-font-size:14px;
+    /* =====================================
+       CONTAINER
+    ===================================== */
 
-}
+    .container{
 
-button{
+        width:100%;
 
-font-size:15px;
+        max-width:100%;
 
-padding:13px;
+        margin:0;
 
-}
+        padding:5px;
 
-.register{
+    }
 
-font-size:14px;
 
-}
+    /* =====================================
+       LOGIN CARD
+    ===================================== */
 
-.forgot a{
+    .login-box{
 
-font-size:13px;
+        width:100%;
 
-}
+        max-width:100%;
 
-.alert{
+        margin:0 auto;
 
-font-size:14px;
+        padding:24px 18px;
 
-padding:12px;
+        border-radius:15px;
 
-}
+    }
+
+
+    /* Disable hover movement
+       on touch-size screens */
+
+    .login-box:hover{
+
+        transform:none;
+
+    }
+
+
+    /* =====================================
+       LOGO
+    ===================================== */
+
+    .logo-section{
+
+        margin-bottom:20px;
+
+    }
+
+
+    .club-logo{
+
+        width:80px;
+
+        height:80px;
+
+        border-width:3px;
+
+        margin-bottom:12px;
+
+    }
+
+
+    .club-logo:hover{
+
+        transform:none;
+
+    }
+
+
+    .logo-section h2{
+
+        font-size:20px;
+
+        line-height:1.3;
+
+        margin-bottom:5px;
+
+    }
+
+
+    .logo-section p{
+
+        font-size:12px;
+
+        line-height:1.5;
+
+    }
+
+
+    /* =====================================
+       PAGE TITLE
+    ===================================== */
+
+    .login-box h1{
+
+        font-size:22px;
+
+        line-height:1.3;
+
+        margin-bottom:8px;
+
+    }
+
+
+    .login-box > p{
+
+        margin-bottom:22px;
+
+        font-size:13px;
+
+        line-height:1.5;
+
+    }
+
+
+    /* =====================================
+       INPUTS
+    ===================================== */
+
+    .input-box{
+
+        width:100%;
+
+        margin-bottom:15px;
+
+        padding:12px;
+
+        border-radius:10px;
+
+    }
+
+
+    .input-box > i:first-child{
+
+        width:20px;
+
+        font-size:16px;
+
+    }
+
+
+    .input-box input,
+    .input-box select{
+
+        width:100%;
+
+        min-width:0;
+
+        /*
+        16px prevents automatic zoom
+        on many mobile browsers.
+        */
+
+        font-size:16px;
+
+    }
+
+
+    .password-box input{
+
+        padding-right:40px;
+
+    }
+
+
+    #togglePassword{
+
+        right:10px;
+
+        width:32px;
+
+        height:32px;
+
+    }
+
+
+    #togglePassword i{
+
+        font-size:16px;
+
+    }
+
+
+    /* =====================================
+       REMEMBER / FORGOT
+    ===================================== */
+
+    .options{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        justify-content:flex-start;
+
+        gap:10px;
+
+        margin:2px 0 20px;
+
+    }
+
+
+    .options label{
+
+        font-size:13px;
+
+    }
+
+
+    .options a{
+
+        font-size:13px;
+
+    }
+
+
+    /* =====================================
+       BUTTON
+    ===================================== */
+
+    button{
+
+        width:100%;
+
+        min-height:46px;
+
+        padding:13px;
+
+        font-size:15px;
+
+        border-radius:10px;
+
+    }
+
+
+    button:hover{
+
+        transform:none;
+
+    }
+
+
+    /* =====================================
+       REGISTER
+    ===================================== */
+
+    .register{
+
+        margin-top:18px;
+
+        font-size:13px;
+
+        line-height:1.7;
+
+    }
+
+
+    /* =====================================
+       HOME LINK
+    ===================================== */
+
+    .home-link{
+
+        margin-top:14px;
+
+    }
+
+
+    .home-link a{
+
+        font-size:13px;
+
+    }
+
+
+    /* =====================================
+       ALERT
+    ===================================== */
+
+    .alert{
+
+        width:100%;
+
+        max-width:100%;
+
+        margin:0 0 12px 0;
+
+        padding:11px 12px;
+
+        border-radius:9px;
+
+        font-size:13px;
+
+    }
+
+
+    .alert i{
+
+        font-size:16px;
+
+    }
+
+
+    /* =====================================
+       FOOTER
+    ===================================== */
+
+    footer{
+
+        width:100%;
+
+        margin-top:10px;
+
+        padding:12px 8px;
+
+        font-size:12px;
+
+        line-height:1.6;
+
+    }
 
 }
 
 
 /* =========================================
-   SMALL DEVICES (400px)
+   SMALL MOBILE
+   400px
 ========================================= */
 
 @media(max-width:400px){
 
-body{
+    body{
 
-padding:10px;
+        padding:8px;
+
+    }
+
+
+    .login-section{
+
+        padding:6px 0;
+
+    }
+
+
+    .container{
+
+        padding:0;
+
+    }
+
+
+    .login-box{
+
+        width:100%;
+
+        padding:20px 15px;
+
+        border-radius:13px;
+
+    }
+
+
+    .logo-section{
+
+        margin-bottom:17px;
+
+    }
+
+
+    .club-logo{
+
+        width:70px;
+
+        height:70px;
+
+        margin-bottom:10px;
+
+    }
+
+
+    .logo-section h2{
+
+        font-size:18px;
+
+    }
+
+
+    .logo-section p{
+
+        font-size:11px;
+
+    }
+
+
+    .login-box h1{
+
+        font-size:20px;
+
+    }
+
+
+    .login-box > p{
+
+        font-size:12px;
+
+        margin-bottom:18px;
+
+    }
+
+
+    .input-box{
+
+        padding:11px;
+
+        margin-bottom:13px;
+
+    }
+
+
+    .input-box input,
+    .input-box select{
+
+        font-size:16px;
+
+    }
+
+
+    .options{
+
+        margin-bottom:17px;
+
+    }
+
+
+    button{
+
+        min-height:44px;
+
+        padding:12px;
+
+        font-size:14px;
+
+    }
+
+
+    .register{
+
+        font-size:12px;
+
+    }
+
+
+    .home-link a{
+
+        font-size:12px;
+
+    }
+
+
+    footer{
+
+        font-size:11px;
+
+    }
 
 }
 
-.login-box{
 
-padding:18px;
+/* =========================================
+   VERY SMALL MOBILE
+   340px
+========================================= */
+
+@media(max-width:340px){
+
+    body{
+
+        padding:5px;
+
+    }
+
+
+    .login-box{
+
+        padding:18px 12px;
+
+    }
+
+
+    .club-logo{
+
+        width:65px;
+
+        height:65px;
+
+    }
+
+
+    .logo-section h2{
+
+        font-size:17px;
+
+    }
+
+
+    .login-box h1{
+
+        font-size:19px;
+
+    }
+
+
+    .input-box{
+
+        padding:10px;
+
+    }
+
+
+    .options label,
+    .options a{
+
+        font-size:12px;
+
+    }
 
 }
 
-.club-logo{
 
-width:75px;
-height:75px;
+/* =========================================
+   LANDSCAPE PHONE
+========================================= */
+
+@media(
+    max-width:900px
+)
+and
+(
+    max-height:500px
+){
+
+    body{
+
+        justify-content:flex-start;
+
+        padding:10px;
+
+    }
+
+
+    .login-section{
+
+        align-items:flex-start;
+
+    }
+
+
+    .login-box{
+
+        margin:10px auto;
+
+    }
+
+
+    .club-logo{
+
+        width:70px;
+
+        height:70px;
+
+    }
 
 }
 
-.logo-section h2{
 
-font-size:19px;
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
-}
+@media(
+    prefers-reduced-motion:reduce
+){
 
-.login-box h1{
+    *{
 
-font-size:20px;
+        animation-duration:.01ms !important;
 
-}
+        animation-iteration-count:1 !important;
 
-button{
+        transition-duration:.01ms !important;
 
-padding:12px;
+        scroll-behavior:auto !important;
 
-}
+    }
 
 }
 
@@ -1133,29 +2269,786 @@ padding:12px;
 
 @media print{
 
-body{
+    body{
 
-background:#ffffff;
+        display:block;
+
+        padding:0;
+
+        background:#ffffff;
+
+    }
+
+
+    .login-box{
+
+        max-width:100%;
+
+        box-shadow:none;
+
+        border:1px solid #cccccc;
+
+    }
+
+
+    button{
+
+        display:none;
+
+    }
+
+
+    footer{
+
+        color:#000000;
+
+        text-shadow:none;
+
+    }
 
 }
 
-.login-box{
+/* =====================================================
+   REGISTER PAGE
+   RESPONSIVE ADDITIONS
+===================================================== */
 
-box-shadow:none;
 
-border:1px solid #ccc;
+/* =========================================
+   REGISTER SECTION
+========================================= */
 
-}
+.register-section{
 
-button{
+    width:100%;
 
-display:none;
-
-}
+    padding:20px 0;
 
 }
 
 
 /* =========================================
-   END OF LOGIN.CSS
+   REGISTER BOX
+========================================= */
+
+.register-box{
+
+    max-width:520px;
+
+}
+
+
+/* =========================================
+   PASSWORD TOGGLE BUTTON
+========================================= */
+
+/*
+Important:
+login.css has a global button style.
+
+This overrides it for the small
+password eye buttons.
+*/
+
+.password-box .password-toggle{
+
+    position:absolute;
+
+    top:50%;
+
+    right:10px;
+
+    transform:translateY(-50%);
+
+    width:36px;
+
+    height:36px;
+
+    min-height:auto;
+
+    padding:0;
+
+    margin:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:transparent;
+
+    box-shadow:none;
+
+    color:#888888;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    z-index:5;
+
+    transition:var(--transition);
+
+}
+
+
+.password-box .password-toggle:hover{
+
+    background:rgba(46,204,113,.10);
+
+    color:var(--secondary);
+
+    transform:translateY(-50%);
+
+    box-shadow:none;
+
+}
+
+
+.password-box .password-toggle:active{
+
+    transform:
+        translateY(-50%)
+        scale(.95);
+
+}
+
+
+.password-box .password-toggle i{
+
+    margin:0;
+
+    padding:0;
+
+    font-size:16px;
+
+}
+
+
+/* =========================================
+   PASSWORD INPUT SPACE
+========================================= */
+
+.register-box .password-box input{
+
+    padding-right:45px;
+
+}
+
+
+/* =========================================
+   PASSWORD MATCH MESSAGE
+========================================= */
+
+.password-match-message{
+
+    width:100%;
+
+    min-height:20px;
+
+    margin-top:-7px;
+
+    margin-bottom:15px;
+
+    padding-left:3px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    line-height:1.5;
+
+}
+
+
+.password-match-message i{
+
+    margin-right:5px;
+
+}
+
+
+.password-match-message.match-success{
+
+    color:var(--success);
+
+}
+
+
+.password-match-message.match-error{
+
+    color:var(--danger);
+
+}
+
+
+/* =========================================
+   REGISTER TERMS
+========================================= */
+
+.register-options{
+
+    width:100%;
+
+    justify-content:flex-start;
+
+    margin-top:3px;
+
+    margin-bottom:20px;
+
+}
+
+
+.register-options label{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    justify-content:flex-start;
+
+    gap:9px;
+
+    line-height:1.6;
+
+}
+
+
+.register-options label span{
+
+    flex:1;
+
+    min-width:0;
+
+}
+
+
+.register-options input[type="checkbox"]{
+
+    flex-shrink:0;
+
+    margin-top:3px;
+
+}
+
+
+/* =========================================
+   REGISTER SUBMIT BUTTON
+========================================= */
+
+.register-submit{
+
+    width:100%;
+
+}
+
+
+/* =========================================
+   REGISTER SELECT
+========================================= */
+
+.register-box select{
+
+    width:100%;
+
+    min-width:0;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================================
+   REGISTER INPUTS
+========================================= */
+
+.register-box input,
+.register-box select{
+
+    max-width:100%;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width:768px){
+
+    .register-section{
+
+        padding:15px 0;
+
+    }
+
+
+    .register-box{
+
+        width:100%;
+
+        max-width:500px;
+
+        padding:30px;
+
+    }
+
+
+    .register-box .logo-section{
+
+        margin-bottom:22px;
+
+    }
+
+
+    .register-box .club-logo{
+
+        width:90px;
+
+        height:90px;
+
+    }
+
+
+    .register-box .logo-section h2{
+
+        font-size:23px;
+
+    }
+
+
+    .register-box h1{
+
+        font-size:25px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:576px){
+
+    /*
+    Register page is taller than login,
+    so allow natural vertical scrolling.
+    */
+
+    body:has(.register-section){
+
+        justify-content:flex-start;
+
+        overflow-y:auto;
+
+    }
+
+
+    .register-section{
+
+        width:100%;
+
+        min-height:auto;
+
+        padding:8px 0;
+
+        align-items:flex-start;
+
+    }
+
+
+    .register-section .container{
+
+        width:100%;
+
+        max-width:100%;
+
+        padding:4px;
+
+    }
+
+
+    .register-box{
+
+        width:100%;
+
+        max-width:100%;
+
+        padding:22px 17px;
+
+        margin:0 auto;
+
+        border-radius:15px;
+
+    }
+
+
+    /* =====================================
+       REGISTER LOGO
+    ===================================== */
+
+    .register-box .logo-section{
+
+        margin-bottom:18px;
+
+    }
+
+
+    .register-box .club-logo{
+
+        width:75px;
+
+        height:75px;
+
+        margin-bottom:10px;
+
+    }
+
+
+    .register-box .logo-section h2{
+
+        font-size:19px;
+
+    }
+
+
+    .register-box .logo-section p{
+
+        font-size:12px;
+
+    }
+
+
+    /* =====================================
+       REGISTER TITLE
+    ===================================== */
+
+    .register-box h1{
+
+        font-size:22px;
+
+        margin-bottom:6px;
+
+    }
+
+
+    .register-box > p{
+
+        margin-bottom:20px;
+
+        font-size:13px;
+
+    }
+
+
+    /* =====================================
+       REGISTER INPUT
+    ===================================== */
+
+    .register-box .input-box{
+
+        width:100%;
+
+        padding:12px;
+
+        margin-bottom:14px;
+
+    }
+
+
+    .register-box .input-box input,
+    .register-box .input-box select{
+
+        width:100%;
+
+        min-width:0;
+
+        /*
+        16px helps prevent mobile browsers
+        from automatically zooming inputs.
+        */
+
+        font-size:16px;
+
+    }
+
+
+    /* =====================================
+       PASSWORD
+    ===================================== */
+
+    .register-box
+    .password-box
+    input{
+
+        padding-right:42px;
+
+    }
+
+
+    .register-box
+    .password-box
+    .password-toggle{
+
+        right:7px;
+
+        width:34px;
+
+        height:34px;
+
+    }
+
+
+    /* =====================================
+       PASSWORD MESSAGE
+    ===================================== */
+
+    .password-match-message{
+
+        margin-top:-5px;
+
+        margin-bottom:13px;
+
+        font-size:12px;
+
+    }
+
+
+    /* =====================================
+       TERMS
+    ===================================== */
+
+    .register-options{
+
+        flex-direction:row;
+
+        align-items:flex-start;
+
+        margin-bottom:18px;
+
+    }
+
+
+    .register-options label{
+
+        font-size:12px;
+
+    }
+
+
+    /* =====================================
+       REGISTER BUTTON
+    ===================================== */
+
+    .register-submit{
+
+        width:100%;
+
+        min-height:46px;
+
+        padding:13px;
+
+        font-size:15px;
+
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONE
+========================================= */
+
+@media(max-width:400px){
+
+    .register-section{
+
+        padding:5px 0;
+
+    }
+
+
+    .register-box{
+
+        padding:19px 14px;
+
+        border-radius:13px;
+
+    }
+
+
+    .register-box .club-logo{
+
+        width:68px;
+
+        height:68px;
+
+    }
+
+
+    .register-box .logo-section h2{
+
+        font-size:18px;
+
+    }
+
+
+    .register-box .logo-section p{
+
+        font-size:11px;
+
+    }
+
+
+    .register-box h1{
+
+        font-size:20px;
+
+    }
+
+
+    .register-box > p{
+
+        font-size:12px;
+
+        margin-bottom:17px;
+
+    }
+
+
+    .register-box .input-box{
+
+        padding:10px;
+
+        margin-bottom:12px;
+
+    }
+
+
+    .register-box
+    .password-box
+    .password-toggle{
+
+        width:32px;
+
+        height:32px;
+
+        right:5px;
+
+    }
+
+
+    .register-options label{
+
+        font-size:11px;
+
+    }
+
+
+    .register-submit{
+
+        min-height:44px;
+
+        padding:12px;
+
+        font-size:14px;
+
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL PHONE
+========================================= */
+
+@media(max-width:340px){
+
+    .register-box{
+
+        padding:17px 11px;
+
+    }
+
+
+    .register-box .club-logo{
+
+        width:62px;
+
+        height:62px;
+
+    }
+
+
+    .register-box .logo-section h2{
+
+        font-size:17px;
+
+    }
+
+
+    .register-box h1{
+
+        font-size:19px;
+
+    }
+
+
+    .register-box .input-box{
+
+        padding:9px;
+
+    }
+
+
+    .register-options label{
+
+        font-size:10.5px;
+
+    }
+
+}
+
+
+/* =========================================
+   PHONE LANDSCAPE
+========================================= */
+
+@media(
+    max-width:900px
+)
+and
+(
+    max-height:500px
+){
+
+    .register-section{
+
+        align-items:flex-start;
+
+        padding:10px 0;
+
+    }
+
+
+    .register-box{
+
+        margin:0 auto;
+
+    }
+
+}
+
+
+/* =========================================
+   END REGISTER RESPONSIVE CSS
 ========================================= */

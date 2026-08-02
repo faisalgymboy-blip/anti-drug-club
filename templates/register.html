@@ -5,252 +5,456 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="Register for the Anti Drug Club Management System">
+    <meta
+        name="description"
+        content="Register for the Anti Drug Club Management System">
 
-    <title>Register | Anti Drug Club</title>
+    <title>
+        Register | Anti Drug Club
+    </title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/login.css') }}">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- ==========================================
+                    MAIN CSS
+    =========================================== -->
 
-      <link rel="icon" type="image/png"
-      href="{{ url_for('static', filename='images/logo.png') }}">
-      
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}">
+
+
+    <!-- ==========================================
+                FONT AWESOME
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- ==========================================
+                    FAVICON
+    =========================================== -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="{{ url_for('static', filename='images/logo.png') }}">
+
 </head>
+
 
 <body>
 
-<!-- Flash Messages -->
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
 
 {% with messages = get_flashed_messages(with_categories=true) %}
+
 {% if messages %}
+
     {% for category, message in messages %}
 
-    <div class="alert {{ category }}">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>{{ message }}</span>
-    </div>
+        <div class="alert {{ category }}">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <span>
+
+                {{ message }}
+
+            </span>
+
+        </div>
 
     {% endfor %}
+
 {% endif %}
+
 {% endwith %}
 
-<section class="login-section">
+
+<!-- ==========================================
+                REGISTER SECTION
+========================================== -->
+
+<section class="login-section register-section">
+
 
 <div class="container">
 
-<div class="login-box">
+
+<div class="login-box register-box">
+
+
+<!-- ==========================================
+                    LOGO
+========================================== -->
 
 <div class="logo-section">
 
-    <img src="{{ url_for('static', filename='images/logo.png') }}"
-         alt="Anti Drug Club Logo"
-         class="club-logo">
+    <img
+        src="{{ url_for('static', filename='images/logo.png') }}"
+        alt="Anti Drug Club Logo"
+        class="club-logo">
 
-    <h2>ANTI DRUG CLUB</h2>
+    <h2>
 
-    <p>Dhanalakshmi Srinivasan University</p>
+        ANTI DRUG CLUB
+
+    </h2>
+
+    <p>
+
+        Dhanalakshmi Srinivasan University
+
+    </p>
 
 </div>
-<h1>Create Account</h1>
 
-<p>Register to become a club member.</p>
 
-<form action="{{ url_for('auth.register') }}"
-      method="POST">
+<!-- ==========================================
+                PAGE HEADING
+========================================== -->
 
-<!-- Full Name -->
+<h1>
+
+    Create Account
+
+</h1>
+
+
+<p>
+
+    Register to become a club member.
+
+</p>
+
+
+<!-- ==========================================
+                REGISTER FORM
+========================================== -->
+
+<form
+    action="{{ url_for('auth.register') }}"
+    method="POST"
+    id="registerForm">
+
+
+<!-- ==========================================
+                FULL NAME
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-user"></i>
+    <i class="fa-solid fa-user"></i>
 
-<input
-type="text"
-name="fullname"
-placeholder="Full Name"
-required>
+    <input
+        type="text"
+        name="fullname"
+        placeholder="Full Name"
+        autocomplete="name"
+        required>
 
 </div>
 
-<!-- Register Number -->
+
+<!-- ==========================================
+            REGISTER NUMBER
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-id-card"></i>
+    <i class="fa-solid fa-id-card"></i>
 
-<input
-type="text"
-name="register_no"
-placeholder="Register Number"
-required>
+    <input
+        type="text"
+        name="register_no"
+        placeholder="Register Number"
+        autocomplete="off"
+        required>
 
 </div>
 
-<!-- Department -->
+
+<!-- ==========================================
+                DEPARTMENT
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-building-columns"></i>
+    <i class="fa-solid fa-building-columns"></i>
 
-<select name="department" required>
+    <select
+        name="department"
+        required>
 
-<option value="">Select Department</option>
+        <option value="">
+            Select Department
+        </option>
 
-<option>CSE</option>
-<option>AI & DS</option>
-<option>ECE</option>
-<option>EEE</option>
-<option>Mechanical</option>
-<option>Civil</option>
-<option>MBA</option>
+        <option value="CSE">
+            CSE
+        </option>
 
-</select>
+        <option value="AI & DS">
+            AI & DS
+        </option>
+
+        <option value="ECE">
+            ECE
+        </option>
+
+        <option value="EEE">
+            EEE
+        </option>
+
+        <option value="Mechanical">
+            Mechanical
+        </option>
+
+        <option value="Civil">
+            Civil
+        </option>
+
+        <option value="MBA">
+            MBA
+        </option>
+
+    </select>
 
 </div>
 
-<!-- Year -->
+
+<!-- ==========================================
+                    YEAR
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-graduation-cap"></i>
+    <i class="fa-solid fa-graduation-cap"></i>
 
-<select name="year" required>
+    <select
+        name="year"
+        required>
 
-<option value="">Select Year</option>
+        <option value="">
+            Select Year
+        </option>
 
-<option>I Year</option>
-<option>II Year</option>
-<option>III Year</option>
-<option>IV Year</option>
+        <option value="I Year">
+            I Year
+        </option>
 
-</select>
+        <option value="II Year">
+            II Year
+        </option>
+
+        <option value="III Year">
+            III Year
+        </option>
+
+        <option value="IV Year">
+            IV Year
+        </option>
+
+    </select>
 
 </div>
 
-<!-- Phone -->
+
+<!-- ==========================================
+                    PHONE
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-phone"></i>
 
-<input
-type="tel"
-name="phone"
-placeholder="Phone Number"
-required>
+    <input
+        type="tel"
+        name="phone"
+        placeholder="Phone Number"
+        autocomplete="tel"
+        inputmode="tel"
+        required>
 
 </div>
 
-<!-- Email -->
+
+<!-- ==========================================
+                    EMAIL
+========================================== -->
 
 <div class="input-box">
 
-<i class="fa-solid fa-envelope"></i>
+    <i class="fa-solid fa-envelope"></i>
 
-<input
-type="email"
-name="email"
-placeholder="Email Address"
-required>
+    <input
+        type="email"
+        name="email"
+        placeholder="Email Address"
+        autocomplete="email"
+        required>
 
 </div>
 
-<!-- Password -->
+
+<!-- ==========================================
+                    PASSWORD
+========================================== -->
 
 <div class="input-box password-box">
 
-<i class="fa-solid fa-lock"></i>
+    <i class="fa-solid fa-lock"></i>
 
-<input
-type="password"
-id="password"
-name="password"
-placeholder="Password"
-required>
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="new-password"
+        minlength="8"
+        required>
 
-<span id="togglePassword">
 
-<i class="fa-solid fa-eye"></i>
+    <button
+        type="button"
+        class="password-toggle"
+        data-target="password"
+        aria-label="Show password">
 
-</span>
+        <i class="fa-solid fa-eye"></i>
+
+    </button>
 
 </div>
 
-<!-- Confirm Password -->
+
+<!-- ==========================================
+              CONFIRM PASSWORD
+========================================== -->
 
 <div class="input-box password-box">
 
-<i class="fa-solid fa-lock"></i>
+    <i class="fa-solid fa-lock"></i>
 
-<input
-type="password"
-id="confirmPassword"
-name="confirm_password"
-placeholder="Confirm Password"
-required>
+    <input
+        type="password"
+        id="confirmPassword"
+        name="confirm_password"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+        minlength="8"
+        required>
 
-<span id="toggleConfirm">
 
-<i class="fa-solid fa-eye"></i>
+    <button
+        type="button"
+        class="password-toggle"
+        data-target="confirmPassword"
+        aria-label="Show confirm password">
 
-</span>
+        <i class="fa-solid fa-eye"></i>
 
-</div>
-
-<!-- Terms -->
-
-<div class="options">
-
-<label>
-
-<input type="checkbox" required>
-
-I agree to the Terms & Conditions
-
-</label>
+    </button>
 
 </div>
 
-<button type="submit">
 
-<i class="fa-solid fa-user-plus"></i>
+<!-- ==========================================
+            PASSWORD MATCH MESSAGE
+========================================== -->
 
-Register
+<div
+    id="passwordMatchMessage"
+    class="password-match-message"
+    aria-live="polite">
+</div>
+
+
+<!-- ==========================================
+            TERMS & CONDITIONS
+========================================== -->
+
+<div class="options register-options">
+
+    <label>
+
+        <input
+            type="checkbox"
+            name="terms"
+            required>
+
+        <span>
+
+            I agree to the Terms & Conditions
+
+        </span>
+
+    </label>
+
+</div>
+
+
+<!-- ==========================================
+                REGISTER BUTTON
+========================================== -->
+
+<button
+    type="submit"
+    class="register-submit"
+    id="registerButton">
+
+    <i class="fa-solid fa-user-plus"></i>
+
+    Register
 
 </button>
 
+
 </form>
+
+
+<!-- ==========================================
+                LOGIN LINK
+========================================== -->
 
 <div class="register">
 
-Already have an account?
+    Already have an account?
 
-<a href="{{ url_for('auth.login') }}">
+    <a href="{{ url_for('auth.login') }}">
 
-Login Here
+        Login Here
 
-</a>
+    </a>
 
 </div>
+
+
+<!-- ==========================================
+                    HOME LINK
+========================================== -->
 
 <div class="home-link">
 
-<a href="{{ url_for('main.home') }}">
+    <a href="{{ url_for('main.home') }}">
 
-<i class="fa-solid fa-house"></i>
+        <i class="fa-solid fa-house"></i>
 
-Back to Home
+        Back to Home
 
-</a>
+    </a>
 
 </div>
+
 
 </div>
 
@@ -258,45 +462,313 @@ Back to Home
 
 </section>
 
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
 <footer>
 
-© 2026 Anti Drug Club | All Rights Reserved.
+    © 2026 Anti Drug Club |
+    All Rights Reserved.
 
 </footer>
 
+
+<!-- ==========================================
+                JAVASCRIPT
+========================================== -->
+
 <script>
 
-function toggle(inputId, buttonId){
 
-const input=document.getElementById(inputId);
+/* ==========================================
+        SHOW / HIDE PASSWORD
+========================================== */
 
-const btn=document.getElementById(buttonId);
+const passwordToggleButtons =
+document.querySelectorAll(
+    ".password-toggle"
+);
 
-btn.addEventListener("click",function(){
 
-if(input.type==="password"){
+passwordToggleButtons.forEach(
+    function(button) {
 
-input.type="text";
 
-this.innerHTML='<i class="fa-solid fa-eye-slash"></i>';
+        button.addEventListener(
+            "click",
+            function() {
 
-}else{
 
-input.type="password";
+                const targetId =
+                this.getAttribute(
+                    "data-target"
+                );
 
-this.innerHTML='<i class="fa-solid fa-eye"></i>';
+
+                const input =
+                document.getElementById(
+                    targetId
+                );
+
+
+                const icon =
+                this.querySelector(
+                    "i"
+                );
+
+
+                if (
+                    input.type === "password"
+                ) {
+
+                    input.type =
+                    "text";
+
+
+                    icon.classList.remove(
+                        "fa-eye"
+                    );
+
+
+                    icon.classList.add(
+                        "fa-eye-slash"
+                    );
+
+
+                    this.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                }
+
+                else {
+
+                    input.type =
+                    "password";
+
+
+                    icon.classList.remove(
+                        "fa-eye-slash"
+                    );
+
+
+                    icon.classList.add(
+                        "fa-eye"
+                    );
+
+
+                    this.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+
+                }
+
+
+            }
+        );
+
+
+    }
+);
+
+
+/* ==========================================
+        PASSWORD MATCH CHECK
+========================================== */
+
+const password =
+document.getElementById(
+    "password"
+);
+
+
+const confirmPassword =
+document.getElementById(
+    "confirmPassword"
+);
+
+
+const passwordMatchMessage =
+document.getElementById(
+    "passwordMatchMessage"
+);
+
+
+function checkPasswordMatch() {
+
+
+    if (
+        confirmPassword.value === ""
+    ) {
+
+        passwordMatchMessage.textContent =
+        "";
+
+
+        passwordMatchMessage.className =
+        "password-match-message";
+
+
+        return;
+
+    }
+
+
+    if (
+        password.value ===
+        confirmPassword.value
+    ) {
+
+        passwordMatchMessage.innerHTML =
+        '<i class="fa-solid fa-circle-check"></i> Passwords match';
+
+
+        passwordMatchMessage.className =
+        "password-match-message match-success";
+
+    }
+
+    else {
+
+        passwordMatchMessage.innerHTML =
+        '<i class="fa-solid fa-circle-xmark"></i> Passwords do not match';
+
+
+        passwordMatchMessage.className =
+        "password-match-message match-error";
+
+    }
 
 }
 
-});
 
-}
+password.addEventListener(
+    "input",
+    checkPasswordMatch
+);
 
-toggle("password","togglePassword");
 
-toggle("confirmPassword","toggleConfirm");
+confirmPassword.addEventListener(
+    "input",
+    checkPasswordMatch
+);
+
+
+/* ==========================================
+            REGISTER FORM
+========================================== */
+
+const registerForm =
+document.getElementById(
+    "registerForm"
+);
+
+
+const registerButton =
+document.getElementById(
+    "registerButton"
+);
+
+
+registerForm.addEventListener(
+    "submit",
+    function(event) {
+
+
+        /* ==================================
+           CHECK PASSWORD MATCH
+        ================================== */
+
+        if (
+            password.value !==
+            confirmPassword.value
+        ) {
+
+            event.preventDefault();
+
+
+            passwordMatchMessage.innerHTML =
+            '<i class="fa-solid fa-circle-xmark"></i> Passwords do not match';
+
+
+            passwordMatchMessage.className =
+            "password-match-message match-error";
+
+
+            confirmPassword.focus();
+
+
+            return;
+
+        }
+
+
+        /* ==================================
+           PREVENT DOUBLE SUBMIT
+        ================================== */
+
+        registerButton.disabled =
+        true;
+
+
+        registerButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+
+    }
+);
+
+
+/* ==========================================
+        AUTO HIDE FLASH MESSAGE
+========================================== */
+
+const alerts =
+document.querySelectorAll(
+    ".alert"
+);
+
+
+alerts.forEach(
+    function(alert) {
+
+
+        setTimeout(
+            function() {
+
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+                    function() {
+
+                        alert.remove();
+
+                    },
+                    500
+                );
+
+
+            },
+            3500
+        );
+
+
+    }
+);
+
 
 </script>
+
 
 </body>
 
