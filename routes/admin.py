@@ -9,7 +9,10 @@ from flask import (
     current_app
 )
 
-from werkzeug.security import check_password_hash
+from werkzeug.security import (
+    check_password_hash,
+    generate_password_hash
+)
 from werkzeug.utils import secure_filename
 from functools import wraps
 
@@ -2528,6 +2531,248 @@ def edit_event(event_id):
         event=event
     )
 
+# =====================================================
+# ADMIN ACCOUNT SETTINGS
+# =====================================================
+
+@admin.route(
+    "/admin/settings",
+    methods=["GET", "POST"]
+)
+@admin_required
+def admin_settings():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    # =================================================
+    # GET CURRENT ADMIN
+    # =================================================
+
+    admin_email = session.get("admin_email")
+
+    if not admin_email:
+
+        conn.close()
+
+        flash(
+            "Admin session not found. Please login again.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_logout")
+        )
+
+
+    cursor.execute("""
+        SELECT *
+        FROM members
+        WHERE email=?
+        AND role='admin'
+    """, (admin_email,))
+
+    admin_user = cursor.fetchone()
+
+
+    if admin_user is None:
+
+        conn.close()
+
+        flash(
+            "Administrator account not found.",
+            "danger"
+        )
+
+        return redirect(
+            url_for("admin.admin_logout")
+        )
+
+
+    # =================================================
+    # CHANGE PASSWORD
+    # =================================================
+
+    if request.method == "POST":
+
+        current_password = request.form.get(
+            "current_password",
+            ""
+        )
+
+        new_password = request.form.get(
+            "new_password",
+            ""
+        )
+
+        confirm_password = request.form.get(
+            "confirm_password",
+            ""
+        )
+
+
+        # ---------------------------------------------
+        # CHECK EMPTY FIELDS
+        # ---------------------------------------------
+
+        if (
+            not current_password
+            or not new_password
+            or not confirm_password
+        ):
+
+            flash(
+                "Please fill in all password fields.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for("admin.admin_settings")
+            )
+
+
+        # ---------------------------------------------
+        # VERIFY CURRENT PASSWORD
+        # ---------------------------------------------
+
+        if not check_password_hash(
+            admin_user["password"],
+            current_password
+        ):
+
+            flash(
+                "Current password is incorrect.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for("admin.admin_settings")
+            )
+
+
+        # ---------------------------------------------
+        # CHECK NEW PASSWORD MATCH
+        # ---------------------------------------------
+
+        if new_password != confirm_password:
+
+            flash(
+                "New password and confirmation do not match.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for("admin.admin_settings")
+            )
+
+
+        # ---------------------------------------------
+        # PASSWORD LENGTH
+        # ---------------------------------------------
+
+        if len(new_password) < 8:
+
+            flash(
+                "New password must contain at least 8 characters.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for("admin.admin_settings")
+            )
+
+
+        # ---------------------------------------------
+        # PREVENT SAME PASSWORD
+        # ---------------------------------------------
+
+        if check_password_hash(
+            admin_user["password"],
+            new_password
+        ):
+
+            flash(
+                "New password must be different from the current password.",
+                "danger"
+            )
+
+            conn.close()
+
+            return redirect(
+                url_for("admin.admin_settings")
+            )
+
+
+        # ---------------------------------------------
+        # HASH NEW PASSWORD
+        # ---------------------------------------------
+
+        hashed_password = generate_password_hash(
+            new_password
+        )
+
+
+        # ---------------------------------------------
+        # UPDATE DATABASE
+        # ---------------------------------------------
+
+        cursor.execute("""
+            UPDATE members
+            SET password=?
+            WHERE id=?
+        """, (
+            hashed_password,
+            admin_user["id"]
+        ))
+
+
+        conn.commit()
+        conn.close()
+
+
+        flash(
+            "Admin password changed successfully. Please login again.",
+            "success"
+        )
+
+
+        # ---------------------------------------------
+        # LOG ADMIN OUT
+        # ---------------------------------------------
+
+        session.clear()
+
+
+        return redirect(
+            url_for("admin.admin_login")
+        )
+
+
+    # =================================================
+    # LOAD SETTINGS PAGE
+    # =================================================
+
+    conn.close()
+
+
+    return render_template(
+        "admin_settings.html",
+
+        admin=session.get(
+            "admin_name",
+            "Admin"
+        ),
+
+        admin_user=admin_user
+    )
 
 # =====================================================
 # ADMIN LOGOUT

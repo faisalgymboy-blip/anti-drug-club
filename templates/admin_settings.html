@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Anti Drug Club Admin Account Settings">
+
+<title>Admin Settings | Anti Drug Club</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='images/logo.png') }}">
+
+<style>
+
+/* ==========================================
+        SETTINGS PAGE
+========================================== */
+
+.settings-container {
+
+    max-width: 750px;
+    margin: 0 auto;
+
+}
+
+
+/* ==========================================
+        ADMIN ACCOUNT CARD
+========================================== */
+
+.admin-account-card {
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    border-radius: 12px;
+
+    background: #f8f9fa;
+
+}
+
+
+.admin-account-icon {
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #198754;
+    color: white;
+
+    font-size: 28px;
+
+}
+
+
+.admin-account-info h3 {
+
+    margin: 0 0 5px 0;
+
+}
+
+
+.admin-account-info p {
+
+    margin: 3px 0;
+
+    color: #666;
+
+}
+
+
+/* ==========================================
+        PASSWORD FORM
+========================================== */
+
+.settings-form {
+
+    margin-top: 20px;
+
+}
+
+
+.form-group {
+
+    margin-bottom: 22px;
+
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+}
+
+
+.password-wrapper {
+
+    position: relative;
+
+}
+
+
+.password-wrapper input {
+
+    width: 100%;
+
+    padding: 12px 45px 12px 12px;
+
+    box-sizing: border-box;
+
+}
+
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    color: #666;
+
+}
+
+
+.password-toggle:hover {
+
+    color: #198754;
+
+}
+
+
+/* ==========================================
+        PASSWORD HELP
+========================================== */
+
+.password-help {
+
+    margin-top: 7px;
+
+    font-size: 13px;
+
+    color: #777;
+
+}
+
+
+/* ==========================================
+        SETTINGS BUTTON
+========================================== */
+
+.settings-submit {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #198754;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+
+.settings-submit:hover {
+
+    background: #146c43;
+
+    transform: translateY(-2px);
+
+}
+
+
+.settings-submit:disabled {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* ==========================================
+        SECURITY INFORMATION
+========================================== */
+
+.security-info {
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    background: #f8f9fa;
+
+}
+
+
+.security-info ul {
+
+    padding-left: 20px;
+
+    line-height: 2;
+
+}
+
+
+/* ==========================================
+        MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .admin-account-card {
+
+        align-items: flex-start;
+
+    }
+
+    .settings-submit {
+
+        width: 100%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+                FLASH MESSAGES
+========================================== -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category, message in messages %}
+
+<div class="alert {{ category }}">
+
+<i class="fa-solid fa-circle-info"></i>
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+
+<!-- ==========================================
+                    SIDEBAR
+========================================== -->
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<img
+src="{{ url_for('static', filename='images/logo.png') }}"
+class="club-logo"
+alt="Anti Drug Club Logo">
+
+<h2>
+
+ADC ADMIN
+
+</h2>
+
+<p>
+
+Administration Panel
+
+</p>
+
+</div>
+
+
+<ul>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_dashboard') }}">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_members') }}">
+
+<i class="fa-solid fa-users"></i>
+
+Members
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_analytics') }}">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Analytics
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_events') }}">
+
+<i class="fa-solid fa-calendar-days"></i>
+
+Events
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_attendance') }}">
+
+<i class="fa-solid fa-clipboard-user"></i>
+
+Attendance
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_gallery') }}">
+
+<i class="fa-solid fa-image"></i>
+
+Gallery
+
+</a>
+
+</li>
+
+
+<li>
+
+<a href="{{ url_for('admin.admin_announcements') }}">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Announcements
+
+</a>
+
+</li>
+
+
+<!-- SETTINGS -->
+
+<li class="active">
+
+<a href="{{ url_for('admin.admin_settings') }}">
+
+<i class="fa-solid fa-gear"></i>
+
+Settings
+
+</a>
+
+</li>
+
+
+<!-- LOGOUT -->
+
+<li>
+
+<a href="{{ url_for('admin.admin_logout') }}">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</li>
+
+
+</ul>
+
+</div>
+
+
+<!-- ==========================================
+                MAIN CONTENT
+========================================== -->
+
+<div class="main">
+
+
+<!-- ==========================================
+                    TOPBAR
+========================================== -->
+
+<div class="topbar">
+
+<div>
+
+<h1>
+
+Admin Settings
+
+</h1>
+
+<p>
+
+Manage your administrator account security
+
+</p>
+
+</div>
+
+
+<div class="user">
+
+<i class="fa-solid fa-user-shield fa-2x"></i>
+
+<div>
+
+<strong>
+
+{{ admin }}
+
+</strong>
+
+<br>
+
+<small>
+
+Administrator
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+                SETTINGS CONTENT
+========================================== -->
+
+<div class="content settings-container">
+
+
+<h2>
+
+<i class="fa-solid fa-user-gear"></i>
+
+Account Settings
+
+</h2>
+
+
+<p>
+
+Manage your Anti Drug Club administrator account.
+
+</p>
+
+
+<br>
+
+
+<!-- ==========================================
+                ADMIN INFORMATION
+========================================== -->
+
+<div class="admin-account-card">
+
+
+<div class="admin-account-icon">
+
+<i class="fa-solid fa-user-shield"></i>
+
+</div>
+
+
+<div class="admin-account-info">
+
+<h3>
+
+{{ admin_user.fullname }}
+
+</h3>
+
+
+<p>
+
+<i class="fa-solid fa-envelope"></i>
+
+{{ admin_user.email }}
+
+</p>
+
+
+<p>
+
+<i class="fa-solid fa-circle-check"></i>
+
+Account Status:
+
+<strong>
+
+{{ admin_user.status.title() }}
+
+</strong>
+
+</p>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+                CHANGE PASSWORD
+========================================== -->
+
+<h2>
+
+<i class="fa-solid fa-lock"></i>
+
+Change Password
+
+</h2>
+
+
+<p>
+
+Enter your current password and choose a new password.
+
+</p>
+
+
+<form
+method="POST"
+id="passwordForm"
+class="settings-form">
+
+
+<!-- CURRENT PASSWORD -->
+
+<div class="form-group">
+
+<label for="currentPassword">
+
+<i class="fa-solid fa-key"></i>
+
+Current Password
+
+</label>
+
+
+<div class="password-wrapper">
+
+<input
+type="password"
+name="current_password"
+id="currentPassword"
+placeholder="Enter current password"
+autocomplete="current-password"
+required>
+
+
+<button
+type="button"
+class="password-toggle"
+onclick="togglePassword('currentPassword', this)"
+aria-label="Show current password">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- NEW PASSWORD -->
+
+<div class="form-group">
+
+<label for="newPassword">
+
+<i class="fa-solid fa-lock"></i>
+
+New Password
+
+</label>
+
+
+<div class="password-wrapper">
+
+<input
+type="password"
+name="new_password"
+id="newPassword"
+placeholder="Enter new password"
+autocomplete="new-password"
+minlength="8"
+required>
+
+
+<button
+type="button"
+class="password-toggle"
+onclick="togglePassword('newPassword', this)"
+aria-label="Show new password">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+
+<div class="password-help">
+
+Use at least 8 characters. A mix of letters, numbers and symbols is recommended.
+
+</div>
+
+</div>
+
+
+<!-- CONFIRM PASSWORD -->
+
+<div class="form-group">
+
+<label for="confirmPassword">
+
+<i class="fa-solid fa-lock"></i>
+
+Confirm New Password
+
+</label>
+
+
+<div class="password-wrapper">
+
+<input
+type="password"
+name="confirm_password"
+id="confirmPassword"
+placeholder="Enter new password again"
+autocomplete="new-password"
+minlength="8"
+required>
+
+
+<button
+type="button"
+class="password-toggle"
+onclick="togglePassword('confirmPassword', this)"
+aria-label="Show confirmed password">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- PASSWORD MATCH MESSAGE -->
+
+<p
+id="passwordMessage"
+style="
+display:none;
+margin-bottom:20px;
+font-weight:600;
+">
+</p>
+
+
+<!-- SUBMIT -->
+
+<button
+type="submit"
+class="settings-submit"
+id="changePasswordButton">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Change Password
+
+</button>
+
+
+</form>
+
+
+<!-- ==========================================
+                SECURITY INFO
+========================================== -->
+
+<div class="security-info">
+
+<h3>
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Security Information
+
+</h3>
+
+
+<ul>
+
+<li>
+
+Use a password that is different from your current password.
+
+</li>
+
+<li>
+
+Your new password must contain at least 8 characters.
+
+</li>
+
+<li>
+
+Avoid using easy-to-guess passwords.
+
+</li>
+
+<li>
+
+Do not share the administrator password with students.
+
+</li>
+
+<li>
+
+After changing your password, you will be logged out automatically.
+
+</li>
+
+<li>
+
+Login again using your new password.
+
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+
+<!-- ==========================================
+                    FOOTER
+========================================== -->
+
+<footer class="footer">
+
+<h3>
+
+Anti Drug Club Management System
+
+</h3>
+
+<p>
+
+Administrator Account Security
+
+</p>
+
+<small>
+
+© 2026 All Rights Reserved
+
+</small>
+
+</footer>
+
+
+</div>
+
+
+<!-- ==========================================
+            JAVASCRIPT
+========================================== -->
+
+<script>
+
+
+/* ==========================================
+        SHOW / HIDE PASSWORD
+========================================== */
+
+function togglePassword(
+    inputId,
+    button
+) {
+
+    const input =
+    document.getElementById(
+        inputId
+    );
+
+
+    const icon =
+    button.querySelector(
+        "i"
+    );
+
+
+    if (
+        input.type === "password"
+    ) {
+
+        input.type =
+        "text";
+
+
+        icon.classList.remove(
+            "fa-eye"
+        );
+
+
+        icon.classList.add(
+            "fa-eye-slash"
+        );
+
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    }
+
+    else {
+
+        input.type =
+        "password";
+
+
+        icon.classList.remove(
+            "fa-eye-slash"
+        );
+
+
+        icon.classList.add(
+            "fa-eye"
+        );
+
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+
+/* ==========================================
+        PASSWORD MATCH CHECK
+========================================== */
+
+const newPassword =
+document.getElementById(
+    "newPassword"
+);
+
+
+const confirmPassword =
+document.getElementById(
+    "confirmPassword"
+);
+
+
+const passwordMessage =
+document.getElementById(
+    "passwordMessage"
+);
+
+
+function checkPasswords() {
+
+
+    if (
+        confirmPassword.value === ""
+    ) {
+
+        passwordMessage.style.display =
+        "none";
+
+        return;
+
+    }
+
+
+    if (
+        newPassword.value ===
+        confirmPassword.value
+    ) {
+
+        passwordMessage.style.display =
+        "block";
+
+
+        passwordMessage.style.color =
+        "#198754";
+
+
+        passwordMessage.innerHTML =
+        '<i class="fa-solid fa-circle-check"></i> Passwords match';
+
+    }
+
+    else {
+
+        passwordMessage.style.display =
+        "block";
+
+
+        passwordMessage.style.color =
+        "#dc3545";
+
+
+        passwordMessage.innerHTML =
+        '<i class="fa-solid fa-circle-xmark"></i> Passwords do not match';
+
+    }
+
+}
+
+
+newPassword.addEventListener(
+    "input",
+    checkPasswords
+);
+
+
+confirmPassword.addEventListener(
+    "input",
+    checkPasswords
+);
+
+
+/* ==========================================
+        FORM SUBMIT CHECK
+========================================== */
+
+const passwordForm =
+document.getElementById(
+    "passwordForm"
+);
+
+
+const changePasswordButton =
+document.getElementById(
+    "changePasswordButton"
+);
+
+
+passwordForm.addEventListener(
+    "submit",
+    function(event) {
+
+
+        if (
+            newPassword.value !==
+            confirmPassword.value
+        ) {
+
+            event.preventDefault();
+
+
+            passwordMessage.style.display =
+            "block";
+
+
+            passwordMessage.style.color =
+            "#dc3545";
+
+
+            passwordMessage.innerHTML =
+            '<i class="fa-solid fa-circle-xmark"></i> Passwords do not match';
+
+
+            return;
+
+        }
+
+
+        changePasswordButton.disabled =
+        true;
+
+
+        changePasswordButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Changing Password...';
+
+    }
+);
+
+
+/* ==========================================
+        AUTO-HIDE FLASH MESSAGES
+========================================== */
+
+const alerts =
+document.querySelectorAll(
+    ".alert"
+);
+
+
+alerts.forEach(
+    function(alert) {
+
+
+        setTimeout(
+            function() {
+
+
+                alert.style.transition =
+                "opacity 0.5s ease";
+
+
+                alert.style.opacity =
+                "0";
+
+
+                setTimeout(
+                    function() {
+
+                        alert.remove();
+
+                    },
+                    500
+                );
+
+
+            },
+            3500
+        );
+
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
