@@ -13,11 +13,17 @@ content="Anti Drug Club Admin Dashboard">
 
 <title>Admin Dashboard | Anti Drug Club</title>
 
+<!-- Dashboard CSS -->
+
 <link rel="stylesheet"
 href="{{ url_for('static', filename='css/dashboard.css') }}">
 
+<!-- Font Awesome -->
+
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Favicon -->
 
 <link rel="icon"
 type="image/png"
@@ -27,11 +33,38 @@ href="{{ url_for('static', filename='images/logo.png') }}">
 
 <body>
 
-<!-- ==========================
-        FLASH MESSAGES
-=========================== -->
+
+<!-- =====================================================
+     MOBILE MENU BUTTON
+===================================================== -->
+
+<button
+class="mobile-menu-btn"
+id="adminMenuBtn"
+type="button"
+aria-label="Open Admin Menu">
+
+<i class="fa-solid fa-bars"></i>
+
+</button>
+
+
+<!-- =====================================================
+     SIDEBAR OVERLAY
+===================================================== -->
+
+<div
+class="sidebar-overlay"
+id="adminSidebarOverlay">
+</div>
+
+
+<!-- =====================================================
+     FLASH MESSAGES
+===================================================== -->
 
 {% with messages = get_flashed_messages(with_categories=true) %}
+
 {% if messages %}
 
 {% for category, message in messages %}
@@ -40,27 +73,38 @@ href="{{ url_for('static', filename='images/logo.png') }}">
 
 <i class="fa-solid fa-circle-info"></i>
 
+<span>
+
 {{ message }}
+
+</span>
 
 </div>
 
 {% endfor %}
 
 {% endif %}
+
 {% endwith %}
 
-<!-- ==========================
-        SIDEBAR
-=========================== -->
 
-<div class="sidebar">
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<div
+class="sidebar"
+id="adminSidebar">
+
+
+<!-- Logo -->
 
 <div class="logo">
 
 <img
 src="{{ url_for('static', filename='images/logo.png') }}"
 class="club-logo"
-alt="Logo">
+alt="Anti Drug Club Logo">
 
 <h2>
 
@@ -76,7 +120,13 @@ Management Panel
 
 </div>
 
+
+<!-- Navigation -->
+
 <ul>
+
+
+<!-- Dashboard -->
 
 <li class="active">
 
@@ -90,6 +140,9 @@ Dashboard
 
 </li>
 
+
+<!-- Members -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_members') }}">
@@ -101,6 +154,9 @@ Members
 </a>
 
 </li>
+
+
+<!-- Analytics -->
 
 <li>
 
@@ -114,6 +170,9 @@ Analytics
 
 </li>
 
+
+<!-- Events -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_events') }}">
@@ -125,6 +184,9 @@ Events
 </a>
 
 </li>
+
+
+<!-- Gallery -->
 
 <li>
 
@@ -138,6 +200,9 @@ Gallery
 
 </li>
 
+
+<!-- Attendance -->
+
 <li>
 
 <a href="{{ url_for('admin.admin_attendance') }}">
@@ -149,6 +214,9 @@ Attendance
 </a>
 
 </li>
+
+
+<!-- Announcements -->
 
 <li>
 
@@ -162,7 +230,10 @@ Announcements
 
 </li>
 
-<li class="active">
+
+<!-- Settings -->
+
+<li>
 
 <a href="{{ url_for('admin.admin_settings') }}">
 
@@ -173,6 +244,9 @@ Settings
 </a>
 
 </li>
+
+
+<!-- Logout -->
 
 <li>
 
@@ -186,19 +260,22 @@ Logout
 
 </li>
 
+
 </ul>
 
 </div>
 
-<!-- ==========================
-        MAIN CONTENT
-=========================== -->
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
 
 <div class="main">
 
-<!-- ==========================
-        TOPBAR
-=========================== -->
+
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
 
 <div class="topbar">
 
@@ -217,6 +294,7 @@ Anti Drug Club Administration Dashboard
 </p>
 
 </div>
+
 
 <div class="user">
 
@@ -244,148 +322,152 @@ Administrator
 
 </div>
 
-<!-- ==========================
-        DASHBOARD CARDS
-=========================== -->
-<!-- ==========================================
-            DASHBOARD STATISTICS
-========================================== -->
+
+<!-- =====================================================
+     DASHBOARD STATISTICS
+===================================================== -->
 
 <div class="cards">
 
-    <!-- Members -->
 
-    <div class="card">
+<!-- Members -->
 
-        <i class="fa-solid fa-users fa-2x"></i>
+<div class="card">
 
-        <h2>
+<i class="fa-solid fa-users fa-2x"></i>
 
-            {{ members }}
+<h2>
 
-        </h2>
+{{ members }}
 
-        <p>
+</h2>
 
-            Total Members
+<p>
 
-        </p>
+Total Members
 
-        <br>
+</p>
 
-        <a
-        href="{{ url_for('admin.admin_members') }}"
-        class="dashboard-btn">
+<br>
 
-            <i class="fa-solid fa-eye"></i>
+<a
+href="{{ url_for('admin.admin_members') }}"
+class="dashboard-btn">
 
-            View Members
+<i class="fa-solid fa-eye"></i>
 
-        </a>
+View Members
 
-    </div>
-
-    <!-- Events -->
-
-    <div class="card">
-
-        <i class="fa-solid fa-calendar-check fa-2x"></i>
-
-        <h2>
-
-            {{ events }}
-
-        </h2>
-
-        <p>
-
-            Total Events
-
-        </p>
-
-        <br>
-
-        <a
-        href="{{ url_for('admin.admin_events') }}"
-        class="dashboard-btn">
-
-            <i class="fa-solid fa-calendar-plus"></i>
-
-            Manage Events
-
-        </a>
-
-    </div>
-
-    <!-- Gallery -->
-
-    <div class="card">
-
-        <i class="fa-solid fa-images fa-2x"></i>
-
-        <h2>
-
-            {{ gallery }}
-
-        </h2>
-
-        <p>
-
-            Gallery Images
-
-        </p>
-
-        <br>
-
-        <a
-        href="{{ url_for('admin.admin_gallery') }}"
-        class="dashboard-btn">
-
-            <i class="fa-solid fa-image"></i>
-
-            Open Gallery
-
-        </a>
-
-    </div>
-
-    <!-- Announcements -->
-
-    <div class="card">
-
-        <i class="fa-solid fa-bullhorn fa-2x"></i>
-
-        <h2>
-
-            {{ announcements }}
-
-        </h2>
-
-        <p>
-
-            Announcements
-
-        </p>
-
-        <br>
-
-        <a
-        href="{{ url_for('admin.admin_announcements') }}"
-        class="dashboard-btn">
-
-            <i class="fa-solid fa-bullhorn"></i>
-
-            Manage Notices
-
-        </a>
-
-    </div>
+</a>
 
 </div>
 
-<!-- ==========================================
-                QUICK ACCESS
-========================================== -->
+
+<!-- Events -->
+
+<div class="card">
+
+<i class="fa-solid fa-calendar-check fa-2x"></i>
+
+<h2>
+
+{{ events }}
+
+</h2>
+
+<p>
+
+Total Events
+
+</p>
+
+<br>
+
+<a
+href="{{ url_for('admin.admin_events') }}"
+class="dashboard-btn">
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+Manage Events
+
+</a>
+
+</div>
+
+
+<!-- Gallery -->
+
+<div class="card">
+
+<i class="fa-solid fa-images fa-2x"></i>
+
+<h2>
+
+{{ gallery }}
+
+</h2>
+
+<p>
+
+Gallery Images
+
+</p>
+
+<br>
+
+<a
+href="{{ url_for('admin.admin_gallery') }}"
+class="dashboard-btn">
+
+<i class="fa-solid fa-image"></i>
+
+Open Gallery
+
+</a>
+
+</div>
+
+
+<!-- Announcements -->
+
+<div class="card">
+
+<i class="fa-solid fa-bullhorn fa-2x"></i>
+
+<h2>
+
+{{ announcements }}
+
+</h2>
+
+<p>
+
+Announcements
+
+</p>
+
+<br>
+
+<a
+href="{{ url_for('admin.admin_announcements') }}"
+class="dashboard-btn">
+
+<i class="fa-solid fa-bullhorn"></i>
+
+Manage Notices
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<!-- =====================================================
+     QUICK ACCESS
+===================================================== -->
 
 <div class="content">
 
@@ -397,7 +479,11 @@ Quick Access
 
 </h2>
 
+
 <div class="cards">
+
+
+<!-- Members -->
 
 <div class="card">
 
@@ -421,6 +507,9 @@ Manage registered students.
 
 </div>
 
+
+<!-- Events -->
+
 <div class="card">
 
 <a href="{{ url_for('admin.admin_events') }}">
@@ -442,6 +531,9 @@ Create and manage awareness programs.
 </a>
 
 </div>
+
+
+<!-- Gallery -->
 
 <div class="card">
 
@@ -465,6 +557,9 @@ Upload and manage event photos.
 
 </div>
 
+
+<!-- Announcements -->
+
 <div class="card">
 
 <a href="{{ url_for('admin.admin_announcements') }}">
@@ -487,17 +582,15 @@ Publish important notices.
 
 </div>
 
-</div>
 
 </div>
 
-<!-- ==========================================
-            RECENT SECTION
-========================================== -->
+</div>
 
-<!-- ==========================================
-            RECENT MEMBERS
-========================================== -->
+
+<!-- =====================================================
+     RECENT REGISTERED MEMBERS
+===================================================== -->
 
 <div class="content">
 
@@ -509,7 +602,9 @@ Recent Registered Members
 
 </h2>
 
+
 {% if recent_members %}
+
 
 <div class="table-responsive">
 
@@ -535,20 +630,24 @@ Recent Registered Members
 
 </thead>
 
+
 <tbody>
+
 
 {% for member in recent_members %}
 
 <tr>
+
 
 <td>
 
 <img
 src="{{ url_for('static', filename='uploads/profile/' + member.profile_image) }}"
 class="member-photo"
-alt="Profile">
+alt="{{ member.fullname }}">
 
 </td>
+
 
 <td>
 
@@ -556,11 +655,13 @@ alt="Profile">
 
 </td>
 
+
 <td>
 
 {{ member.register_no }}
 
 </td>
+
 
 <td>
 
@@ -568,15 +669,17 @@ alt="Profile">
 
 </td>
 
+
 <td>
 
 {{ member.year }}
 
 </td>
 
+
 <td>
 
-{% if member.status=="active" %}
+{% if member.status == "active" %}
 
 <span class="success">
 
@@ -596,15 +699,18 @@ alt="Profile">
 
 </td>
 
+
 </tr>
 
 {% endfor %}
+
 
 </tbody>
 
 </table>
 
 </div>
+
 
 {% else %}
 
@@ -616,11 +722,13 @@ No recently registered members.
 
 {% endif %}
 
+
 </div>
 
-<!-- ==========================================
-        RECENT ANNOUNCEMENTS
-========================================== -->
+
+<!-- =====================================================
+     LATEST ANNOUNCEMENTS
+===================================================== -->
 
 <div class="content">
 
@@ -632,11 +740,15 @@ Latest Announcements
 
 </h2>
 
+
 {% if recent_announcements %}
+
 
 <div class="announcement-list">
 
+
 {% for announcement in recent_announcements %}
+
 
 <div class="card">
 
@@ -662,9 +774,12 @@ Latest Announcements
 
 </div>
 
+
 {% endfor %}
 
+
 </div>
+
 
 {% else %}
 
@@ -676,11 +791,13 @@ No announcements available.
 
 {% endif %}
 
+
 </div>
 
-<!-- ==========================================
-            SYSTEM OVERVIEW
-========================================== -->
+
+<!-- =====================================================
+     SYSTEM OVERVIEW
+===================================================== -->
 
 <div class="content">
 
@@ -692,19 +809,34 @@ System Overview
 
 </h2>
 
-<p>
-
-Welcome to the <strong>Anti Drug Club Management System</strong> administration panel.
-
-</p>
 
 <p>
 
-Use this dashboard to manage student members, organize awareness events, upload gallery images, publish announcements, and monitor Anti Drug Club activities across the campus.
+Welcome to the
+<strong>
+
+Anti Drug Club Management System
+
+</strong>
+administration panel.
 
 </p>
+
+
+<p>
+
+Use this dashboard to manage student members,
+organize awareness events, upload gallery images,
+publish announcements, and monitor Anti Drug Club
+activities across the campus.
+
+</p>
+
 
 <div class="cards">
+
+
+<!-- Members -->
 
 <div class="card">
 
@@ -724,6 +856,9 @@ Manage student registrations and membership status.
 
 </div>
 
+
+<!-- Events -->
+
 <div class="card">
 
 <i class="fa-solid fa-calendar-check fa-2x"></i>
@@ -736,11 +871,14 @@ Events
 
 <p>
 
-Plan awareness programs, seminars, and competitions.
+Plan awareness programs, seminars and competitions.
 
 </p>
 
 </div>
+
+
+<!-- Gallery -->
 
 <div class="card">
 
@@ -760,6 +898,9 @@ Store and showcase photos from club activities.
 
 </div>
 
+
+<!-- Announcements -->
+
 <div class="card">
 
 <i class="fa-solid fa-bullhorn fa-2x"></i>
@@ -778,17 +919,15 @@ Share important notices with all club members.
 
 </div>
 
-</div>
 
 </div>
 
-<!-- ==========================================
-        ADMINISTRATOR TIPS
-========================================== -->
+</div>
 
-<!-- ==========================================
-            ADMINISTRATOR TIPS
-========================================== -->
+
+<!-- =====================================================
+     ADMINISTRATOR TIPS
+===================================================== -->
 
 <div class="content">
 
@@ -800,7 +939,11 @@ Administrator Tips
 
 </h2>
 
+
 <div class="cards">
+
+
+<!-- Members -->
 
 <div class="card">
 
@@ -814,11 +957,15 @@ Members
 
 <p>
 
-Keep student information updated and regularly review inactive accounts.
+Keep student information updated and regularly
+review inactive accounts.
 
 </p>
 
 </div>
+
+
+<!-- Events -->
 
 <div class="card">
 
@@ -832,11 +979,15 @@ Events
 
 <p>
 
-Organize awareness programs, seminars and competitions regularly.
+Organize awareness programs, seminars and
+competitions regularly.
 
 </p>
 
 </div>
+
+
+<!-- Gallery -->
 
 <div class="card">
 
@@ -850,11 +1001,15 @@ Gallery
 
 <p>
 
-Upload high-quality event photos to showcase Anti Drug Club activities.
+Upload high-quality event photos to showcase
+Anti Drug Club activities.
 
 </p>
 
 </div>
+
+
+<!-- Announcements -->
 
 <div class="card">
 
@@ -868,19 +1023,22 @@ Announcements
 
 <p>
 
-Publish important notices so every student stays informed.
+Publish important notices so every student
+stays informed.
 
 </p>
 
 </div>
 
-</div>
 
 </div>
 
-<!-- ==========================================
-            CONTACT INFORMATION
-========================================== -->
+</div>
+
+
+<!-- =====================================================
+     CONTACT INFORMATION
+===================================================== -->
 
 <div class="content">
 
@@ -892,23 +1050,37 @@ Contact Information
 
 </h2>
 
+
 <p>
 
 📧 Email :
-<strong>antidrugclub@college.edu</strong>
+
+<strong>
+
+antidrugclub@college.edu
+
+</strong>
 
 </p>
+
 
 <p>
 
 📞 Phone :
-<strong>+91 XXXXX XXXXX</strong>
+
+<strong>
+
++91 XXXXX XXXXX
+
+</strong>
 
 </p>
+
 
 <p>
 
 📍 Address :
+
 Dhanalakshmi Srinivasan University,
 Perambalur,
 Tamil Nadu.
@@ -917,9 +1089,10 @@ Tamil Nadu.
 
 </div>
 
-<!-- ==========================================
-            FOOTER
-========================================== -->
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
 
 <footer>
 
@@ -937,59 +1110,319 @@ Designed with ❤️ for a Healthy, Safe & Drug-Free Campus
 
 </footer>
 
+
 </div>
 
-<!-- ==========================================
-            DASHBOARD SCRIPT
-========================================== -->
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
 
 <script>
 
-// Auto-hide flash messages
 
-const alerts = document.querySelectorAll(".alert");
+/* =====================================================
+   FLASH MESSAGE AUTO HIDE
+===================================================== */
+
+const alerts =
+document.querySelectorAll(".alert");
+
 
 alerts.forEach(function(alert){
 
-setTimeout(function(){
+    setTimeout(function(){
 
-alert.style.transition = "0.5s";
+        alert.style.transition =
+        "opacity 0.5s ease";
 
-alert.style.opacity = "0";
+        alert.style.opacity =
+        "0";
 
-setTimeout(function(){
 
-alert.remove();
+        setTimeout(function(){
 
-},500);
+            alert.remove();
 
-},3000);
+        },500);
+
+
+    },3000);
 
 });
 
-// Card Animation
 
-const cards = document.querySelectorAll(".card");
+/* =====================================================
+   CARD ENTRANCE ANIMATION
+===================================================== */
+
+const cards =
+document.querySelectorAll(".card");
+
 
 cards.forEach(function(card,index){
 
-card.style.opacity="0";
+    card.style.opacity =
+    "0";
 
-card.style.transform="translateY(25px)";
+    card.style.transform =
+    "translateY(25px)";
 
-setTimeout(function(){
 
-card.style.transition="0.6s";
+    setTimeout(function(){
 
-card.style.opacity="1";
+        card.style.transition =
+        "opacity 0.6s ease, transform 0.6s ease";
 
-card.style.transform="translateY(0)";
+        card.style.opacity =
+        "1";
 
-},index*120);
+        card.style.transform =
+        "translateY(0)";
+
+    },index * 100);
 
 });
 
+
+/* =====================================================
+   ADMIN MOBILE SIDEBAR
+===================================================== */
+
+const adminMenuBtn =
+document.getElementById(
+    "adminMenuBtn"
+);
+
+
+const adminSidebar =
+document.getElementById(
+    "adminSidebar"
+);
+
+
+const adminSidebarOverlay =
+document.getElementById(
+    "adminSidebarOverlay"
+);
+
+
+/* =====================================================
+   OPEN SIDEBAR
+===================================================== */
+
+function openAdminSidebar(){
+
+    if(!adminSidebar){
+        return;
+    }
+
+    adminSidebar.classList.add(
+        "show"
+    );
+
+
+    if(adminSidebarOverlay){
+
+        adminSidebarOverlay.classList.add(
+            "show"
+        );
+
+    }
+
+
+    document.body.classList.add(
+        "sidebar-open"
+    );
+
+
+    if(adminMenuBtn){
+
+        adminMenuBtn.innerHTML =
+        '<i class="fa-solid fa-xmark"></i>';
+
+        adminMenuBtn.setAttribute(
+            "aria-label",
+            "Close Admin Menu"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CLOSE SIDEBAR
+===================================================== */
+
+function closeAdminSidebar(){
+
+    if(!adminSidebar){
+        return;
+    }
+
+
+    adminSidebar.classList.remove(
+        "show"
+    );
+
+
+    if(adminSidebarOverlay){
+
+        adminSidebarOverlay.classList.remove(
+            "show"
+        );
+
+    }
+
+
+    document.body.classList.remove(
+        "sidebar-open"
+    );
+
+
+    if(adminMenuBtn){
+
+        adminMenuBtn.innerHTML =
+        '<i class="fa-solid fa-bars"></i>';
+
+        adminMenuBtn.setAttribute(
+            "aria-label",
+            "Open Admin Menu"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   MENU BUTTON
+===================================================== */
+
+if(adminMenuBtn){
+
+    adminMenuBtn.addEventListener(
+        "click",
+        function(){
+
+            if(
+                adminSidebar &&
+                adminSidebar.classList.contains(
+                    "show"
+                )
+            ){
+
+                closeAdminSidebar();
+
+            }else{
+
+                openAdminSidebar();
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   OVERLAY CLICK
+===================================================== */
+
+if(adminSidebarOverlay){
+
+    adminSidebarOverlay.addEventListener(
+        "click",
+        closeAdminSidebar
+    );
+
+}
+
+
+/* =====================================================
+   CLOSE SIDEBAR AFTER NAVIGATION
+===================================================== */
+
+if(adminSidebar){
+
+    const adminLinks =
+    adminSidebar.querySelectorAll(
+        "a"
+    );
+
+
+    adminLinks.forEach(
+        function(link){
+
+            link.addEventListener(
+                "click",
+                function(){
+
+                    if(
+                        window.innerWidth <= 900
+                    ){
+
+                        closeAdminSidebar();
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   ESC KEY CLOSE
+===================================================== */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.key === "Escape" &&
+            adminSidebar &&
+            adminSidebar.classList.contains(
+                "show"
+            )
+        ){
+
+            closeAdminSidebar();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   WINDOW RESIZE RESET
+===================================================== */
+
+window.addEventListener(
+    "resize",
+    function(){
+
+        if(
+            window.innerWidth > 900
+        ){
+
+            closeAdminSidebar();
+
+        }
+
+    }
+);
+
+
 </script>
+
 
 </body>
 
