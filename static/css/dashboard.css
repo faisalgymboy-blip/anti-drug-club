@@ -7570,3 +7570,1376 @@ i.profile-photo{
    ANIMATIONS
    ACCESSIBILITY
 ===================================================== */
+
+/* =====================================================
+   DASHBOARD.CSS
+
+   PART 8 - FINAL
+   RESPONSIVE DESIGN
+   TABLET + MOBILE
+   MOBILE SIDEBAR
+   ANIMATIONS
+===================================================== */
+
+
+/* =====================================================
+   MOBILE MENU BUTTON
+===================================================== */
+
+.mobile-menu-btn{
+
+    display:none;
+
+    position:fixed;
+
+    top:15px;
+
+    left:15px;
+
+    z-index:2001;
+
+    width:44px;
+
+    height:44px;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 6px 18px
+    rgba(0,0,0,.18);
+
+}
+
+
+/* =====================================================
+   SIDEBAR OVERLAY
+===================================================== */
+
+.sidebar-overlay{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:1990;
+
+    background:
+    rgba(0,0,0,.45);
+
+    backdrop-filter:
+    blur(2px);
+
+}
+
+
+.sidebar-overlay.show{
+
+    display:block;
+
+}
+
+
+/* =====================================================
+   BODY SIDEBAR OPEN
+===================================================== */
+
+body.sidebar-open{
+
+    overflow:hidden;
+
+}
+
+
+/* =====================================================
+   DASHBOARD ANIMATION
+===================================================== */
+
+.dashboard-animate{
+
+    opacity:0;
+
+    transform:
+    translateY(20px);
+
+    transition:
+    opacity .6s ease,
+    transform .6s ease;
+
+}
+
+
+.dashboard-visible{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+
+}
+
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   LARGE TABLET
+===================================================== */
+
+@media(max-width:1200px){
+
+    .student-summary{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .dashboard-stat-cards{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .attendance-cards{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .announcement-dashboard-grid{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .highlight-grid{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .member-information-grid{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .quick-access-grid{
+
+        grid-template-columns:
+        repeat(2, 1fr);
+
+    }
+
+
+    .dashboard-activity-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLET / MOBILE NAVIGATION
+===================================================== */
+
+@media(max-width:900px){
+
+    html,
+    body{
+
+        width:100%;
+
+        max-width:100%;
+
+        overflow-x:hidden;
+
+    }
+
+
+    body{
+
+        background:#f4f7fb;
+
+    }
+
+
+    /* ================================================
+       MOBILE MENU
+    ================================================= */
+
+    .mobile-menu-btn{
+
+        display:flex;
+
+    }
+
+
+    /* ================================================
+       SIDEBAR
+    ================================================= */
+
+    .sidebar{
+
+        position:fixed !important;
+
+        top:0 !important;
+
+        left:0 !important;
+
+        bottom:0 !important;
+
+        z-index:2000 !important;
+
+        width:270px !important;
+
+        max-width:82vw !important;
+
+        height:100vh !important;
+
+        overflow-y:auto;
+
+        transform:
+        translateX(-105%);
+
+        transition:
+        transform .3s ease;
+
+        box-shadow:
+        10px 0 30px
+        rgba(0,0,0,.18);
+
+    }
+
+
+    .sidebar.show{
+
+        transform:
+        translateX(0);
+
+    }
+
+
+    /* ================================================
+       MAIN CONTENT
+    ================================================= */
+
+    .main{
+
+        width:100% !important;
+
+        max-width:100% !important;
+
+        min-width:0 !important;
+
+        margin-left:0 !important;
+
+        padding:
+        75px
+        18px
+        25px !important;
+
+        overflow:hidden;
+
+    }
+
+
+    /* ================================================
+       TOPBAR
+    ================================================= */
+
+    .topbar{
+
+        width:100%;
+
+        min-width:0;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:space-between;
+
+        gap:18px;
+
+        padding:
+        18px
+        20px;
+
+        margin-bottom:22px;
+
+    }
+
+
+    .topbar-heading{
+
+        min-width:0;
+
+        flex:1;
+
+    }
+
+
+    .topbar-heading h1{
+
+        margin:0;
+
+        font-size:22px !important;
+
+        line-height:1.35;
+
+        overflow-wrap:normal !important;
+
+        word-break:normal !important;
+
+        white-space:normal;
+
+    }
+
+
+    .topbar-heading p{
+
+        margin-top:4px;
+
+        font-size:11px;
+
+    }
+
+
+    .user{
+
+        flex-shrink:0;
+
+    }
+
+
+    /* ================================================
+       HERO
+    ================================================= */
+
+    .hero-banner{
+
+        min-height:auto;
+
+        padding:
+        35px
+        30px;
+
+    }
+
+
+    .hero-content{
+
+        min-width:0;
+
+    }
+
+
+    .hero-content h2{
+
+        font-size:28px;
+
+        word-break:normal;
+
+        overflow-wrap:normal;
+
+    }
+
+
+    .hero-icon{
+
+        width:130px;
+
+        height:130px;
+
+    }
+
+
+    .hero-icon i{
+
+        font-size:62px;
+
+    }
+
+
+    /* ================================================
+       ACTIVITY GRID
+    ================================================= */
+
+    .dashboard-activity-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ================================================
+       PARTICIPATION
+    ================================================= */
+
+    .participation-content{
+
+        grid-template-columns:
+        auto
+        minmax(0,1fr);
+
+    }
+
+
+    .participation-content >
+    .dashboard-action-btn{
+
+        grid-column:
+        1 / -1;
+
+        justify-self:start;
+
+    }
+
+
+    /* ================================================
+       STUDENT ACTION
+    ================================================= */
+
+    .student-action-content{
+
+        grid-template-columns:
+        auto
+        minmax(0,1fr);
+
+    }
+
+
+    .student-action-buttons{
+
+        grid-column:
+        1 / -1;
+
+        justify-content:flex-start;
+
+    }
+
+
+    /* ================================================
+       AWARENESS
+    ================================================= */
+
+    .awareness-banner{
+
+        grid-template-columns:
+        auto
+        minmax(0,1fr);
+
+    }
+
+
+    .awareness-banner-symbol{
+
+        display:none;
+
+    }
+
+
+    /* ================================================
+       INFO GRID
+    ================================================= */
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ================================================
+       FOOTER
+    ================================================= */
+
+    .footer-content{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+    .footer-message{
+
+        text-align:left;
+
+    }
+
+
+    .footer-message p{
+
+        justify-content:flex-start;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    /* ================================================
+       MAIN
+    ================================================= */
+
+    .main{
+
+        padding:
+        70px
+        12px
+        20px !important;
+
+    }
+
+
+    /* ================================================
+       TOPBAR
+    ================================================= */
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:15px;
+
+        padding:
+        17px;
+
+        border-radius:14px;
+
+    }
+
+
+    .topbar-heading{
+
+        width:100%;
+
+        padding-right:0;
+
+    }
+
+
+    .topbar-heading h1{
+
+        width:100%;
+
+        font-size:20px !important;
+
+        line-height:1.4;
+
+        word-break:normal !important;
+
+        overflow-wrap:break-word;
+
+    }
+
+
+    .topbar-heading p{
+
+        font-size:11px;
+
+    }
+
+
+    .user{
+
+        width:100%;
+
+        display:grid;
+
+        grid-template-columns:
+        minmax(0,1fr)
+        44px
+        minmax(0,1fr);
+
+        align-items:center;
+
+        gap:10px;
+
+        padding-top:12px;
+
+        border-top:
+        1px solid
+        var(--border);
+
+    }
+
+
+    .date-time{
+
+        min-width:0;
+
+        text-align:left;
+
+    }
+
+
+    .date-time h3{
+
+        font-size:10px;
+
+        white-space:normal;
+
+    }
+
+
+    .date-time small{
+
+        font-size:9px;
+
+    }
+
+
+    .top-profile{
+
+        width:44px;
+
+        height:44px;
+
+        margin:0;
+
+    }
+
+
+    .top-user-info{
+
+        min-width:0;
+
+    }
+
+
+    .top-user-info strong{
+
+        display:block;
+
+        max-width:100%;
+
+        font-size:11px;
+
+        white-space:nowrap;
+
+        overflow:hidden;
+
+        text-overflow:ellipsis;
+
+    }
+
+
+    .top-user-info small{
+
+        display:block;
+
+        margin-top:3px;
+
+        font-size:9px;
+
+    }
+
+
+    /* ================================================
+       HERO
+    ================================================= */
+
+    .hero-banner{
+
+        display:block;
+
+        padding:
+        28px
+        20px;
+
+        border-radius:16px;
+
+    }
+
+
+    .hero-content{
+
+        max-width:100%;
+
+    }
+
+
+    .hero-content h2{
+
+        font-size:24px;
+
+        line-height:1.35;
+
+        word-break:normal !important;
+
+        overflow-wrap:break-word;
+
+    }
+
+
+    .hero-content p{
+
+        font-size:12px;
+
+        line-height:1.75;
+
+    }
+
+
+    .hero-icon{
+
+        display:none;
+
+    }
+
+
+    .hero-buttons{
+
+        align-items:stretch;
+
+        flex-direction:column;
+
+    }
+
+
+    .hero-btn{
+
+        width:100%;
+
+    }
+
+
+    /* ================================================
+       STUDENT SUMMARY
+    ================================================= */
+
+    .student-summary{
+
+        grid-template-columns:1fr;
+
+        gap:12px;
+
+    }
+
+
+    .student-summary-item{
+
+        width:100%;
+
+    }
+
+
+    /* ================================================
+       STATISTICS
+    ================================================= */
+
+    .dashboard-stat-cards{
+
+        grid-template-columns:1fr;
+
+        gap:14px;
+
+    }
+
+
+    .stat-card{
+
+        min-height:115px;
+
+    }
+
+
+    /* ================================================
+       CONTENT
+    ================================================= */
+
+    .content{
+
+        width:100%;
+
+        min-width:0;
+
+        padding:
+        20px
+        15px;
+
+        border-radius:14px;
+
+    }
+
+
+    /* ================================================
+       SECTION HEADING
+    ================================================= */
+
+    .section-heading{
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+
+    .section-heading h2{
+
+        font-size:18px;
+
+        line-height:1.4;
+
+    }
+
+
+    .section-heading p{
+
+        font-size:11px;
+
+    }
+
+
+    .section-heading-icon,
+    .attendance-header-icon{
+
+        flex-shrink:0;
+
+    }
+
+
+    /* ================================================
+       ATTENDANCE CARDS
+    ================================================= */
+
+    .attendance-cards{
+
+        grid-template-columns:1fr;
+
+        gap:12px;
+
+    }
+
+
+    .attendance-card{
+
+        min-height:110px;
+
+    }
+
+
+    /* ================================================
+       ATTENDANCE PROGRESS
+    ================================================= */
+
+    .attendance-progress-wrapper{
+
+        padding:
+        18px
+        15px;
+
+    }
+
+
+    .attendance-progress-heading{
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+
+    .attendance-percentage{
+
+        font-size:20px;
+
+    }
+
+
+    /* ================================================
+       ATTENDANCE SUMMARY
+    ================================================= */
+
+    .attendance-summary-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ================================================
+       ATTENDANCE TABLE
+    ================================================= */
+
+    .attendance-table-wrapper{
+
+        width:100%;
+
+        overflow-x:auto;
+
+        -webkit-overflow-scrolling:touch;
+
+    }
+
+
+    .attendance-table{
+
+        min-width:650px;
+
+    }
+
+
+    /* ================================================
+       UPCOMING EVENT
+    ================================================= */
+
+    .upcoming-event-card{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .event-date-box{
+
+        width:100%;
+
+        min-height:auto;
+
+        flex-direction:row;
+
+        justify-content:flex-start;
+
+    }
+
+
+    .upcoming-event-status{
+
+        grid-column:auto;
+
+        justify-content:flex-start;
+
+    }
+
+
+    /* ================================================
+       ANNOUNCEMENTS
+    ================================================= */
+
+    .announcement-dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .announcement-dashboard-card{
+
+        padding:17px;
+
+    }
+
+
+    .announcement-top{
+
+        flex-direction:column;
+
+    }
+
+
+    /* ================================================
+       MISSION / VISION
+    ================================================= */
+
+    .info-card{
+
+        padding:22px 18px;
+
+    }
+
+
+    /* ================================================
+       HIGHLIGHTS
+    ================================================= */
+
+    .highlight-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ================================================
+       AWARENESS BANNER
+    ================================================= */
+
+    .awareness-banner{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:
+        25px
+        20px;
+
+    }
+
+
+    .awareness-banner-content h2{
+
+        font-size:20px;
+
+    }
+
+
+    /* ================================================
+       QUICK ACCESS
+    ================================================= */
+
+    .quick-access-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .quick-card > a{
+
+        min-height:auto;
+
+        padding:20px;
+
+    }
+
+
+    /* ================================================
+       PARTICIPATION
+    ================================================= */
+
+    .participation-content{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+    .participation-content
+    .dashboard-action-btn{
+
+        width:100%;
+
+    }
+
+
+    /* ================================================
+       STUDENT ACTION
+    ================================================= */
+
+    .student-action-section{
+
+        padding:
+        25px
+        20px;
+
+        border-radius:16px;
+
+    }
+
+
+    .student-action-content{
+
+        display:flex;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+
+    .student-action-text h2{
+
+        font-size:20px;
+
+    }
+
+
+    .student-action-buttons{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+
+    .student-action-buttons
+    .dashboard-action-btn{
+
+        width:100%;
+
+    }
+
+
+    /* ================================================
+       MEMBER INFORMATION
+    ================================================= */
+
+    .member-information-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    /* ================================================
+       FOOTER
+    ================================================= */
+
+    .footer{
+
+        padding:
+        22px
+        18px;
+
+        border-radius:15px;
+
+    }
+
+
+    .footer-brand{
+
+        align-items:flex-start;
+
+    }
+
+
+    .footer-message p{
+
+        align-items:flex-start;
+
+        line-height:1.6;
+
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL MOBILE
+===================================================== */
+
+@media(max-width:380px){
+
+    .main{
+
+        padding:
+        68px
+        9px
+        15px !important;
+
+    }
+
+
+    .mobile-menu-btn{
+
+        top:12px;
+
+        left:10px;
+
+        width:42px;
+
+        height:42px;
+
+    }
+
+
+    .topbar{
+
+        padding:15px 13px;
+
+    }
+
+
+    .topbar-heading h1{
+
+        font-size:18px !important;
+
+    }
+
+
+    .hero-banner{
+
+        padding:
+        24px
+        16px;
+
+    }
+
+
+    .hero-content h2{
+
+        font-size:21px;
+
+    }
+
+
+    .content{
+
+        padding:
+        18px
+        12px;
+
+    }
+
+
+    .attendance-card{
+
+        padding:
+        18px
+        15px;
+
+    }
+
+
+    .card{
+
+        padding:20px 16px;
+
+    }
+
+
+    .student-summary-item{
+
+        padding:
+        16px
+        14px;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE TEXT PROTECTION
+
+   Prevent names / headings from becoming
+   one character per line.
+===================================================== */
+
+@media(max-width:900px){
+
+    .main *,
+    .topbar *,
+    .hero-banner *,
+    .content *{
+
+        min-width:0;
+
+    }
+
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    strong,
+    span{
+
+        word-break:normal;
+
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        scroll-behavior:auto !important;
+
+        animation-duration:.01ms !important;
+
+        animation-iteration-count:1 !important;
+
+        transition-duration:.01ms !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   PART 8 END
+   DASHBOARD.CSS COMPLETE
+===================================================== */
